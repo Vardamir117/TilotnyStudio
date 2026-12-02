@@ -25,6 +25,8 @@ using static SharedFunctions;
  *
  *https://github.com/LorettaDevs/Loretta Lua parser
  *
+ *https://gist.github.com/soeminnminn/e9c4c99867743a717f5b dds parser
+ *
  *Templates as another category like mission objects
  * 
  *
@@ -322,6 +324,7 @@ namespace Holocron
             GCMapListBox.Size = GCPlanetListBox.Size;
             GCMapListBox.Location = GCPlanetListBox.Location;
             GCStoryTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Right | AnchorStyles.Left;
+            GCNameTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Right | AnchorStyles.Left;
             ConquestBTSTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Right | AnchorStyles.Left;
             FactionBTSTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Right | AnchorStyles.Left;
             MapsInPlanetsListbox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right | AnchorStyles.Left;
@@ -332,6 +335,7 @@ namespace Holocron
             PlanetMapSearchLabel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             PlanetSpaceMapRB.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             PlanetGroundMapRB.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            PlanetCodeTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Right | AnchorStyles.Left;
 
             UnitTextPanel.Anchor = AnchorStyles.Top | AnchorStyles.Right | AnchorStyles.Left;
             FactionDescLabel.Anchor = AnchorStyles.Top | AnchorStyles.Right | AnchorStyles.Left;
@@ -343,6 +347,7 @@ namespace Holocron
             UnitAbilityPanel.Anchor = AnchorStyles.Top | AnchorStyles.Right | AnchorStyles.Left;
             UnitBTSPanel.Anchor = AnchorStyles.Top | AnchorStyles.Right | AnchorStyles.Left;
             UnitBTSTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Right | AnchorStyles.Left;
+            UnitInternalTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Right | AnchorStyles.Left;
 
             LookupTabControl.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right | AnchorStyles.Left;
 
@@ -357,6 +362,7 @@ namespace Holocron
             FactionListBox.Items.Clear();
             ComplementFactionListBox.Items.Clear();
             GCListBox.Items.Clear();
+            GalaxyMapGCComboBox.Items.Clear();
             PlanetListBox.Items.Clear();
             UnitListBox.Items.Clear();
             FavorListBox.Items.Clear();
@@ -491,6 +497,8 @@ namespace Holocron
                 parseTradeRoutes(entities);
                 loadscreen.ChangeText("Parsing galactic conquests");
                 parseGCs(entities);
+                loadscreen.ChangeText("Parsing unit highlights");
+                parseHighlights(entities);
                 loadscreen.ChangeText("Parsing movies");
                 parseMovies(entities);
                 loadscreen.ChangeText("Parsing government mechanics");
@@ -638,7 +646,8 @@ namespace Holocron
             lkAbility,
             lkText,
             lkIcon,
-            lkSFX
+            lkSFX,
+            lkHighlight
         }
 
         private void insert_history(int main, int secondary, string entity, bool go_to = false)
@@ -902,6 +911,17 @@ namespace Holocron
                                 }
                             }
                             break;
+                        case lookupsubtabs.lkHighlight:
+                            for (int i = 0; i < HighlightLookupListBox.Items.Count; i++)
+                            {
+                                if (item == ((highlight)HighlightLookupListBox.Items[i]).name)
+                                {
+                                    HighlightLookupListBox.SelectedItem = HighlightLookupListBox.Items[i];
+                                    found = true;
+                                    break;
+                                }
+                            }
+                            break;
                     }
                     break;
                 default:
@@ -946,7 +966,7 @@ namespace Holocron
                 case (int)historymaintabs.faction:
                     break;
                 case (int)historymaintabs.unit:
-                    if (UnitListBox.SelectedItems.Count == 0)
+                    if (UnitListBox.Items.Count == 0)
                     {
                         ResetAbilitySelection();
                         SpaceRadioButton.Checked = true;
@@ -954,7 +974,7 @@ namespace Holocron
                     }
                     break;
                 case (int)historymaintabs.conquest:
-                    if (GCListBox.SelectedItems.Count == 0) populateGCListbox();
+                    if (GCListBox.Items.Count == 0) populateGCListbox();
                     break;
                 case (int)historymaintabs.planet:
                     if (PlanetListBox.SelectedItems.Count == 0) populatePlanetListbox();
@@ -1283,6 +1303,9 @@ namespace Holocron
                     break;
                 case (int)lookupsubtabs.lkSFX:
                     populateSFXLookupList();
+                    break;
+                case (int)lookupsubtabs.lkHighlight:
+                    populateHighlightLookupList();
                     break;
                 default:
                     // code block
@@ -2783,7 +2806,8 @@ namespace Holocron
             if (ShipnameListBox.SelectedItems.Count > 0)
             {
                 shipname moniker = (shipname)ShipnameListBox.SelectedItem;
-                ShipnameDetailLabel.Text = moniker.name;
+                ShipnameDetailTextBox.Text = moniker.name;
+                ShipnameDetailLabel.Text = "Name:";
                 if (moniker.units.Count > 0) ShipnameDetailLabel.Text += "\n\nUsed in name lists:\n" + moniker.units[0];
                 for (int i = 1; i < moniker.units.Count; i++) ShipnameDetailLabel.Text += ", " + moniker.units[i];
                 if (moniker.heroes.Count > 0) ShipnameDetailLabel.Text += "\n\nUsed by heroes:\n" + moniker.heroes[0];
@@ -2965,8 +2989,8 @@ namespace Holocron
             FactionUnitAvailabilityLabel.Text = "";
             if (FactionListBox.SelectedIndex < 0)
             {
-                FactionNameLabel.Text = "";
-                FactionInternalLabel.Text = "Internal Name: ";
+                FactionNameTextBox.Text = "";
+                FactionInternalTextBox.Text = "";
                 FactionLuaNameLabel.Text = "";
                 FactionAILabel.Text = "";
                 FactionAliasLabel.Text = "";
@@ -2984,8 +3008,8 @@ namespace Holocron
             FactionListBox.Tag = faction;
             insert_history((int)historymaintabs.faction, 0, faction.codename);
 
-            FactionNameLabel.Text = faction.textname;
-            FactionInternalLabel.Text = "Internal Name: " + faction.codename;
+            FactionNameTextBox.Text = faction.textname;
+            FactionInternalTextBox.Text = faction.codename;
             if (faction.luaname == "") FactionLuaNameLabel.Text = "";
             else FactionLuaNameLabel.Text = "Lua Name: " + faction.luaname;
             if (faction.ai == "") FactionAILabel.Text = "";
@@ -3447,8 +3471,8 @@ namespace Holocron
             IconPictureBox.Image = new Bitmap(IconPictureBox.Width, IconPictureBox.Height);
             if (UnitListBox.SelectedIndex < 0)
             {
-                UnitNameLabel.Text = "Name: ";
-                UnitInternalLabel.Text = "Internal Name: ";
+                UnitNameTextBox.Text = "";
+                UnitInternalTextBox.Text = "";
                 return;
             }
             unit selectedUnit = (unit)UnitListBox.SelectedItem;
@@ -3540,8 +3564,8 @@ namespace Holocron
                 ShipNameRichTextBox.Text += moniker + "\n";
             }
 
-            UnitNameLabel.Text = "Name: " + selectedUnit.username;
-            UnitInternalLabel.Text = "Internal Name: " + selectedUnit.unitname;
+            UnitNameTextBox.Text = selectedUnit.username;
+            UnitInternalTextBox.Text = selectedUnit.unitname;
             foreach (string entry in SplitXMLWhitespaceList(selectedUnit.tooltip)) UnitTooltipLabelRichTextBox.Text += Find_Text_Entry(entry, entities) + "\n";
             if (selectedUnit.BTS != "") UnitBTSTextBox.Text = "Behind the scenes:\n" + selectedUnit.BTS;
             else UnitBTSTextBox.Text = "";
@@ -3662,7 +3686,6 @@ namespace Holocron
 
             if (selectedUnit.hyperspaceSpeed > 0) HyperspaceLabel.Text = "Hyperspace Speed: " + selectedUnit.hyperspaceSpeed.ToString();
             else HyperspaceLabel.Text = "";
-            //todo show highlight blob. Ideally show the tga too
 
             UnitSubunitListbox.Items.Clear();
             if (!(selectedUnit.consolidatedUnits is null) && selectedUnit.consolidatedUnits.Count > 0)
@@ -3809,9 +3832,18 @@ namespace Holocron
                     }
                 }
             }
+            foreach (string affilation in selectedUnit.fake_affiliations)
+            {
+                foreach (faction faction in entities.factions)
+                {
+                    if (affilation == faction.codename)
+                    {
+                        FactionAvailableListbox.Items.Add(faction);
+                        break;
+                    }
+                }
+            }
             AvailabilityLabel.Text = "Select a faction to show availability data";
-
-            //TODO add required planets (and what GC the unit can be built in!
 
             if (selectedUnit.level > 0) ShipyardLabel.Text = "Filter Shipyard: " + selectedUnit.level;
             else ShipyardLabel.Text = "";
@@ -3894,41 +3926,45 @@ namespace Holocron
                 (float range, float acctier) = hardpointExamine(selectedUnit);
                 if(entities.modid != "")
                 {
-                    int resolution = 250;
-                    if (range is float.NaN) UnitLengthLabel.Text = "";
+                    if (selectedUnit.length > 0) UnitLengthLabel.Text = UnitLengthLabel.Text = "Length: " + selectedUnit.length.ToString() + "m";
                     else
                     {
-                        float lower = range * 10 - resolution;
-                        if (lower < 0) lower = 0;
-                        float upper = range * 10 + resolution;
-                        if (entities.modid == "rev")
+                        int resolution = 250;
+                        if (range is float.NaN) UnitLengthLabel.Text = "";
+                        else
                         {
-                            lower /= 2;
-                            upper /= 2;
-                        }
-                        float crewlen = (float) Math.Pow(selectedUnit.crew * selectedUnit.crew / 0.0075 / 0.0075, 1.0/3);
-                        crewlenrnd = (int) Math.Round(crewlen, 0);
-                        if (crewlenrnd > upper)
-                        {
-                            double badlen = (float)Math.Pow(selectedUnit.crew * selectedUnit.crew / 0.015 / 0.015, 1.0 / 3);
-                            badlen = Math.Round(badlen, 0);
-                            if (badlen <= upper)
+                            float lower = range * 10 - resolution;
+                            if (lower < 0) lower = 0;
+                            float upper = range * 10 + resolution;
+                            if (entities.modid == "rev")
                             {
-                                crewlenrnd = (int)badlen;
-                                creweff = 0.5f;
+                                lower /= 2;
+                                upper /= 2;
                             }
-                        }
-                        if (crewlenrnd < lower)
-                        {
-                            double goodlen = (float)Math.Pow(selectedUnit.crew * selectedUnit.crew / 0.00375 / 0.00375, 1.0 / 3);
-                            goodlen = Math.Round(goodlen, 0);
-                            if (goodlen < lower)
+                            float crewlen = (float)Math.Pow(selectedUnit.crew * selectedUnit.crew / 0.0075 / 0.0075, 1.0 / 3);
+                            crewlenrnd = (int)Math.Round(crewlen, 0);
+                            if (crewlenrnd > upper)
                             {
-                                crewlenrnd = (int)goodlen;
-                                creweff = 2;
+                                double badlen = (float)Math.Pow(selectedUnit.crew * selectedUnit.crew / 0.015 / 0.015, 1.0 / 3);
+                                badlen = Math.Round(badlen, 0);
+                                if (badlen <= upper)
+                                {
+                                    crewlenrnd = (int)badlen;
+                                    creweff = 0.5f;
+                                }
                             }
+                            if (crewlenrnd < lower)
+                            {
+                                double goodlen = (float)Math.Pow(selectedUnit.crew * selectedUnit.crew / 0.00375 / 0.00375, 1.0 / 3);
+                                goodlen = Math.Round(goodlen, 0);
+                                if (goodlen < lower)
+                                {
+                                    crewlenrnd = (int)goodlen;
+                                    creweff = 2;
+                                }
+                            }
+                            UnitLengthLabel.Text = "Length: " + (lower).ToString("0") + "-" + (upper).ToString("0") + "m  " + crewlenrnd + "m";
                         }
-                        UnitLengthLabel.Text = "Length: " + (lower).ToString("0") + "-" + (upper).ToString("0") + "m  " + crewlenrnd + "m";
                     }
                     UnitAccTierLabel.Text = "Accuracy Tier: " + acctier.ToString("0.#");
                 }
@@ -3958,12 +3994,25 @@ namespace Holocron
                 calcCP += fightercp;
                 UnitCPLabel.Text += "    Pop: " + CalculateSpacePop(calcCP).ToString("0");
                 UnitCPLabel.Text += "\nCost: " + CalculateSpaceCost(calcCP).ToString("0") + "    Build Time: " + CalculateSpaceBuildTime(calcCP, creweff).ToString("0");
+                if (selectedUnit.length > 0) UnitCPLabel.Text += "\nCrew: " + CalculateCrewCost(selectedUnit.length, selectedUnit.crew_efficiency).ToString("0");
                 UnitCPLabel.Text += "   Fighter CP " + fightercp.ToString("0.##");
             }
             else
             {
                 double garrisoncp = getComplementCP(selectedUnit, entities, true, false);
                 UnitCPLabel.Text += "   Spawn CP " + garrisoncp.ToString("0");
+            }
+
+            if (selectedUnit.highlight != "")
+            {
+                HighlightLabel.Text = "Highlight: " + selectedUnit.highlight;
+                GotoHighlightButton.Tag = selectedUnit.highlight;
+                GotoHighlightButton.Visible = true;
+            }
+            else
+            {
+                HighlightLabel.Text = "";
+                GotoHighlightButton.Visible = false;
             }
         }
 
@@ -4776,6 +4825,18 @@ namespace Holocron
                 else
                 {
                     if (globals.UnitFilterConfig.limitMode == 1) return false;
+                }
+            }
+
+            if (globals.UnitFilterConfig.heroMode > 0)
+            {
+                if (unit.hero)
+                {
+                    if (globals.UnitFilterConfig.heroMode == 2) return false;
+                }
+                else
+                {
+                    if (globals.UnitFilterConfig.heroMode == 1) return false;
                 }
             }
 
@@ -6753,8 +6814,8 @@ namespace Holocron
                 planet planet = (planet)PlanetListBox.SelectedItem;
                 PlanetListBox.Tag = planet;
                 insert_history((int)historymaintabs.planet, 0, planet.codename);
-                PlanetNameLabel.Text = planet.username;
-                PlanetCodeLabel.Text = "Internal Name: " + planet.codename;
+                PlanetNameTextBox.Text = planet.username;
+                PlanetCodeTextBox.Text = planet.codename;
                 PlanetHistoryTextBox.Text = "Population: " + Find_Text_Entry(planet.desc_pop, entities).Replace("\\n", "\n") + "\n\n" + "Fauna: " + Find_Text_Entry(planet.desc_fauna, entities) + "\n\n" + Find_Text_Entry(planet.desc_history, entities);
                 PlanetCreditLabel.Text = "Income: " + planet.credits.ToString();
                 PlanetShipyardLabel.Text = "Shipyard: " + planet.shipyard.ToString();
@@ -7837,7 +7898,7 @@ namespace Holocron
             {
                 galacticConquest Campaign = (galacticConquest)GCListBox.SelectedItem;
                 insert_history((int)historymaintabs.conquest, 0, Campaign.codename);
-                GCNameLabel.Text = Campaign.username;
+                GCNameTextBox.Text = Campaign.username;
                 GCCampaignSetLabel.Text = "Campaign Set: " + Campaign.campaign_set;
                 GCInternalNameLabel.Text = "Internal Name: " + Campaign.codename;
 
@@ -9595,7 +9656,7 @@ namespace Holocron
                 projectile proj = (projectile)ProjectileListBox.SelectedItem;
                 insert_history((int)historymaintabs.lookups, (int)lookupsubtabs.lkProj, proj.name, false);
 
-                ProjNameLabel.Text = "Name: " + proj.name;
+                ProjNameTextBox.Text = proj.name;
                 ProjDamageLabel.Text = "Damage: " + proj.damageAmount;
                 ProjTypeLabel.Text = "Damage Type: " + proj.damageType;
                 ProjSpeedLabel.Text = "Speed: " + proj.speed;
@@ -9844,7 +9905,7 @@ namespace Holocron
                     }
                 }
                 AbilityLookupIconPictureBox.Tag = able.icon;
-                AbilityLookupNameLabel.Text = able.name;
+                AbilityLookupNameTextBox.Text = able.name;
                 AbilityLookupDescLabel.Text = Find_Text_Entry(able.desc, entities);
 
                 AbilityUsageLookupListBox.Items.Clear();
@@ -9995,7 +10056,7 @@ namespace Holocron
                         g.DrawImage(entities.MTmaster, 0, 0, new Rectangle(icondata.origin_x, icondata.origin_y, icondata.size_x, icondata.size_y), GraphicsUnit.Pixel);
                     }
                 }
-                IconLookupNameLabel.Text = selected;
+                IconLookupNameTextBox.Text = selected;
                 IconLookupPictureBox.Tag = selected;
 
                 IconLookupUsageListBox.Items.Clear();
@@ -10100,14 +10161,13 @@ namespace Holocron
         {
             if(TextLookupListbox.SelectedItems.Count > 0)
             {
-                TextLookupIDLabel.Text = (string)TextLookupListbox.SelectedItem;
+                TextLookupIDTextBox.Text = (string)TextLookupListbox.SelectedItem;
                 TextLookupRichTextBox.Text = Find_Text_Entry(TextLookupIDLabel.Text, entities);
             }
         }
 
         private void populateSFXLookupList()
         {
-            List<sfx> visible = new List<sfx>();
             SoundLookupListBox.Items.Clear();
             string[] search = SoundLookupSearchTextBox.Text.ToLower().Split(';');
             foreach (sfx sfx in entities.sfx)
@@ -10145,6 +10205,8 @@ namespace Holocron
                 else SoundLookupMinLabel.Text = "";
                 if (sfx.maxpitch > 0) SoundLookupMaxLabel.Text = "Maximum Pitch: " + sfx.maxpitch.ToString();
                 else SoundLookupMaxLabel.Text = "";
+
+                SoundLookupNameTextBox.Text = sfx.name;
 
                 SoundLookupUsingListbox.Items.Clear();
                 foreach (unit unit in entities.objects)
@@ -10262,28 +10324,183 @@ namespace Holocron
             {
                 return;
             }
-            SaveGameReader.Result Result = SaveGameReader.Load(openFileDialog1.FileName, entities);
-            if(Result.Warnings.Count > 0)
+            try
             {
-                string warnings = "There were warnings when reading the file. Continue?\n";
-                foreach (string warning in Result.Warnings) warnings += "\n" + warning;
-                DialogResult dialogResult = MessageBox.Show(warnings, "Save File Import", MessageBoxButtons.YesNo);
-                if (dialogResult == DialogResult.Yes)
+                SaveGameReader.Result Result = SaveGameReader.Load(openFileDialog1.FileName, entities);
+                if (Result.Warnings.Count > 0)
                 {
-                    galacticConquest camp = Result.Conquest;
-                    string newcamp = LastFolderOrFile(openFileDialog1.FileName);
-                    if (newcamp.Contains('.'))
+                    string warnings = "There were warnings when reading the file. Continue?\n";
+                    foreach (string warning in Result.Warnings) warnings += "\n" + warning;
+                    DialogResult dialogResult = MessageBox.Show(warnings, "Save File Import", MessageBoxButtons.YesNo);
+                    if (dialogResult == DialogResult.Yes)
                     {
-                        newcamp = newcamp.Substring(0, newcamp.IndexOf('.'));
+                        galacticConquest camp = Result.Conquest;
+                        string newcamp = LastFolderOrFile(openFileDialog1.FileName);
+                        if (newcamp.Contains('.'))
+                        {
+                            newcamp = newcamp.Substring(0, newcamp.IndexOf('.'));
+                        }
+                        camp.username = newcamp;
+                        entities.Conquests.Add(camp);
+                        populateGCListbox();
+                        setMapGCOptions();
                     }
-                    camp.username = newcamp;
-                    entities.Conquests.Add(camp);
-                    populateGCListbox();
-                    setMapGCOptions();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Parsing error: " + ex.Message);
+            }
+        }
+
+        private void GotoHighlightButton_Click(object sender, EventArgs e)
+        {
+            if (!(GotoHighlightButton.Tag is null)) insert_history((int)historymaintabs.lookups, (int)lookupsubtabs.lkHighlight, (string)GotoHighlightButton.Tag, true);
+        }
+
+        private void populateHighlightLookupList()
+        {
+            HighlightLookupListBox.Items.Clear();
+            string[] search = HighlightLookupSearchTextBox.Text.ToLower().Split(';');
+            foreach (highlight hilite in entities.highlights)
+            {
+                foreach (string term in search)
+                {
+                    if (term == "" || hilite.name.ToLower().Contains(term.ToLower()))
+                    {
+                        HighlightLookupListBox.Items.Add(hilite);
+                        break;
+                    }
                 }
             }
         }
 
+        private void HighlightLookupSearchTextBox_TextChanged(object sender, EventArgs e)
+        {
+            populateHighlightLookupList();
+        }
+
+        private void HighlightLookupListBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (HighlightLookupListBox.SelectedItems.Count > 0)
+            {
+                highlight hilite = (highlight)HighlightLookupListBox.SelectedItem;
+                HighlightLookupNameTextBox.Text = hilite.name;
+                HighlightLookupPictureBox.Image = new Bitmap(HighlightLookupPictureBox.Width, HighlightLookupPictureBox.Height);
+                if (hilite.texture != "")
+                {
+                    HighlightTextureLabel.Text = "Texture: " + hilite.texture;
+                    Bitmap pic = new Bitmap(50, 50);
+                    string filepath = getModFile("Art\\Textures\\" + hilite.texture, entities);
+                    if(filepath == "") filepath = getModFile("Art\\Textures\\" + hilite.texture.ToLower().Replace(".tga", ".dds"), entities);
+                    try
+                    {
+                        pic = (Bitmap)Image.FromFile(filepath);
+                    }
+                    catch
+                    {
+                        try
+                        {
+                            pic = (Bitmap)(new TGA(readModBytesOrMeg(filepath, entities)));
+                        }
+                        catch
+                        {
+
+                        }
+                        //todo DDS
+                    };
+                    Bitmap pic2 = new Bitmap(50, 50);
+                    try
+                    {
+                        pic2 = (Bitmap)Image.FromFile(getModFile("Art\\Textures\\" + hilite.texture, entities));
+                    }
+                    catch
+                    {
+                        try
+                        {
+                            pic2 = (Bitmap)(new TGA(readModBytesOrMeg("Art\\Textures\\" + hilite.texture, entities)));
+                        }
+                        catch
+                        {
+
+                        }
+                    };
+                    
+                    // Create a Graphics object to do the drawing, *with the new bitmap as the target*
+                    using (Graphics g = Graphics.FromImage(HighlightLookupPictureBox.Image))
+                    {
+                        if (pic != null)
+                        {
+                            g.FillRectangle(new SolidBrush(Color.Black), 0, 0, pic.Width, pic.Height);
+                            g.DrawImage(pic, new Point(0, 0));
+                        }
+                        if (pic2 != null)
+                        {
+                            if (pic is null) g.FillRectangle(new SolidBrush(Color.Black), 0, 0, pic2.Width, pic2.Height);
+                            g.DrawImage(pic2, new Point(0, 0));
+                        }
+                    }
+                    HighlightLookupPictureBox.Tag = hilite.texture;
+                }
+                else HighlightTextureLabel.Text = "";
+                if (hilite.texture2 != "") HighlightTexture2Label.Text = "Texture 2: " + hilite.texture2;
+                else HighlightTexture2Label.Text = "";
+                if (hilite.rendermode != "") HighlightRenderLabel.Text = "Render Mode: " + hilite.rendermode;
+                else HighlightRenderLabel.Text = "";
+                if (hilite.shader != "") HighlightShaderLabel.Text = "Shader: " + hilite.shader;
+                else HighlightShaderLabel.Text = "";
+
+                HighlightLookupUsingListBox.Items.Clear();
+                foreach (unit unit in entities.objects)
+                {
+                    if (String.Equals(unit.highlight, hilite.name, StringComparison.OrdinalIgnoreCase))
+                    {
+                        unit temp = unit;
+                        temp.sortstring = unit.unitname;
+                        HighlightLookupUsingListBox.Items.Add(temp);
+                    }
+                }
+            }
+        }
+
+        private void HighlightLookupGotoButton_Click(object sender, EventArgs e)
+        {
+            if (HighlightLookupUsingListBox.SelectedItems.Count > 0) gotoUnitUniversal(((unit)HighlightLookupUsingListBox.SelectedItem).unitname);
+        }
+
+        private void HighlightLookupPictureBox_Click(object sender, EventArgs e)
+        {
+            MouseEventArgs me = (MouseEventArgs)e;
+
+            if (me.Button == MouseButtons.Right)
+            {
+                if (HighlightLookupPictureBox.Tag is null) return;
+                string icon = (string)HighlightLookupPictureBox.Tag;
+
+                if (HighlightLookupPictureBox.Image == null) return;
+                SaveFileDialog fil = new SaveFileDialog();
+                fil.Filter = ("Bitmap files (*.bmp)|*.bmp|PNG Files (*.png)|*.png|JPEG files (*.jpg)|*.jpg");
+                fil.Title = "Icon Export";
+                fil.FileName = icon;
+                if (fil.ShowDialog() == DialogResult.OK)
+                {
+                    IconData icondata = DatParser.GetIconData(icon, entities);
+                    Image export = HighlightLookupPictureBox.Image;
+                    System.Drawing.Imaging.ImageFormat format = System.Drawing.Imaging.ImageFormat.Bmp;
+                    switch (fil.FilterIndex)
+                    {
+                        case 1:
+                            format = System.Drawing.Imaging.ImageFormat.Png;
+                            break;
+                        case 2:
+                            format = System.Drawing.Imaging.ImageFormat.Jpeg;
+                            break;
+                    }
+                    export.Save(fil.FileName, format);
+                    MessageBox.Show("Image saved");
+                }
+            }
+        }
         //Don't put any functions below here if you want it to still compile
     }
 }

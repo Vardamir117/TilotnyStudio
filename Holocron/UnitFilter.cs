@@ -49,6 +49,7 @@ namespace Holocron
             public int influenceMode;
             public int limitMode;
             public int complementMode;
+            public int heroMode;
             public List<int> skirmishModes;
             public List<int> squadronSizes;
             public int pdMode;
@@ -97,6 +98,7 @@ namespace Holocron
             foreach (string st in stypes) ShieldListBox.Items.Add(st);
             loadFromConfig();
             SquadronListBox.Visible = false;
+            HeroPanel.Visible = false;
             switch (UnitRBtype)
             {
                 case 0: //space unit
@@ -116,7 +118,10 @@ namespace Holocron
                     ComplementPanel.Visible = false;
                     SquadronListBox.Visible = true;
                     break;
-                    //todo heroes, structures...
+                //todo heroes, structures...
+                case 99:
+                    HeroPanel.Visible = true;
+                    break;
             }
         }
 
@@ -143,6 +148,10 @@ namespace Holocron
             if (filterConfig.limitMode == 1) LimitTrueRB.Checked = true;
             else if (filterConfig.limitMode == 2) LimitFalseRB.Checked = true;
             else LimitAnyRB.Checked = true;
+
+            if (filterConfig.heroMode == 1) HeroTrueRB.Checked = true;
+            else if (filterConfig.heroMode == 2) HeroFalseRB.Checked = true;
+            else HeroAnyButton.Checked = true;
 
             if (filterConfig.complementMode == 1) ComplementTrueRB.Checked = true;
             else if (filterConfig.complementMode == 2) ComplementFalseRB.Checked = true;
@@ -261,6 +270,18 @@ namespace Holocron
                 if (LimitTrueRB.Visible) filterDocumentation += ", no Build Limits";
             }
             else filterConfig.limitMode = 0;
+
+            if (HeroTrueRB.Checked)
+            {
+                filterConfig.heroMode = 1;
+                if (HeroTrueRB.Visible) filterDocumentation += ", Heroes only";
+            }
+            else if (HealFalseRB.Checked)
+            {
+                filterConfig.heroMode = 2;
+                if (HeroTrueRB.Visible) filterDocumentation += ", Units only";
+            }
+            else filterConfig.heroMode = 0;
 
             if (ComplementTrueRB.Checked)
             {

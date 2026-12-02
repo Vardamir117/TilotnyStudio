@@ -518,6 +518,8 @@ public static class SharedFunctions
             int gui_row = -1;
             int garrison_slots = -1;
             int garrison_value = -1;
+            int length = -1;
+            float crew_efficiency = -1;
             string reqstructures = null;
             string reqorbit = "";
             string BTS = "";
@@ -1157,6 +1159,17 @@ public static class SharedFunctions
                     highlight = value.LastChild.Value;
                 }
             }
+            value = unit.SelectSingleNode("descendant::EaWX_Crew_Efficiency");
+            if (!(value is null))
+            {
+                if (!(value.LastChild is null)) crew_efficiency = Single.Parse(value.LastChild.Value);
+            }
+            value = unit.SelectSingleNode("descendant::EaWX_Length");
+            if (!(value is null))
+            {
+                if (!(value.LastChild is null)) length = int.Parse(value.LastChild.Value);
+            }
+            //TODO read Destruction_Survivors on EX-F and get the self destruct ability linked there
             value = unit.SelectSingleNode("descendant::Death_Explosions");
             if (!(value is null) && value.InnerText != "")
             {
@@ -1890,6 +1903,8 @@ public static class SharedFunctions
                 unitability_baseID = -1,
                 hyperspaceSpeed_baseID = -1,
                 highlight_baseID = -1,
+                length_baseID = -1,
+                efficiency_baseID = -1,
                 cp_baseID = -1,
                 abilities = abilities,
                 unitabilities = unitabilities,
@@ -1902,6 +1917,8 @@ public static class SharedFunctions
                 garrison = garrison,
                 hyperspaceSpeed = hyperspaceSpeed,
                 highlight = highlight,
+                length = length,
+                crew_efficiency = crew_efficiency,
                 BasicSFXEvents = basicSFXEvents,
                 BasicSFXEvents_baseID = basicSFXEvents_baseID,
                 SFXEvent_Attack_Hardpoint = SFXEvent_Attack_Hardpoint,
@@ -3337,7 +3354,12 @@ public static class SharedFunctions
                             string line = gameconstants[i];
                             if (CheckLuaIndex(LuaName, line))
                             {
-                                line = line.Substring(line.LastIndexOf("-") + 1, line.Length - line.LastIndexOf("-") - 1); //strip out any inline comments
+                                //line = line.Substring(line.LastIndexOf("-") + 1, line.Length - line.LastIndexOf("-") - 1); //strip out any inline comments
+                                int comm = line.IndexOf("--");
+                                if (comm >= 0)
+                                {
+                                    line = line.Substring(0, comm);
+                                }
                                 string[] colors = (line.Substring(line.IndexOf("{") + 1, line.LastIndexOf("}") - line.IndexOf("{") - 1)).Split(',');
                                 for (int j = 0; j < colors.Length || j < 3; j++)
                                 {
@@ -4035,6 +4057,65 @@ public static class SharedFunctions
         }
 
 
+    }
+
+    public static void parseHighlights(entities entities)
+    {
+        entities.highlights.Clear();
+        XmlDocument hldoc = readModXmlOrMeg("XML\\SHADOWBLOBMATERIALS.xml", entities);
+        XmlNode hlroot = hldoc.DocumentElement;
+
+        XmlNodeList hldata = hlroot.SelectNodes("*");
+
+        foreach (XmlNode hldat in hldata)
+        {
+            string name = hldat.Attributes[0].Value;
+            string texture = "";
+            System.Xml.XmlNode value = hldat.SelectSingleNode("descendant::Texture_Name");
+            if (!(value is null))
+            {
+                if (!(value.LastChild is null))
+                {
+                    texture = value.LastChild.Value.Trim();
+                }
+            }
+            string texture2 = "";
+            value = hldat.SelectSingleNode("descendant::Texture_Name_2");
+            if (!(value is null))
+            {
+                if (!(value.LastChild is null))
+                {
+                    texture2 = value.LastChild.Value.Trim();
+                }
+            }
+            string rendermode = "";
+            value = hldat.SelectSingleNode("descendant::Render_Mode");
+            if (!(value is null))
+            {
+                if (!(value.LastChild is null))
+                {
+                    rendermode = value.LastChild.Value.Trim();
+                }
+            }
+            string shader = "";
+            value = hldat.SelectSingleNode("descendant::Shader_Name");
+            if (!(value is null))
+            {
+                if (!(value.LastChild is null))
+                {
+                    shader = value.LastChild.Value.Trim();
+                }
+            }
+            highlight hilite = new highlight
+            {
+                name = name,
+                texture = texture,
+                texture2 = texture2,
+                rendermode = rendermode,
+                shader = shader,
+            };
+            entities.highlights.Add(hilite);
+        }
     }
 
     public static void parseMovies(entities entities)
@@ -4829,7 +4910,17 @@ public static class SharedFunctions
                                     unidad.hyperspaceSpeed = unidad2.hyperspaceSpeed;
                                     unidad.hyperspaceSpeed_baseID = unidad2.hyperspaceSpeed_baseID + 1;
                                 }
-                                if (unidad.highlight != "")
+                                if (unidad.crew_efficiency < 0)
+                                {
+                                    unidad.crew_efficiency = unidad2.crew_efficiency;
+                                    unidad.efficiency_baseID = unidad2.efficiency_baseID + 1;
+                                }
+                                if (unidad.length < 0)
+                                {
+                                    unidad.length = unidad2.length;
+                                    unidad.length_baseID = unidad2.length_baseID + 1;
+                                }
+                                if (unidad.highlight == "")
                                 {
                                     unidad.highlight = unidad2.highlight;
                                     unidad.highlight_baseID = unidad2.highlight_baseID + 1;
@@ -4966,6 +5057,12 @@ public static class SharedFunctions
             if (unidad.garrison_type == "") unidad.garrisonType_baseID = -1;
             if (unidad.garrison_value < 0) unidad.garrisonValue_baseID = -1;
             if (unidad.hyperspaceSpeed < 0) unidad.hyperspaceSpeed_baseID = -1;
+            if (unidad.length < 0) unidad.length_baseID = -1;
+            if (unidad.crew_efficiency < 0)
+            {
+                unidad.efficiency_baseID = -1;
+                unidad.crew_efficiency = 1; //-1 to account for inheritance, but undefined is the base case of 1
+            }
             if (unidad.highlight == "") unidad.highlight_baseID = -1;
             if (unidad.abilities.Count == 0) unidad.ability_baseID = -1;
             if (unidad.unitabilities.Count == 0) unidad.unitability_baseID = -1;
@@ -6541,6 +6638,17 @@ public static class SharedFunctions
         return corenne;
     }
 
+    public static int CalculateCrewCost(double length, double crew_efficiency)
+    {
+        int corenne = (int)Math.Round(Math.Pow(Math.Pow(length / 4, 2) * length, 0.5) / (50 * crew_efficiency) * 1.5);
+        int roundto = 1;
+        if (corenne > 2000) roundto = 100;
+        else if (corenne > 1000) roundto = 50;
+        else if (corenne > 200) roundto = 10;
+        else if (corenne > 100) roundto = 5;
+        corenne = roundto * (int)Math.Round((double)corenne / roundto);
+        return corenne;
+    }
     public static int CalculateSpaceCost(double cp)
     {
         int unscaledpop = (int)Math.Round(cp / 100); //The difference between cp and round cp is key
@@ -6551,7 +6659,7 @@ public static class SharedFunctions
         int roundto = 50;
         if(corenne > 20000) roundto = 1000;
         else if (corenne > 10000) roundto = 500;
-        else if (5000 > 10000) roundto = 100;
+        else if (corenne > 5000) roundto = 100;
         corenne = roundto * (int)Math.Round((double)corenne / roundto);
         return corenne;
     }
@@ -6567,7 +6675,7 @@ public static class SharedFunctions
     public static int CalculateSpacePop(double cp)
     {
         int corenne = (int)Math.Round(cp / 100);
-        if(corenne > 200)
+        if(corenne > 200) //Length > 11000
         {
             corenne = (int)(200 + (corenne - 200) * Math.Pow(2, (-corenne / 200)));
         }
@@ -7341,6 +7449,8 @@ public struct unit
     public float accel;
     public float turn;
     public float range;
+    public int length;
+    public float crew_efficiency;
     public List<string> categories;
     public List<string> flags;
     public List<string> behaviors;
@@ -7377,6 +7487,8 @@ public struct unit
     public int unitability_baseID;
     public int hyperspaceSpeed_baseID;
     public int highlight_baseID;
+    public int length_baseID;
+    public int efficiency_baseID;
     public hardpoint builtin;
     public List<string> companyunits;
     public List<quantizedObject> consolidatedUnits;
@@ -7595,6 +7707,20 @@ public struct movieLoop
     public string file;
 }
 
+public struct highlight
+{
+    public string name;
+    public string texture;
+    public string texture2;
+    public string rendermode;
+    public string shader;
+
+    public override string ToString()
+    {
+        return name;
+    }
+}
+
 public enum GCType
 {
     Progressive,
@@ -7721,6 +7847,7 @@ public struct entities {
     public static Dictionary<string, ulong> CategoryBitMasks = new Dictionary<string, ulong>(StringComparer.OrdinalIgnoreCase);
 
     public static List<spawnSet> spawnSets = new List<spawnSet>();
+    public static List<highlight> highlights = new List<highlight>();
     public static List<movieLoop> movies = new List<movieLoop>();
 
     public static Bitmap MTmaster;

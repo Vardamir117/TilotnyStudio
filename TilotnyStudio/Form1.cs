@@ -945,6 +945,9 @@ namespace TilotnyStudio
             parsePrereqs(entities.groundCompanies, false);
             parsePrereqs(entities.spaceUnits, true);
 
+            loadscreen.ChangeText("Parsing unit highlights");
+            parseHighlights(entities);
+
             loadscreen.ChangeText("Parsing government mechanics");
             parseGovernment(entities);
 

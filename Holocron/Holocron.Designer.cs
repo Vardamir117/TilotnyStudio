@@ -48,6 +48,7 @@
             this.MatrixSpaceRB = new System.Windows.Forms.RadioButton();
             this.MatrixGrid = new System.Windows.Forms.DataGridView();
             this.ProjectileTab = new System.Windows.Forms.TabPage();
+            this.ProjNameTextBox = new System.Windows.Forms.TextBox();
             this.ProjShieldPierceLabel = new System.Windows.Forms.Label();
             this.MultiProjectileCheckBox = new System.Windows.Forms.CheckBox();
             this.ProjectileUserGotoButton = new System.Windows.Forms.Button();
@@ -64,6 +65,7 @@
             this.ProjectileSearchTextBox = new System.Windows.Forms.TextBox();
             this.ProjectileListBox = new System.Windows.Forms.ListBox();
             this.NameTab = new System.Windows.Forms.TabPage();
+            this.ShipnameDetailTextBox = new System.Windows.Forms.TextBox();
             this.ShipnamesFilterDuplicatesCheckbox = new System.Windows.Forms.CheckBox();
             this.label12 = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
@@ -122,6 +124,7 @@
             this.rbInfluence = new System.Windows.Forms.RadioButton();
             this.rbTiersTraits = new System.Windows.Forms.RadioButton();
             this.AbilityTab = new System.Windows.Forms.TabPage();
+            this.AbilityLookupNameTextBox = new System.Windows.Forms.TextBox();
             this.AbilityUsageLookupGoToButton = new System.Windows.Forms.Button();
             this.AbilityLookupUsageLabel = new System.Windows.Forms.Label();
             this.AbilityUsageLookupListBox = new System.Windows.Forms.ListBox();
@@ -143,6 +146,7 @@
             this.AbilitiesSearchTextBox = new System.Windows.Forms.TextBox();
             this.AbilityLookupListBox = new System.Windows.Forms.ListBox();
             this.TextTab = new System.Windows.Forms.TabPage();
+            this.TextLookupIDTextBox = new System.Windows.Forms.TextBox();
             this.TextLookupRichTextBox = new System.Windows.Forms.RichTextBox();
             this.label56 = new System.Windows.Forms.Label();
             this.TextLookupValueSearchTextBox = new System.Windows.Forms.TextBox();
@@ -151,6 +155,7 @@
             this.TextLookupIDSearchTextBox = new System.Windows.Forms.TextBox();
             this.TextLookupListbox = new System.Windows.Forms.ListBox();
             this.IconTab = new System.Windows.Forms.TabPage();
+            this.IconLookupNameTextBox = new System.Windows.Forms.TextBox();
             this.IconLookupGotoButton = new System.Windows.Forms.Button();
             this.label52 = new System.Windows.Forms.Label();
             this.IconLookupUsageListBox = new System.Windows.Forms.ListBox();
@@ -160,6 +165,7 @@
             this.IconLookupTextBox = new System.Windows.Forms.TextBox();
             this.IconLookupListBox = new System.Windows.Forms.ListBox();
             this.SFXTab = new System.Windows.Forms.TabPage();
+            this.SoundLookupNameTextBox = new System.Windows.Forms.TextBox();
             this.SoundLookupMinLabel = new System.Windows.Forms.Label();
             this.SoundLookupMaxLabel = new System.Windows.Forms.Label();
             this.SoundLookupPlayButton = new System.Windows.Forms.Button();
@@ -170,6 +176,20 @@
             this.label54 = new System.Windows.Forms.Label();
             this.SoundLookupSearchTextBox = new System.Windows.Forms.TextBox();
             this.SoundLookupListBox = new System.Windows.Forms.ListBox();
+            this.HighlightTab = new System.Windows.Forms.TabPage();
+            this.HighlightLookupNameTextBox = new System.Windows.Forms.TextBox();
+            this.HighlightShaderLabel = new System.Windows.Forms.Label();
+            this.HighlightRenderLabel = new System.Windows.Forms.Label();
+            this.HighlightTexture2Label = new System.Windows.Forms.Label();
+            this.HighlightTextureLabel = new System.Windows.Forms.Label();
+            this.HighlightLookupGotoButton = new System.Windows.Forms.Button();
+            this.label57 = new System.Windows.Forms.Label();
+            this.HighlightLookupUsingListBox = new System.Windows.Forms.ListBox();
+            this.HighlightLookupNameLabel = new System.Windows.Forms.Label();
+            this.HighlightLookupPictureBox = new System.Windows.Forms.PictureBox();
+            this.label59 = new System.Windows.Forms.Label();
+            this.HighlightLookupSearchTextBox = new System.Windows.Forms.TextBox();
+            this.HighlightLookupListBox = new System.Windows.Forms.ListBox();
             this.tabUnits = new System.Windows.Forms.TabPage();
             this.UnitListBox = new System.Windows.Forms.ListBox();
             this.SpaceStructureRadioButton = new System.Windows.Forms.RadioButton();
@@ -336,6 +356,10 @@
             this.UnitBTSPanel = new System.Windows.Forms.Panel();
             this.UnitBTSTextBox = new System.Windows.Forms.RichTextBox();
             this.UnitTextPanel = new System.Windows.Forms.Panel();
+            this.UnitNameTextBox = new System.Windows.Forms.TextBox();
+            this.UnitInternalTextBox = new System.Windows.Forms.TextBox();
+            this.HighlightLabel = new System.Windows.Forms.Label();
+            this.GotoHighlightButton = new System.Windows.Forms.Button();
             this.HyperspaceLabel = new System.Windows.Forms.Label();
             this.UnitCPLabel = new System.Windows.Forms.Label();
             this.UnitLengthLabel = new System.Windows.Forms.Label();
@@ -359,6 +383,8 @@
             this.tabPlanets = new System.Windows.Forms.TabPage();
             this.PlanetListBox = new System.Windows.Forms.ListBox();
             this.PlanetPanel = new System.Windows.Forms.Panel();
+            this.PlanetCodeTextBox = new System.Windows.Forms.TextBox();
+            this.PlanetNameTextBox = new System.Windows.Forms.TextBox();
             this.PlanetSharedSpaceSelectAllButton = new System.Windows.Forms.Button();
             this.PlanetSharedGroundSelectAllButton = new System.Windows.Forms.Button();
             this.PlanetSharedGroundGoToButton = new System.Windows.Forms.Button();
@@ -417,6 +443,7 @@
             this.tabGCs = new System.Windows.Forms.TabPage();
             this.GCListBox = new System.Windows.Forms.ListBox();
             this.GCPanel = new System.Windows.Forms.Panel();
+            this.GCNameTextBox = new System.Windows.Forms.TextBox();
             this.ImportSaveFileButton = new System.Windows.Forms.Button();
             this.OpenCampaignFileButton = new System.Windows.Forms.Button();
             this.OpenMovieButton = new System.Windows.Forms.Button();
@@ -467,6 +494,8 @@
             this.GCMapModeCheckBox = new System.Windows.Forms.CheckBox();
             this.tabFactions = new System.Windows.Forms.TabPage();
             this.FactionPanel = new System.Windows.Forms.Panel();
+            this.FactionInternalTextBox = new System.Windows.Forms.TextBox();
+            this.FactionNameTextBox = new System.Windows.Forms.TextBox();
             this.GovernmentTypeLabel = new System.Windows.Forms.Label();
             this.FactionGovernmentGotoButton = new System.Windows.Forms.Button();
             this.label45 = new System.Windows.Forms.Label();
@@ -638,6 +667,8 @@
             this.IconTab.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.IconLookupPictureBox)).BeginInit();
             this.SFXTab.SuspendLayout();
+            this.HighlightTab.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.HighlightLookupPictureBox)).BeginInit();
             this.tabUnits.SuspendLayout();
             this.Unitpanel.SuspendLayout();
             this.UnitSFXPanel.SuspendLayout();
@@ -773,6 +804,7 @@
             this.LookupTabControl.Controls.Add(this.TextTab);
             this.LookupTabControl.Controls.Add(this.IconTab);
             this.LookupTabControl.Controls.Add(this.SFXTab);
+            this.LookupTabControl.Controls.Add(this.HighlightTab);
             this.LookupTabControl.Location = new System.Drawing.Point(3, 3);
             this.LookupTabControl.Name = "LookupTabControl";
             this.LookupTabControl.SelectedIndex = 0;
@@ -858,6 +890,7 @@
             // 
             // ProjectileTab
             // 
+            this.ProjectileTab.Controls.Add(this.ProjNameTextBox);
             this.ProjectileTab.Controls.Add(this.ProjShieldPierceLabel);
             this.ProjectileTab.Controls.Add(this.MultiProjectileCheckBox);
             this.ProjectileTab.Controls.Add(this.ProjectileUserGotoButton);
@@ -879,6 +912,15 @@
             this.ProjectileTab.TabIndex = 9;
             this.ProjectileTab.Text = "Projectiles";
             this.ProjectileTab.UseVisualStyleBackColor = true;
+            // 
+            // ProjNameTextBox
+            // 
+            this.ProjNameTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.ProjNameTextBox.Location = new System.Drawing.Point(381, 48);
+            this.ProjNameTextBox.Name = "ProjNameTextBox";
+            this.ProjNameTextBox.ReadOnly = true;
+            this.ProjNameTextBox.Size = new System.Drawing.Size(427, 24);
+            this.ProjNameTextBox.TabIndex = 115;
             // 
             // ProjShieldPierceLabel
             // 
@@ -1041,6 +1083,7 @@
             // 
             // NameTab
             // 
+            this.NameTab.Controls.Add(this.ShipnameDetailTextBox);
             this.NameTab.Controls.Add(this.ShipnamesFilterDuplicatesCheckbox);
             this.NameTab.Controls.Add(this.label12);
             this.NameTab.Controls.Add(this.label11);
@@ -1061,6 +1104,15 @@
             this.NameTab.TabIndex = 2;
             this.NameTab.Text = "Unit Names";
             this.NameTab.UseVisualStyleBackColor = true;
+            // 
+            // ShipnameDetailTextBox
+            // 
+            this.ShipnameDetailTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.ShipnameDetailTextBox.Location = new System.Drawing.Point(493, 78);
+            this.ShipnameDetailTextBox.Name = "ShipnameDetailTextBox";
+            this.ShipnameDetailTextBox.ReadOnly = true;
+            this.ShipnameDetailTextBox.Size = new System.Drawing.Size(482, 24);
+            this.ShipnameDetailTextBox.TabIndex = 116;
             // 
             // ShipnamesFilterDuplicatesCheckbox
             // 
@@ -1238,9 +1290,9 @@
             this.ShipnameDetailLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.ShipnameDetailLabel.Location = new System.Drawing.Point(437, 80);
             this.ShipnameDetailLabel.Name = "ShipnameDetailLabel";
-            this.ShipnameDetailLabel.Size = new System.Drawing.Size(13, 20);
+            this.ShipnameDetailLabel.Size = new System.Drawing.Size(55, 20);
             this.ShipnameDetailLabel.TabIndex = 3;
-            this.ShipnameDetailLabel.Text = ".";
+            this.ShipnameDetailLabel.Text = "Name:";
             // 
             // label7
             // 
@@ -1312,6 +1364,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.NameText.Location = new System.Drawing.Point(302, 7);
             this.NameText.Name = "NameText";
+            this.NameText.ReadOnly = true;
             this.NameText.Size = new System.Drawing.Size(1168, 735);
             this.NameText.TabIndex = 3;
             this.NameText.Text = "";
@@ -1367,6 +1420,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.MissionText.Location = new System.Drawing.Point(302, 6);
             this.MissionText.Name = "MissionText";
+            this.MissionText.ReadOnly = true;
             this.MissionText.Size = new System.Drawing.Size(1168, 735);
             this.MissionText.TabIndex = 1;
             this.MissionText.Text = "";
@@ -1464,6 +1518,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.SpawnText.Location = new System.Drawing.Point(475, 7);
             this.SpawnText.Name = "SpawnText";
+            this.SpawnText.ReadOnly = true;
             this.SpawnText.Size = new System.Drawing.Size(995, 735);
             this.SpawnText.TabIndex = 3;
             this.SpawnText.Text = "";
@@ -1548,6 +1603,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.StandardFText.Location = new System.Drawing.Point(302, 7);
             this.StandardFText.Name = "StandardFText";
+            this.StandardFText.ReadOnly = true;
             this.StandardFText.Size = new System.Drawing.Size(1168, 735);
             this.StandardFText.TabIndex = 3;
             this.StandardFText.Text = "";
@@ -1602,6 +1658,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.RandomFText.Location = new System.Drawing.Point(302, 7);
             this.RandomFText.Name = "RandomFText";
+            this.RandomFText.ReadOnly = true;
             this.RandomFText.Size = new System.Drawing.Size(1168, 735);
             this.RandomFText.TabIndex = 3;
             this.RandomFText.Text = "";
@@ -1670,6 +1727,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.DocumentationTextBox.Location = new System.Drawing.Point(107, 3);
             this.DocumentationTextBox.Name = "DocumentationTextBox";
+            this.DocumentationTextBox.ReadOnly = true;
             this.DocumentationTextBox.Size = new System.Drawing.Size(1365, 743);
             this.DocumentationTextBox.TabIndex = 6;
             this.DocumentationTextBox.Text = "";
@@ -1698,6 +1756,7 @@
             // 
             // AbilityTab
             // 
+            this.AbilityTab.Controls.Add(this.AbilityLookupNameTextBox);
             this.AbilityTab.Controls.Add(this.AbilityUsageLookupGoToButton);
             this.AbilityTab.Controls.Add(this.AbilityLookupUsageLabel);
             this.AbilityTab.Controls.Add(this.AbilityUsageLookupListBox);
@@ -1720,6 +1779,15 @@
             this.AbilityTab.TabIndex = 12;
             this.AbilityTab.Text = "Abilities";
             this.AbilityTab.UseVisualStyleBackColor = true;
+            // 
+            // AbilityLookupNameTextBox
+            // 
+            this.AbilityLookupNameTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.AbilityLookupNameTextBox.Location = new System.Drawing.Point(541, 54);
+            this.AbilityLookupNameTextBox.Name = "AbilityLookupNameTextBox";
+            this.AbilityLookupNameTextBox.ReadOnly = true;
+            this.AbilityLookupNameTextBox.Size = new System.Drawing.Size(634, 24);
+            this.AbilityLookupNameTextBox.TabIndex = 117;
             // 
             // AbilityUsageLookupGoToButton
             // 
@@ -1768,9 +1836,9 @@
             this.AbilityLookupNameLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.AbilityLookupNameLabel.Location = new System.Drawing.Point(484, 56);
             this.AbilityLookupNameLabel.Name = "AbilityLookupNameLabel";
-            this.AbilityLookupNameLabel.Size = new System.Drawing.Size(51, 20);
+            this.AbilityLookupNameLabel.Size = new System.Drawing.Size(55, 20);
             this.AbilityLookupNameLabel.TabIndex = 23;
-            this.AbilityLookupNameLabel.Text = "Name";
+            this.AbilityLookupNameLabel.Text = "Name:";
             // 
             // AbilityLookupIconPictureBox
             // 
@@ -1929,7 +1997,7 @@
             this.AbilitiesSearchTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.AbilitiesSearchTextBox.Location = new System.Drawing.Point(507, 18);
             this.AbilitiesSearchTextBox.Name = "AbilitiesSearchTextBox";
-            this.AbilitiesSearchTextBox.Size = new System.Drawing.Size(416, 26);
+            this.AbilitiesSearchTextBox.Size = new System.Drawing.Size(667, 26);
             this.AbilitiesSearchTextBox.TabIndex = 12;
             this.toolTip1.SetToolTip(this.AbilitiesSearchTextBox, "Multiple search terms can be separated by semicolons");
             this.AbilitiesSearchTextBox.TextChanged += new System.EventHandler(this.FillLookupAbilityListbox_Hook);
@@ -1948,6 +2016,7 @@
             // 
             // TextTab
             // 
+            this.TextTab.Controls.Add(this.TextLookupIDTextBox);
             this.TextTab.Controls.Add(this.TextLookupRichTextBox);
             this.TextTab.Controls.Add(this.label56);
             this.TextTab.Controls.Add(this.TextLookupValueSearchTextBox);
@@ -1962,12 +2031,24 @@
             this.TextTab.Text = "Text";
             this.TextTab.UseVisualStyleBackColor = true;
             // 
+            // TextLookupIDTextBox
+            // 
+            this.TextLookupIDTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.TextLookupIDTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.TextLookupIDTextBox.Location = new System.Drawing.Point(514, 7);
+            this.TextLookupIDTextBox.Name = "TextLookupIDTextBox";
+            this.TextLookupIDTextBox.ReadOnly = true;
+            this.TextLookupIDTextBox.Size = new System.Drawing.Size(958, 24);
+            this.TextLookupIDTextBox.TabIndex = 118;
+            // 
             // TextLookupRichTextBox
             // 
             this.TextLookupRichTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.TextLookupRichTextBox.Location = new System.Drawing.Point(448, 36);
             this.TextLookupRichTextBox.Name = "TextLookupRichTextBox";
+            this.TextLookupRichTextBox.ReadOnly = true;
             this.TextLookupRichTextBox.Size = new System.Drawing.Size(1024, 340);
             this.TextLookupRichTextBox.TabIndex = 67;
             this.TextLookupRichTextBox.Text = "";
@@ -1998,9 +2079,9 @@
             this.TextLookupIDLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.TextLookupIDLabel.Location = new System.Drawing.Point(448, 9);
             this.TextLookupIDLabel.Name = "TextLookupIDLabel";
-            this.TextLookupIDLabel.Size = new System.Drawing.Size(60, 20);
+            this.TextLookupIDLabel.Size = new System.Drawing.Size(64, 20);
             this.TextLookupIDLabel.TabIndex = 61;
-            this.TextLookupIDLabel.Text = "Text ID";
+            this.TextLookupIDLabel.Text = "Text ID:";
             // 
             // label55
             // 
@@ -2037,6 +2118,7 @@
             // 
             // IconTab
             // 
+            this.IconTab.Controls.Add(this.IconLookupNameTextBox);
             this.IconTab.Controls.Add(this.IconLookupGotoButton);
             this.IconTab.Controls.Add(this.label52);
             this.IconTab.Controls.Add(this.IconLookupUsageListBox);
@@ -2051,6 +2133,15 @@
             this.IconTab.TabIndex = 14;
             this.IconTab.Text = "Icons";
             this.IconTab.UseVisualStyleBackColor = true;
+            // 
+            // IconLookupNameTextBox
+            // 
+            this.IconLookupNameTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.IconLookupNameTextBox.Location = new System.Drawing.Point(393, 6);
+            this.IconLookupNameTextBox.Name = "IconLookupNameTextBox";
+            this.IconLookupNameTextBox.ReadOnly = true;
+            this.IconLookupNameTextBox.Size = new System.Drawing.Size(334, 24);
+            this.IconLookupNameTextBox.TabIndex = 118;
             // 
             // IconLookupGotoButton
             // 
@@ -2090,9 +2181,9 @@
             this.IconLookupNameLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.IconLookupNameLabel.Location = new System.Drawing.Point(301, 6);
             this.IconLookupNameLabel.Name = "IconLookupNameLabel";
-            this.IconLookupNameLabel.Size = new System.Drawing.Size(86, 20);
+            this.IconLookupNameLabel.Size = new System.Drawing.Size(90, 20);
             this.IconLookupNameLabel.TabIndex = 17;
-            this.IconLookupNameLabel.Text = "Icon Name";
+            this.IconLookupNameLabel.Text = "Icon Name:";
             // 
             // IconLookupPictureBox
             // 
@@ -2137,6 +2228,7 @@
             // 
             // SFXTab
             // 
+            this.SFXTab.Controls.Add(this.SoundLookupNameTextBox);
             this.SFXTab.Controls.Add(this.SoundLookupMinLabel);
             this.SFXTab.Controls.Add(this.SoundLookupMaxLabel);
             this.SFXTab.Controls.Add(this.SoundLookupPlayButton);
@@ -2153,6 +2245,15 @@
             this.SFXTab.TabIndex = 15;
             this.SFXTab.Text = "SFX";
             this.SFXTab.UseVisualStyleBackColor = true;
+            // 
+            // SoundLookupNameTextBox
+            // 
+            this.SoundLookupNameTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.SoundLookupNameTextBox.Location = new System.Drawing.Point(417, 6);
+            this.SoundLookupNameTextBox.Name = "SoundLookupNameTextBox";
+            this.SoundLookupNameTextBox.ReadOnly = true;
+            this.SoundLookupNameTextBox.Size = new System.Drawing.Size(310, 24);
+            this.SoundLookupNameTextBox.TabIndex = 119;
             // 
             // SoundLookupMinLabel
             // 
@@ -2259,6 +2360,160 @@
             this.SoundLookupListBox.Size = new System.Drawing.Size(288, 706);
             this.SoundLookupListBox.TabIndex = 58;
             this.SoundLookupListBox.SelectedIndexChanged += new System.EventHandler(this.SoundLookupListBox_SelectedIndexChanged);
+            // 
+            // HighlightTab
+            // 
+            this.HighlightTab.Controls.Add(this.HighlightLookupNameTextBox);
+            this.HighlightTab.Controls.Add(this.HighlightShaderLabel);
+            this.HighlightTab.Controls.Add(this.HighlightRenderLabel);
+            this.HighlightTab.Controls.Add(this.HighlightTexture2Label);
+            this.HighlightTab.Controls.Add(this.HighlightTextureLabel);
+            this.HighlightTab.Controls.Add(this.HighlightLookupGotoButton);
+            this.HighlightTab.Controls.Add(this.label57);
+            this.HighlightTab.Controls.Add(this.HighlightLookupUsingListBox);
+            this.HighlightTab.Controls.Add(this.HighlightLookupNameLabel);
+            this.HighlightTab.Controls.Add(this.HighlightLookupPictureBox);
+            this.HighlightTab.Controls.Add(this.label59);
+            this.HighlightTab.Controls.Add(this.HighlightLookupSearchTextBox);
+            this.HighlightTab.Controls.Add(this.HighlightLookupListBox);
+            this.HighlightTab.Location = new System.Drawing.Point(4, 22);
+            this.HighlightTab.Name = "HighlightTab";
+            this.HighlightTab.Size = new System.Drawing.Size(1476, 749);
+            this.HighlightTab.TabIndex = 16;
+            this.HighlightTab.Text = "Highlight";
+            this.HighlightTab.UseVisualStyleBackColor = true;
+            // 
+            // HighlightLookupNameTextBox
+            // 
+            this.HighlightLookupNameTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.HighlightLookupNameTextBox.Location = new System.Drawing.Point(420, 4);
+            this.HighlightLookupNameTextBox.Name = "HighlightLookupNameTextBox";
+            this.HighlightLookupNameTextBox.ReadOnly = true;
+            this.HighlightLookupNameTextBox.Size = new System.Drawing.Size(307, 24);
+            this.HighlightLookupNameTextBox.TabIndex = 120;
+            // 
+            // HighlightShaderLabel
+            // 
+            this.HighlightShaderLabel.AutoSize = true;
+            this.HighlightShaderLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.HighlightShaderLabel.Location = new System.Drawing.Point(301, 86);
+            this.HighlightShaderLabel.Name = "HighlightShaderLabel";
+            this.HighlightShaderLabel.Size = new System.Drawing.Size(61, 20);
+            this.HighlightShaderLabel.TabIndex = 69;
+            this.HighlightShaderLabel.Text = "Shader";
+            // 
+            // HighlightRenderLabel
+            // 
+            this.HighlightRenderLabel.AutoSize = true;
+            this.HighlightRenderLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.HighlightRenderLabel.Location = new System.Drawing.Point(301, 66);
+            this.HighlightRenderLabel.Name = "HighlightRenderLabel";
+            this.HighlightRenderLabel.Size = new System.Drawing.Size(106, 20);
+            this.HighlightRenderLabel.TabIndex = 68;
+            this.HighlightRenderLabel.Text = "Render Mode";
+            // 
+            // HighlightTexture2Label
+            // 
+            this.HighlightTexture2Label.AutoSize = true;
+            this.HighlightTexture2Label.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.HighlightTexture2Label.Location = new System.Drawing.Point(301, 46);
+            this.HighlightTexture2Label.Name = "HighlightTexture2Label";
+            this.HighlightTexture2Label.Size = new System.Drawing.Size(71, 20);
+            this.HighlightTexture2Label.TabIndex = 67;
+            this.HighlightTexture2Label.Text = "Texture2";
+            // 
+            // HighlightTextureLabel
+            // 
+            this.HighlightTextureLabel.AutoSize = true;
+            this.HighlightTextureLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.HighlightTextureLabel.Location = new System.Drawing.Point(301, 26);
+            this.HighlightTextureLabel.Name = "HighlightTextureLabel";
+            this.HighlightTextureLabel.Size = new System.Drawing.Size(62, 20);
+            this.HighlightTextureLabel.TabIndex = 66;
+            this.HighlightTextureLabel.Text = "Texture";
+            // 
+            // HighlightLookupGotoButton
+            // 
+            this.HighlightLookupGotoButton.Location = new System.Drawing.Point(1137, 4);
+            this.HighlightLookupGotoButton.Name = "HighlightLookupGotoButton";
+            this.HighlightLookupGotoButton.Size = new System.Drawing.Size(64, 23);
+            this.HighlightLookupGotoButton.TabIndex = 65;
+            this.HighlightLookupGotoButton.Text = "Go to unit";
+            this.HighlightLookupGotoButton.UseVisualStyleBackColor = true;
+            this.HighlightLookupGotoButton.Click += new System.EventHandler(this.HighlightLookupGotoButton_Click);
+            // 
+            // label57
+            // 
+            this.label57.AutoSize = true;
+            this.label57.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label57.Location = new System.Drawing.Point(729, 4);
+            this.label57.Name = "label57";
+            this.label57.Size = new System.Drawing.Size(95, 20);
+            this.label57.TabIndex = 64;
+            this.label57.Text = "Units Using:";
+            this.toolTip1.SetToolTip(this.label57, "Companies that contain this unit");
+            // 
+            // HighlightLookupUsingListBox
+            // 
+            this.HighlightLookupUsingListBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
+            this.HighlightLookupUsingListBox.FormattingEnabled = true;
+            this.HighlightLookupUsingListBox.Location = new System.Drawing.Point(733, 26);
+            this.HighlightLookupUsingListBox.Name = "HighlightLookupUsingListBox";
+            this.HighlightLookupUsingListBox.Size = new System.Drawing.Size(468, 719);
+            this.HighlightLookupUsingListBox.TabIndex = 63;
+            this.toolTip1.SetToolTip(this.HighlightLookupUsingListBox, "Units that use this this icon for themselves or their ability");
+            // 
+            // HighlightLookupNameLabel
+            // 
+            this.HighlightLookupNameLabel.AutoSize = true;
+            this.HighlightLookupNameLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.HighlightLookupNameLabel.Location = new System.Drawing.Point(301, 6);
+            this.HighlightLookupNameLabel.Name = "HighlightLookupNameLabel";
+            this.HighlightLookupNameLabel.Size = new System.Drawing.Size(121, 20);
+            this.HighlightLookupNameLabel.TabIndex = 62;
+            this.HighlightLookupNameLabel.Text = "Highlight Name:";
+            // 
+            // HighlightLookupPictureBox
+            // 
+            this.HighlightLookupPictureBox.Location = new System.Drawing.Point(301, 113);
+            this.HighlightLookupPictureBox.Name = "HighlightLookupPictureBox";
+            this.HighlightLookupPictureBox.Size = new System.Drawing.Size(426, 426);
+            this.HighlightLookupPictureBox.TabIndex = 61;
+            this.HighlightLookupPictureBox.TabStop = false;
+            this.toolTip1.SetToolTip(this.HighlightLookupPictureBox, "Right click to export");
+            this.HighlightLookupPictureBox.Click += new System.EventHandler(this.HighlightLookupPictureBox_Click);
+            // 
+            // label59
+            // 
+            this.label59.AutoSize = true;
+            this.label59.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label59.Location = new System.Drawing.Point(3, 6);
+            this.label59.Name = "label59";
+            this.label59.Size = new System.Drawing.Size(64, 20);
+            this.label59.TabIndex = 60;
+            this.label59.Text = "Search:";
+            // 
+            // HighlightLookupSearchTextBox
+            // 
+            this.HighlightLookupSearchTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.HighlightLookupSearchTextBox.Location = new System.Drawing.Point(73, 3);
+            this.HighlightLookupSearchTextBox.Name = "HighlightLookupSearchTextBox";
+            this.HighlightLookupSearchTextBox.Size = new System.Drawing.Size(222, 26);
+            this.HighlightLookupSearchTextBox.TabIndex = 59;
+            this.toolTip1.SetToolTip(this.HighlightLookupSearchTextBox, "Multiple search terms can be separated by semicolons");
+            this.HighlightLookupSearchTextBox.TextChanged += new System.EventHandler(this.HighlightLookupSearchTextBox_TextChanged);
+            // 
+            // HighlightLookupListBox
+            // 
+            this.HighlightLookupListBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
+            this.HighlightLookupListBox.FormattingEnabled = true;
+            this.HighlightLookupListBox.Location = new System.Drawing.Point(7, 34);
+            this.HighlightLookupListBox.Name = "HighlightLookupListBox";
+            this.HighlightLookupListBox.Size = new System.Drawing.Size(288, 706);
+            this.HighlightLookupListBox.TabIndex = 58;
+            this.HighlightLookupListBox.SelectedIndexChanged += new System.EventHandler(this.HighlightLookupListBox_SelectedIndexChanged);
             // 
             // tabUnits
             // 
@@ -2583,7 +2838,7 @@
             this.UnitSFXPanel.Controls.Add(this.UnitPlaySoundButton);
             this.UnitSFXPanel.Controls.Add(this.UnitSampleListBox);
             this.UnitSFXPanel.Controls.Add(this.UnitSFXListbox);
-            this.UnitSFXPanel.Location = new System.Drawing.Point(32, 1595);
+            this.UnitSFXPanel.Location = new System.Drawing.Point(32, 1626);
             this.UnitSFXPanel.Name = "UnitSFXPanel";
             this.UnitSFXPanel.Size = new System.Drawing.Size(1039, 298);
             this.UnitSFXPanel.TabIndex = 12;
@@ -2753,7 +3008,7 @@
             // CollapseUnitSFXPanel
             // 
             this.CollapseUnitSFXPanel.Font = new System.Drawing.Font("Microsoft Sans Serif", 6.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.CollapseUnitSFXPanel.Location = new System.Drawing.Point(5, 1595);
+            this.CollapseUnitSFXPanel.Location = new System.Drawing.Point(5, 1624);
             this.CollapseUnitSFXPanel.Name = "CollapseUnitSFXPanel";
             this.CollapseUnitSFXPanel.Size = new System.Drawing.Size(24, 19);
             this.CollapseUnitSFXPanel.TabIndex = 11;
@@ -2765,7 +3020,7 @@
             // CollapseUnitAvailPanel
             // 
             this.CollapseUnitAvailPanel.Font = new System.Drawing.Font("Microsoft Sans Serif", 6.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.CollapseUnitAvailPanel.Location = new System.Drawing.Point(5, 411);
+            this.CollapseUnitAvailPanel.Location = new System.Drawing.Point(5, 442);
             this.CollapseUnitAvailPanel.Name = "CollapseUnitAvailPanel";
             this.CollapseUnitAvailPanel.Size = new System.Drawing.Size(24, 19);
             this.CollapseUnitAvailPanel.TabIndex = 10;
@@ -2802,7 +3057,7 @@
             this.UnitAvailPanel.Controls.Add(this.ReqStructuresListBox);
             this.UnitAvailPanel.Controls.Add(this.SpawnSetLabel);
             this.UnitAvailPanel.Controls.Add(this.UnitSpawnSetListBox);
-            this.UnitAvailPanel.Location = new System.Drawing.Point(32, 411);
+            this.UnitAvailPanel.Location = new System.Drawing.Point(32, 442);
             this.UnitAvailPanel.Name = "UnitAvailPanel";
             this.UnitAvailPanel.Size = new System.Drawing.Size(1039, 403);
             this.UnitAvailPanel.TabIndex = 9;
@@ -3102,7 +3357,7 @@
             this.UnitAbilityPanel.Controls.Add(this.AbilityPictureBox);
             this.UnitAbilityPanel.Controls.Add(this.AbilityListBox);
             this.UnitAbilityPanel.Controls.Add(this.UnitAbilityListBox);
-            this.UnitAbilityPanel.Location = new System.Drawing.Point(32, 1404);
+            this.UnitAbilityPanel.Location = new System.Drawing.Point(32, 1435);
             this.UnitAbilityPanel.Name = "UnitAbilityPanel";
             this.UnitAbilityPanel.Size = new System.Drawing.Size(1039, 180);
             this.UnitAbilityPanel.TabIndex = 8;
@@ -3355,7 +3610,7 @@
             // CollapseUnitSubunitPanel
             // 
             this.CollapseUnitSubunitPanel.Font = new System.Drawing.Font("Microsoft Sans Serif", 6.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.CollapseUnitSubunitPanel.Location = new System.Drawing.Point(5, 1225);
+            this.CollapseUnitSubunitPanel.Location = new System.Drawing.Point(5, 1255);
             this.CollapseUnitSubunitPanel.Name = "CollapseUnitSubunitPanel";
             this.CollapseUnitSubunitPanel.Size = new System.Drawing.Size(24, 19);
             this.CollapseUnitSubunitPanel.TabIndex = 7;
@@ -3378,7 +3633,7 @@
             this.UnitSubunitPanel.Controls.Add(this.SubUnitLabel);
             this.UnitSubunitPanel.Controls.Add(this.UnitSubSquadListbox);
             this.UnitSubunitPanel.Controls.Add(this.UnitSubunitListbox);
-            this.UnitSubunitPanel.Location = new System.Drawing.Point(32, 1225);
+            this.UnitSubunitPanel.Location = new System.Drawing.Point(32, 1256);
             this.UnitSubunitPanel.Name = "UnitSubunitPanel";
             this.UnitSubunitPanel.Size = new System.Drawing.Size(1039, 166);
             this.UnitSubunitPanel.TabIndex = 6;
@@ -3576,7 +3831,7 @@
             // CollapseUnitAbilityPanel
             // 
             this.CollapseUnitAbilityPanel.Font = new System.Drawing.Font("Microsoft Sans Serif", 6.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.CollapseUnitAbilityPanel.Location = new System.Drawing.Point(5, 1404);
+            this.CollapseUnitAbilityPanel.Location = new System.Drawing.Point(5, 1434);
             this.CollapseUnitAbilityPanel.Name = "CollapseUnitAbilityPanel";
             this.CollapseUnitAbilityPanel.Size = new System.Drawing.Size(24, 19);
             this.CollapseUnitAbilityPanel.TabIndex = 5;
@@ -3588,7 +3843,7 @@
             // CollapseUnitStatPanel
             // 
             this.CollapseUnitStatPanel.Font = new System.Drawing.Font("Microsoft Sans Serif", 6.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.CollapseUnitStatPanel.Location = new System.Drawing.Point(5, 816);
+            this.CollapseUnitStatPanel.Location = new System.Drawing.Point(5, 850);
             this.CollapseUnitStatPanel.Name = "CollapseUnitStatPanel";
             this.CollapseUnitStatPanel.Size = new System.Drawing.Size(24, 19);
             this.CollapseUnitStatPanel.TabIndex = 4;
@@ -3657,7 +3912,7 @@
             this.UnitStatPanel.Controls.Add(this.UnitSpeedLabel);
             this.UnitStatPanel.Controls.Add(this.UnitShieldLabel);
             this.UnitStatPanel.Controls.Add(this.UnitHpLabel);
-            this.UnitStatPanel.Location = new System.Drawing.Point(32, 820);
+            this.UnitStatPanel.Location = new System.Drawing.Point(32, 851);
             this.UnitStatPanel.Name = "UnitStatPanel";
             this.UnitStatPanel.Size = new System.Drawing.Size(1039, 396);
             this.UnitStatPanel.TabIndex = 2;
@@ -4181,7 +4436,7 @@
             // UnitBTSPanel
             // 
             this.UnitBTSPanel.Controls.Add(this.UnitBTSTextBox);
-            this.UnitBTSPanel.Location = new System.Drawing.Point(32, 1899);
+            this.UnitBTSPanel.Location = new System.Drawing.Point(32, 1930);
             this.UnitBTSPanel.Name = "UnitBTSPanel";
             this.UnitBTSPanel.Size = new System.Drawing.Size(1039, 150);
             this.UnitBTSPanel.TabIndex = 1;
@@ -4197,6 +4452,10 @@
             // 
             // UnitTextPanel
             // 
+            this.UnitTextPanel.Controls.Add(this.UnitNameTextBox);
+            this.UnitTextPanel.Controls.Add(this.UnitInternalTextBox);
+            this.UnitTextPanel.Controls.Add(this.HighlightLabel);
+            this.UnitTextPanel.Controls.Add(this.GotoHighlightButton);
             this.UnitTextPanel.Controls.Add(this.HyperspaceLabel);
             this.UnitTextPanel.Controls.Add(this.UnitCPLabel);
             this.UnitTextPanel.Controls.Add(this.UnitLengthLabel);
@@ -4215,11 +4474,48 @@
             this.UnitTextPanel.Controls.Add(this.UnitNameLabel);
             this.UnitTextPanel.Controls.Add(this.UnitCostLabel);
             this.UnitTextPanel.Controls.Add(this.UnitPopLabel);
-            this.UnitTextPanel.Location = new System.Drawing.Point(35, 33);
+            this.UnitTextPanel.Location = new System.Drawing.Point(32, 33);
             this.UnitTextPanel.Name = "UnitTextPanel";
-            this.UnitTextPanel.Size = new System.Drawing.Size(1039, 377);
+            this.UnitTextPanel.Size = new System.Drawing.Size(1039, 403);
             this.UnitTextPanel.TabIndex = 0;
             this.UnitTextPanel.Tag = "";
+            // 
+            // UnitNameTextBox
+            // 
+            this.UnitNameTextBox.Location = new System.Drawing.Point(134, 3);
+            this.UnitNameTextBox.Name = "UnitNameTextBox";
+            this.UnitNameTextBox.ReadOnly = true;
+            this.UnitNameTextBox.Size = new System.Drawing.Size(328, 20);
+            this.UnitNameTextBox.TabIndex = 55;
+            // 
+            // UnitInternalTextBox
+            // 
+            this.UnitInternalTextBox.Location = new System.Drawing.Point(539, 4);
+            this.UnitInternalTextBox.Name = "UnitInternalTextBox";
+            this.UnitInternalTextBox.ReadOnly = true;
+            this.UnitInternalTextBox.Size = new System.Drawing.Size(364, 20);
+            this.UnitInternalTextBox.TabIndex = 54;
+            // 
+            // HighlightLabel
+            // 
+            this.HighlightLabel.AutoSize = true;
+            this.HighlightLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.HighlightLabel.Location = new System.Drawing.Point(57, 342);
+            this.HighlightLabel.Name = "HighlightLabel";
+            this.HighlightLabel.Size = new System.Drawing.Size(72, 13);
+            this.HighlightLabel.TabIndex = 53;
+            this.HighlightLabel.Text = "Maintenance:";
+            this.toolTip1.SetToolTip(this.HighlightLabel, "The underlay (factional icon for heroes, role markers on infantry)");
+            // 
+            // GotoHighlightButton
+            // 
+            this.GotoHighlightButton.Location = new System.Drawing.Point(3, 337);
+            this.GotoHighlightButton.Name = "GotoHighlightButton";
+            this.GotoHighlightButton.Size = new System.Drawing.Size(48, 23);
+            this.GotoHighlightButton.TabIndex = 52;
+            this.GotoHighlightButton.Text = "Go to";
+            this.GotoHighlightButton.UseVisualStyleBackColor = true;
+            this.GotoHighlightButton.Click += new System.EventHandler(this.GotoHighlightButton_Click);
             // 
             // HyperspaceLabel
             // 
@@ -4261,7 +4557,7 @@
             this.VariantLabel.AutoSize = true;
             this.VariantLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.VariantLabel.ForeColor = System.Drawing.SystemColors.HotTrack;
-            this.VariantLabel.Location = new System.Drawing.Point(3, 340);
+            this.VariantLabel.Location = new System.Drawing.Point(3, 362);
             this.VariantLabel.Name = "VariantLabel";
             this.VariantLabel.Size = new System.Drawing.Size(10, 13);
             this.VariantLabel.TabIndex = 17;
@@ -4285,6 +4581,7 @@
             // 
             this.ShipNameRichTextBox.Location = new System.Drawing.Point(909, 6);
             this.ShipNameRichTextBox.Name = "ShipNameRichTextBox";
+            this.ShipNameRichTextBox.ReadOnly = true;
             this.ShipNameRichTextBox.Size = new System.Drawing.Size(127, 323);
             this.ShipNameRichTextBox.TabIndex = 15;
             this.ShipNameRichTextBox.Text = "";
@@ -4390,9 +4687,9 @@
             this.UnitNameLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.UnitNameLabel.Location = new System.Drawing.Point(80, 2);
             this.UnitNameLabel.Name = "UnitNameLabel";
-            this.UnitNameLabel.Size = new System.Drawing.Size(13, 20);
+            this.UnitNameLabel.Size = new System.Drawing.Size(55, 20);
             this.UnitNameLabel.TabIndex = 1;
-            this.UnitNameLabel.Text = ".";
+            this.UnitNameLabel.Text = "Name:";
             // 
             // UnitCostLabel
             // 
@@ -4467,6 +4764,8 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.PlanetPanel.AutoScroll = true;
+            this.PlanetPanel.Controls.Add(this.PlanetCodeTextBox);
+            this.PlanetPanel.Controls.Add(this.PlanetNameTextBox);
             this.PlanetPanel.Controls.Add(this.PlanetSharedSpaceSelectAllButton);
             this.PlanetPanel.Controls.Add(this.PlanetSharedGroundSelectAllButton);
             this.PlanetPanel.Controls.Add(this.PlanetSharedGroundGoToButton);
@@ -4526,6 +4825,24 @@
             this.PlanetPanel.Name = "PlanetPanel";
             this.PlanetPanel.Size = new System.Drawing.Size(1288, 775);
             this.PlanetPanel.TabIndex = 63;
+            // 
+            // PlanetCodeTextBox
+            // 
+            this.PlanetCodeTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.PlanetCodeTextBox.Location = new System.Drawing.Point(840, 3);
+            this.PlanetCodeTextBox.Name = "PlanetCodeTextBox";
+            this.PlanetCodeTextBox.ReadOnly = true;
+            this.PlanetCodeTextBox.Size = new System.Drawing.Size(99, 21);
+            this.PlanetCodeTextBox.TabIndex = 121;
+            // 
+            // PlanetNameTextBox
+            // 
+            this.PlanetNameTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.PlanetNameTextBox.Location = new System.Drawing.Point(566, 2);
+            this.PlanetNameTextBox.Name = "PlanetNameTextBox";
+            this.PlanetNameTextBox.ReadOnly = true;
+            this.PlanetNameTextBox.Size = new System.Drawing.Size(180, 24);
+            this.PlanetNameTextBox.TabIndex = 120;
             // 
             // PlanetSharedSpaceSelectAllButton
             // 
@@ -5046,7 +5363,7 @@
             // 
             this.PlanetCodeLabel.AutoSize = true;
             this.PlanetCodeLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.PlanetCodeLabel.Location = new System.Drawing.Point(744, 3);
+            this.PlanetCodeLabel.Location = new System.Drawing.Point(748, 6);
             this.PlanetCodeLabel.Name = "PlanetCodeLabel";
             this.PlanetCodeLabel.Size = new System.Drawing.Size(94, 16);
             this.PlanetCodeLabel.TabIndex = 65;
@@ -5058,9 +5375,9 @@
             this.PlanetNameLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.PlanetNameLabel.Location = new System.Drawing.Point(509, 3);
             this.PlanetNameLabel.Name = "PlanetNameLabel";
-            this.PlanetNameLabel.Size = new System.Drawing.Size(13, 20);
+            this.PlanetNameLabel.Size = new System.Drawing.Size(55, 20);
             this.PlanetNameLabel.TabIndex = 64;
-            this.PlanetNameLabel.Text = ".";
+            this.PlanetNameLabel.Text = "Name:";
             // 
             // PlanetPictureBox
             // 
@@ -5108,6 +5425,7 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.GCPanel.AutoScroll = true;
+            this.GCPanel.Controls.Add(this.GCNameTextBox);
             this.GCPanel.Controls.Add(this.ImportSaveFileButton);
             this.GCPanel.Controls.Add(this.OpenCampaignFileButton);
             this.GCPanel.Controls.Add(this.OpenMovieButton);
@@ -5161,6 +5479,15 @@
             this.GCPanel.Size = new System.Drawing.Size(1081, 769);
             this.GCPanel.TabIndex = 64;
             // 
+            // GCNameTextBox
+            // 
+            this.GCNameTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.GCNameTextBox.Location = new System.Drawing.Point(684, 4);
+            this.GCNameTextBox.Name = "GCNameTextBox";
+            this.GCNameTextBox.ReadOnly = true;
+            this.GCNameTextBox.Size = new System.Drawing.Size(377, 24);
+            this.GCNameTextBox.TabIndex = 116;
+            // 
             // ImportSaveFileButton
             // 
             this.ImportSaveFileButton.Location = new System.Drawing.Point(3, 120);
@@ -5176,7 +5503,7 @@
             // OpenCampaignFileButton
             // 
             this.OpenCampaignFileButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.OpenCampaignFileButton.Location = new System.Drawing.Point(959, 6);
+            this.OpenCampaignFileButton.Location = new System.Drawing.Point(808, 31);
             this.OpenCampaignFileButton.Name = "OpenCampaignFileButton";
             this.OpenCampaignFileButton.Size = new System.Drawing.Size(124, 22);
             this.OpenCampaignFileButton.TabIndex = 113;
@@ -5567,7 +5894,7 @@
             // 
             this.GCInternalNameLabel.AutoSize = true;
             this.GCInternalNameLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.GCInternalNameLabel.Location = new System.Drawing.Point(959, 27);
+            this.GCInternalNameLabel.Location = new System.Drawing.Point(959, 30);
             this.GCInternalNameLabel.Name = "GCInternalNameLabel";
             this.GCInternalNameLabel.Size = new System.Drawing.Size(76, 13);
             this.GCInternalNameLabel.TabIndex = 71;
@@ -5577,7 +5904,7 @@
             // 
             this.GCCampaignSetLabel.AutoSize = true;
             this.GCCampaignSetLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.GCCampaignSetLabel.Location = new System.Drawing.Point(627, 27);
+            this.GCCampaignSetLabel.Location = new System.Drawing.Point(627, 30);
             this.GCCampaignSetLabel.Name = "GCCampaignSetLabel";
             this.GCCampaignSetLabel.Size = new System.Drawing.Size(76, 13);
             this.GCCampaignSetLabel.TabIndex = 70;
@@ -5709,6 +6036,8 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.FactionPanel.AutoScroll = true;
+            this.FactionPanel.Controls.Add(this.FactionInternalTextBox);
+            this.FactionPanel.Controls.Add(this.FactionNameTextBox);
             this.FactionPanel.Controls.Add(this.GovernmentTypeLabel);
             this.FactionPanel.Controls.Add(this.FactionGovernmentGotoButton);
             this.FactionPanel.Controls.Add(this.label45);
@@ -5755,6 +6084,24 @@
             this.FactionPanel.Name = "FactionPanel";
             this.FactionPanel.Size = new System.Drawing.Size(1203, 775);
             this.FactionPanel.TabIndex = 1;
+            // 
+            // FactionInternalTextBox
+            // 
+            this.FactionInternalTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.FactionInternalTextBox.Location = new System.Drawing.Point(546, 13);
+            this.FactionInternalTextBox.Name = "FactionInternalTextBox";
+            this.FactionInternalTextBox.ReadOnly = true;
+            this.FactionInternalTextBox.Size = new System.Drawing.Size(227, 24);
+            this.FactionInternalTextBox.TabIndex = 115;
+            // 
+            // FactionNameTextBox
+            // 
+            this.FactionNameTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.FactionNameTextBox.Location = new System.Drawing.Point(68, 12);
+            this.FactionNameTextBox.Name = "FactionNameTextBox";
+            this.FactionNameTextBox.ReadOnly = true;
+            this.FactionNameTextBox.Size = new System.Drawing.Size(364, 24);
+            this.FactionNameTextBox.TabIndex = 114;
             // 
             // GovernmentTypeLabel
             // 
@@ -5810,7 +6157,7 @@
             // 
             this.FactionAliasLabel.AutoSize = true;
             this.FactionAliasLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.FactionAliasLabel.Location = new System.Drawing.Point(431, 54);
+            this.FactionAliasLabel.Location = new System.Drawing.Point(431, 55);
             this.FactionAliasLabel.Name = "FactionAliasLabel";
             this.FactionAliasLabel.Size = new System.Drawing.Size(47, 20);
             this.FactionAliasLabel.TabIndex = 108;
@@ -5973,8 +6320,6 @@
             this.FactionDescLabel.Size = new System.Drawing.Size(1171, 69);
             this.FactionDescLabel.TabIndex = 89;
             this.FactionDescLabel.Text = "Description:";
-            this.toolTip1.SetToolTip(this.FactionDescLabel, "The primary color of the faction, on the galactic map, minimap, and several other" +
-        " places");
             // 
             // FactionLColorLabel
             // 
@@ -6014,7 +6359,7 @@
             // 
             this.FactionAbbreviationLabel.AutoSize = true;
             this.FactionAbbreviationLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.FactionAbbreviationLabel.Location = new System.Drawing.Point(12, 34);
+            this.FactionAbbreviationLabel.Location = new System.Drawing.Point(12, 35);
             this.FactionAbbreviationLabel.Name = "FactionAbbreviationLabel";
             this.FactionAbbreviationLabel.Size = new System.Drawing.Size(101, 20);
             this.FactionAbbreviationLabel.TabIndex = 85;
@@ -6027,7 +6372,7 @@
             // 
             this.FactionAILabel.AutoSize = true;
             this.FactionAILabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.FactionAILabel.Location = new System.Drawing.Point(431, 34);
+            this.FactionAILabel.Location = new System.Drawing.Point(431, 35);
             this.FactionAILabel.Name = "FactionAILabel";
             this.FactionAILabel.Size = new System.Drawing.Size(67, 20);
             this.FactionAILabel.TabIndex = 84;
@@ -6040,7 +6385,7 @@
             // 
             this.FactionLuaNameLabel.AutoSize = true;
             this.FactionLuaNameLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.FactionLuaNameLabel.Location = new System.Drawing.Point(12, 54);
+            this.FactionLuaNameLabel.Location = new System.Drawing.Point(12, 55);
             this.FactionLuaNameLabel.Name = "FactionLuaNameLabel";
             this.FactionLuaNameLabel.Size = new System.Drawing.Size(86, 20);
             this.FactionLuaNameLabel.TabIndex = 83;
@@ -7594,7 +7939,7 @@
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MainMenuStrip = this.menuStrip1;
             this.Name = "Holocron";
-            this.Text = "EaWX Holocron v0.5b";
+            this.Text = "EaWX Holocron v0.5d";
             this.Load += new System.EventHandler(this.Holocron_Load);
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
@@ -7634,6 +7979,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.IconLookupPictureBox)).EndInit();
             this.SFXTab.ResumeLayout(false);
             this.SFXTab.PerformLayout();
+            this.HighlightTab.ResumeLayout(false);
+            this.HighlightTab.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.HighlightLookupPictureBox)).EndInit();
             this.tabUnits.ResumeLayout(false);
             this.tabUnits.PerformLayout();
             this.Unitpanel.ResumeLayout(false);
@@ -8281,6 +8629,35 @@
         private System.Windows.Forms.Label SoundLookupMinLabel;
         private System.Windows.Forms.Label SoundLookupMaxLabel;
         private System.Windows.Forms.Button ImportSaveFileButton;
+        private System.Windows.Forms.Button GotoHighlightButton;
+        private System.Windows.Forms.TabPage HighlightTab;
+        private System.Windows.Forms.Button HighlightLookupGotoButton;
+        private System.Windows.Forms.Label label57;
+        private System.Windows.Forms.ListBox HighlightLookupUsingListBox;
+        private System.Windows.Forms.Label HighlightLookupNameLabel;
+        private System.Windows.Forms.PictureBox HighlightLookupPictureBox;
+        private System.Windows.Forms.Label label59;
+        private System.Windows.Forms.TextBox HighlightLookupSearchTextBox;
+        private System.Windows.Forms.ListBox HighlightLookupListBox;
+        private System.Windows.Forms.Label HighlightLabel;
+        private System.Windows.Forms.Label HighlightShaderLabel;
+        private System.Windows.Forms.Label HighlightRenderLabel;
+        private System.Windows.Forms.Label HighlightTexture2Label;
+        private System.Windows.Forms.Label HighlightTextureLabel;
+        private System.Windows.Forms.TextBox UnitInternalTextBox;
+        private System.Windows.Forms.TextBox UnitNameTextBox;
+        private System.Windows.Forms.TextBox FactionInternalTextBox;
+        private System.Windows.Forms.TextBox FactionNameTextBox;
+        private System.Windows.Forms.TextBox GCNameTextBox;
+        private System.Windows.Forms.TextBox PlanetCodeTextBox;
+        private System.Windows.Forms.TextBox PlanetNameTextBox;
+        private System.Windows.Forms.TextBox ProjNameTextBox;
+        private System.Windows.Forms.TextBox ShipnameDetailTextBox;
+        private System.Windows.Forms.TextBox AbilityLookupNameTextBox;
+        private System.Windows.Forms.TextBox TextLookupIDTextBox;
+        private System.Windows.Forms.TextBox IconLookupNameTextBox;
+        private System.Windows.Forms.TextBox SoundLookupNameTextBox;
+        private System.Windows.Forms.TextBox HighlightLookupNameTextBox;
     }
 }
 

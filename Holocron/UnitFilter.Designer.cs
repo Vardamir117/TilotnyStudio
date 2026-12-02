@@ -96,6 +96,10 @@ namespace Holocron
             this.IncomePanel = new System.Windows.Forms.Panel();
             this.SkirmishListBox = new System.Windows.Forms.ListBox();
             this.SquadronListBox = new System.Windows.Forms.ListBox();
+            this.HeroPanel = new System.Windows.Forms.Panel();
+            this.HeroFalseRB = new System.Windows.Forms.RadioButton();
+            this.HeroTrueRB = new System.Windows.Forms.RadioButton();
+            this.HeroAnyButton = new System.Windows.Forms.RadioButton();
             ((System.ComponentModel.ISupportInitialize)(this.ShipyardUpDown)).BeginInit();
             this.BuildPanel.SuspendLayout();
             this.PlanetPanel.SuspendLayout();
@@ -107,6 +111,7 @@ namespace Holocron
             this.DiscountPanel.SuspendLayout();
             this.CommandPanel.SuspendLayout();
             this.IncomePanel.SuspendLayout();
+            this.HeroPanel.SuspendLayout();
             this.SuspendLayout();
             // 
             // label7
@@ -131,7 +136,7 @@ namespace Holocron
             // ClearButton
             // 
             this.ClearButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ClearButton.Location = new System.Drawing.Point(619, 419);
+            this.ClearButton.Location = new System.Drawing.Point(619, 451);
             this.ClearButton.Name = "ClearButton";
             this.ClearButton.Size = new System.Drawing.Size(104, 29);
             this.ClearButton.TabIndex = 54;
@@ -142,7 +147,7 @@ namespace Holocron
             // UnitFilterCancelButton
             // 
             this.UnitFilterCancelButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.UnitFilterCancelButton.Location = new System.Drawing.Point(875, 419);
+            this.UnitFilterCancelButton.Location = new System.Drawing.Point(875, 451);
             this.UnitFilterCancelButton.Name = "UnitFilterCancelButton";
             this.UnitFilterCancelButton.Size = new System.Drawing.Size(104, 29);
             this.UnitFilterCancelButton.TabIndex = 53;
@@ -153,7 +158,7 @@ namespace Holocron
             // UnitFilterAcceptButton
             // 
             this.UnitFilterAcceptButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.UnitFilterAcceptButton.Location = new System.Drawing.Point(750, 419);
+            this.UnitFilterAcceptButton.Location = new System.Drawing.Point(750, 451);
             this.UnitFilterAcceptButton.Name = "UnitFilterAcceptButton";
             this.UnitFilterAcceptButton.Size = new System.Drawing.Size(104, 29);
             this.UnitFilterAcceptButton.TabIndex = 52;
@@ -274,7 +279,7 @@ namespace Holocron
             this.BuildPanel.Controls.Add(this.BuildFalseRB);
             this.BuildPanel.Controls.Add(this.BuildTrueRB);
             this.BuildPanel.Controls.Add(this.BuildAnyRB);
-            this.BuildPanel.Location = new System.Drawing.Point(718, 32);
+            this.BuildPanel.Location = new System.Drawing.Point(718, 31);
             this.BuildPanel.Name = "BuildPanel";
             this.BuildPanel.Size = new System.Drawing.Size(106, 72);
             this.BuildPanel.TabIndex = 65;
@@ -317,7 +322,7 @@ namespace Holocron
             this.PlanetPanel.Controls.Add(this.PlanetFalseRB);
             this.PlanetPanel.Controls.Add(this.PlanetTrueRB);
             this.PlanetPanel.Controls.Add(this.PlanetAnyRB);
-            this.PlanetPanel.Location = new System.Drawing.Point(718, 119);
+            this.PlanetPanel.Location = new System.Drawing.Point(718, 115);
             this.PlanetPanel.Name = "PlanetPanel";
             this.PlanetPanel.Size = new System.Drawing.Size(123, 72);
             this.PlanetPanel.TabIndex = 66;
@@ -360,7 +365,7 @@ namespace Holocron
             this.InfluencePanel.Controls.Add(this.InfFalseRB);
             this.InfluencePanel.Controls.Add(this.InfTrueRB);
             this.InfluencePanel.Controls.Add(this.InfAnyRB);
-            this.InfluencePanel.Location = new System.Drawing.Point(718, 207);
+            this.InfluencePanel.Location = new System.Drawing.Point(718, 200);
             this.InfluencePanel.Name = "InfluencePanel";
             this.InfluencePanel.Size = new System.Drawing.Size(106, 72);
             this.InfluencePanel.TabIndex = 66;
@@ -403,7 +408,7 @@ namespace Holocron
             this.LimitPanel.Controls.Add(this.LimitFalseRB);
             this.LimitPanel.Controls.Add(this.LimitTrueRB);
             this.LimitPanel.Controls.Add(this.LimitAnyRB);
-            this.LimitPanel.Location = new System.Drawing.Point(718, 297);
+            this.LimitPanel.Location = new System.Drawing.Point(718, 287);
             this.LimitPanel.Name = "LimitPanel";
             this.LimitPanel.Size = new System.Drawing.Size(106, 72);
             this.LimitPanel.TabIndex = 66;
@@ -534,7 +539,7 @@ namespace Holocron
             // ComplementAnyRB
             // 
             this.ComplementAnyRB.AutoSize = true;
-            this.ComplementAnyRB.Location = new System.Drawing.Point(4, 4);
+            this.ComplementAnyRB.Location = new System.Drawing.Point(4, 3);
             this.ComplementAnyRB.Name = "ComplementAnyRB";
             this.ComplementAnyRB.Size = new System.Drawing.Size(104, 17);
             this.ComplementAnyRB.TabIndex = 0;
@@ -664,7 +669,7 @@ namespace Holocron
             this.DiscountPanel.Controls.Add(this.DiscountFalseRB);
             this.DiscountPanel.Controls.Add(this.DiscountTrueRB);
             this.DiscountPanel.Controls.Add(this.DiscountAnyRB);
-            this.DiscountPanel.Location = new System.Drawing.Point(859, 119);
+            this.DiscountPanel.Location = new System.Drawing.Point(859, 115);
             this.DiscountPanel.Name = "DiscountPanel";
             this.DiscountPanel.Size = new System.Drawing.Size(131, 72);
             this.DiscountPanel.TabIndex = 69;
@@ -707,7 +712,7 @@ namespace Holocron
             this.CommandPanel.Controls.Add(this.CommandFalseRB);
             this.CommandPanel.Controls.Add(this.CommandTrueRB);
             this.CommandPanel.Controls.Add(this.CommandAnyRB);
-            this.CommandPanel.Location = new System.Drawing.Point(859, 297);
+            this.CommandPanel.Location = new System.Drawing.Point(859, 287);
             this.CommandPanel.Name = "CommandPanel";
             this.CommandPanel.Size = new System.Drawing.Size(131, 72);
             this.CommandPanel.TabIndex = 69;
@@ -783,7 +788,7 @@ namespace Holocron
             this.IncomePanel.Controls.Add(this.IncomeFalseRB);
             this.IncomePanel.Controls.Add(this.IncomeTrueRB);
             this.IncomePanel.Controls.Add(this.IncomeAnyRB);
-            this.IncomePanel.Location = new System.Drawing.Point(859, 207);
+            this.IncomePanel.Location = new System.Drawing.Point(859, 200);
             this.IncomePanel.Name = "IncomePanel";
             this.IncomePanel.Size = new System.Drawing.Size(120, 72);
             this.IncomePanel.TabIndex = 69;
@@ -822,11 +827,55 @@ namespace Holocron
             this.SquadronListBox.Size = new System.Drawing.Size(120, 82);
             this.SquadronListBox.TabIndex = 77;
             // 
+            // HeroPanel
+            // 
+            this.HeroPanel.Controls.Add(this.HeroFalseRB);
+            this.HeroPanel.Controls.Add(this.HeroTrueRB);
+            this.HeroPanel.Controls.Add(this.HeroAnyButton);
+            this.HeroPanel.Location = new System.Drawing.Point(718, 372);
+            this.HeroPanel.Name = "HeroPanel";
+            this.HeroPanel.Size = new System.Drawing.Size(106, 72);
+            this.HeroPanel.TabIndex = 67;
+            // 
+            // HeroFalseRB
+            // 
+            this.HeroFalseRB.AutoSize = true;
+            this.HeroFalseRB.Location = new System.Drawing.Point(4, 51);
+            this.HeroFalseRB.Name = "HeroFalseRB";
+            this.HeroFalseRB.Size = new System.Drawing.Size(73, 17);
+            this.HeroFalseRB.TabIndex = 2;
+            this.HeroFalseRB.TabStop = true;
+            this.HeroFalseRB.Text = "Units Only";
+            this.HeroFalseRB.UseVisualStyleBackColor = true;
+            // 
+            // HeroTrueRB
+            // 
+            this.HeroTrueRB.AutoSize = true;
+            this.HeroTrueRB.Location = new System.Drawing.Point(4, 27);
+            this.HeroTrueRB.Name = "HeroTrueRB";
+            this.HeroTrueRB.Size = new System.Drawing.Size(83, 17);
+            this.HeroTrueRB.TabIndex = 1;
+            this.HeroTrueRB.TabStop = true;
+            this.HeroTrueRB.Text = "Heroes Only";
+            this.HeroTrueRB.UseVisualStyleBackColor = true;
+            // 
+            // HeroAnyButton
+            // 
+            this.HeroAnyButton.AutoSize = true;
+            this.HeroAnyButton.Location = new System.Drawing.Point(4, 4);
+            this.HeroAnyButton.Name = "HeroAnyButton";
+            this.HeroAnyButton.Size = new System.Drawing.Size(97, 17);
+            this.HeroAnyButton.TabIndex = 0;
+            this.HeroAnyButton.TabStop = true;
+            this.HeroAnyButton.Text = "Any Hero State";
+            this.HeroAnyButton.UseVisualStyleBackColor = true;
+            // 
             // UnitFilter
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(991, 459);
+            this.ClientSize = new System.Drawing.Size(991, 492);
+            this.Controls.Add(this.HeroPanel);
             this.Controls.Add(this.SquadronListBox);
             this.Controls.Add(this.SkirmishListBox);
             this.Controls.Add(this.CommandPanel);
@@ -888,6 +937,8 @@ namespace Holocron
             this.CommandPanel.PerformLayout();
             this.IncomePanel.ResumeLayout(false);
             this.IncomePanel.PerformLayout();
+            this.HeroPanel.ResumeLayout(false);
+            this.HeroPanel.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -961,5 +1012,9 @@ namespace Holocron
         private System.Windows.Forms.Panel IncomePanel;
         private System.Windows.Forms.ListBox SkirmishListBox;
         private System.Windows.Forms.ListBox SquadronListBox;
+        private System.Windows.Forms.Panel HeroPanel;
+        private System.Windows.Forms.RadioButton HeroFalseRB;
+        private System.Windows.Forms.RadioButton HeroTrueRB;
+        private System.Windows.Forms.RadioButton HeroAnyButton;
     }
 }
