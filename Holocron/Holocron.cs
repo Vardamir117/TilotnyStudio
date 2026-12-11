@@ -371,6 +371,7 @@ namespace Holocron
             t.Start();
             MissionListBox.Items.Clear();
             SpawnListBox.Items.Clear();
+            GenerateARForceComboBox.Items.Clear();
             StandardFListBox.Items.Clear();
             RandomFListBox.Items.Clear();
             entities.mapcache = new List<string>();
@@ -1990,6 +1991,15 @@ namespace Holocron
             AutoResolveSideAFactionComboBox.SelectedIndex = autoResolveSideAOwner;
             AutoResolveSideBFactionComboBox.SelectedIndex = autoResolveSideBOwner;
             AutoResolveUpdatePowerDisplay();
+
+            List<string> spawnfiles = getModFiles("Scripts\\Library\\spawn-sets", "*.lua", entities);
+            foreach (string file in spawnfiles)
+            {
+                if (!file.Contains("DEBUG")) GenerateARForceComboBox.Items.Add(LastFolderOrFile(file).ToUpper().Replace(".LUA", ""));
+            }
+            if (GenerateARForceComboBox.Items.Count > 0) GenerateARForceComboBox.SelectedIndex = 0;
+
+            evaluateStandardFighter("BOMBER", "REBEL", "", 0, entities);
         }
 
         private bool AutoResolveUnitHasSufficientInformation(unit candidate)
@@ -2954,7 +2964,7 @@ namespace Holocron
 
         private void StandardFListBox_SelectedIndexChanged(object sender, EventArgs e)
         {
-            StandardFText.Text = File.ReadAllText(getModFile("Scripts\\Library\\standard-fighters\\" + StandardFListBox.SelectedItem + ".lua", entities));
+            StandardFText.Text = File.ReadAllText(findStandardFighterFile((string)StandardFListBox.SelectedItem,entities));
         }
 
         private void RandomFListBox_SelectedIndexChanged(object sender, EventArgs e)
@@ -3821,6 +3831,8 @@ namespace Holocron
             }
 
             FactionAvailableListbox.Items.Clear();
+            string factionlist = "";
+            furst = true;
             foreach (string affilation in selectedUnit.affiliations)
             {
                 foreach (faction faction in entities.factions)
@@ -3828,10 +3840,14 @@ namespace Holocron
                     if (affilation == faction.codename)
                     {
                         FactionAvailableListbox.Items.Add(faction);
+                        if (furst) furst = false;
+                        else factionlist += ", ";
+                        factionlist += faction.textname;
                         break;
                     }
                 }
             }
+            toolTip1.SetToolTip(FactionAvailableListbox, "Affiliated factions. Selecting a faction with limit host units to ones affiliated with the selection\nThis list can include implied affiliations from spawn scripts. The affiliation tag reads:\n" + factionlist);
             foreach (string affilation in selectedUnit.fake_affiliations)
             {
                 foreach (faction faction in entities.factions)
@@ -3919,6 +3935,7 @@ namespace Holocron
             double calcCP = 0;
             int crewlenrnd = 0;
             float creweff = 1;
+            int length = 0;
             bool space = false; //todo make a better way to check this in the general case
             if (selectedUnit.fightermode == fightermode.not && (SpaceRadioButton.Checked || SpaceHeroRadioButton.Checked || SpaceStructureRadioButton.Checked)) //Todo how do gunships work? Are they actually just ignored?
             {
@@ -3926,7 +3943,11 @@ namespace Holocron
                 (float range, float acctier) = hardpointExamine(selectedUnit);
                 if(entities.modid != "")
                 {
-                    if (selectedUnit.length > 0) UnitLengthLabel.Text = UnitLengthLabel.Text = "Length: " + selectedUnit.length.ToString() + "m";
+                    if (selectedUnit.length > 0)
+                    {
+                        UnitLengthLabel.Text = UnitLengthLabel.Text = "Length: " + selectedUnit.length.ToString() + "m";
+                        length = selectedUnit.length;
+                    }
                     else
                     {
                         int resolution = 250;
@@ -3964,11 +3985,11 @@ namespace Holocron
                                 }
                             }
                             UnitLengthLabel.Text = "Length: " + (lower).ToString("0") + "-" + (upper).ToString("0") + "m  " + crewlenrnd + "m";
+                            length = crewlenrnd;
                         }
                     }
                     UnitAccTierLabel.Text = "Accuracy Tier: " + acctier.ToString("0.#");
                 }
-                if (acctier is float.NaN) acctier = 0; //Don't let missile only units spoils the rest of the CP calcs
                 calcCP = CalculateSpaceCPfromUnit(selectedUnit, acctier, entities);
             }
             else if (FighterRadioButton.Checked)
@@ -3992,7 +4013,7 @@ namespace Holocron
             {
                 double fightercp = getComplementCP(selectedUnit, entities, true);
                 calcCP += fightercp;
-                UnitCPLabel.Text += "    Pop: " + CalculateSpacePop(calcCP).ToString("0");
+                UnitCPLabel.Text += "    Pop: " + CalculateSpacePop(calcCP, length).ToString("0");
                 UnitCPLabel.Text += "\nCost: " + CalculateSpaceCost(calcCP).ToString("0") + "    Build Time: " + CalculateSpaceBuildTime(calcCP, creweff).ToString("0");
                 if (selectedUnit.length > 0) UnitCPLabel.Text += "\nCrew: " + CalculateCrewCost(selectedUnit.length, selectedUnit.crew_efficiency).ToString("0");
                 UnitCPLabel.Text += "   Fighter CP " + fightercp.ToString("0.##");
@@ -9842,7 +9863,7 @@ namespace Holocron
                 CommandStaff staff = (CommandStaff)CommandStaffListBox.SelectedItem;
                 insert_history((int)historymaintabs.govs, (int)historygovtabs.staff, staff.name);
 
-                CmdStaffFactionLabel.Text = "Faction: " + staff.faction;
+                CmdStaffFactionLabel.Text = "Faction: " + FactionFromCodeName(staff.faction, entities);
                 CmdStaffSlotsLabel.Text = "Slot Count: " + staff.total_slots;
                 CmdStaffVacantLabel.Text = "Replacements: " + staff.vacant_limit;
                 CmdStaffExtraLabel.Text = "Replacement Cost: " + staff.extra.cost.ToString();
@@ -10500,6 +10521,127 @@ namespace Holocron
                     MessageBox.Show("Image saved");
                 }
             }
+        }
+
+        private void GenerateAutoResolveForce(bool sideB)
+        {
+            if (GenerateARForceReplaceCheckbox.Checked)
+            {
+                if (sideB)
+                {
+                    autoResolveSideBGrid.Rows.Clear();
+                    autoResolveSideB.Clear();
+                }
+                else
+                {
+                    autoResolveSideAGrid.Rows.Clear();
+                    autoResolveSideA.Clear();
+                }
+            }
+
+            if(GenerateARForceComboBox.SelectedIndex < 0)
+            {
+                MessageBox.Show("A source spawn set must be selected");
+                return;
+            }
+            string[] lines = File.ReadAllLines(getModFile("Scripts\\Library\\spawn-sets\\" + (string)GenerateARForceComboBox.SelectedItem + ".lua", entities));
+
+            string target = "Space_Unit_Table";
+            if(AutoResolveLandRadioButton.Checked) target = "Land_Unit_Table";
+            List<unit> units = new List<unit>();
+            List<float> weights = new List<float>();
+
+            bool found = false;
+            int nesting = 0;
+            foreach (string line in lines)
+            {
+                if (found)
+                {
+                    nesting += line.Count(s => s == '{');
+                    nesting -= line.Count(s => s == '}');
+                    if (nesting < 0)
+                    {
+                        break;
+                    }
+                    string[] split = line.Split(',');
+                    if(split.Length > 1)
+                    {
+                        int unitindex = 0;
+                        if(!split[unitindex].Contains("\"")) unitindex++;
+                        string[] unstring = split[unitindex].Split('"');
+                        if (unstring.Length > 1)
+                        {
+                            unit unit = Entities_ObjectsFirstOrDefault(unstring[1], entities);
+                            if(unit.unitname == unstring[1])
+                            {
+                                unitindex++;
+                                string weight = split[unitindex].Replace("}","").Trim();
+                                try
+                                {
+                                    float w = float.Parse(weight);
+                                    units.Add(unit);
+                                    weights.Add(w);
+                                }
+                                catch
+                                {
+                                    continue;
+                                }
+                            }
+                        }
+                    }
+                }
+                if (line.Contains(target)) found = true;
+            }
+
+            if (units.Count == 0)
+            {
+                MessageBox.Show("No units defined for the selected land/space mode in this spawn set");
+                return;
+            }
+
+            float totalweight = 0;
+            int[] qtys = new int[units.Count];
+            for (int i = 0; i < weights.Count; i++) totalweight += weights[i];
+
+            int target_pop = (int)GenerateARForcePopBox.Value;
+            int generatedpop = 0;
+            Random rnd = new Random();
+            while (generatedpop < target_pop)
+            {
+                int unitid = rnd.Next(units.Count);
+                float weight = weights[unitid] * 1000 / totalweight;
+                int roll = rnd.Next(1000);
+                if (roll < weight)
+                {
+                    qtys[unitid]++;
+                    generatedpop += units[unitid].pop;
+                }
+            }
+
+            for (int i = 0; i < weights.Count; i++)
+            {
+                if (sideB)
+                {
+                    if(qtys[i] > 0) autoResolveSideBGrid.Rows.Add(units[i], qtys[i]);
+                }
+                else
+                {
+                    if (qtys[i] > 0) autoResolveSideAGrid.Rows.Add(units[i], qtys[i]);
+                }
+            }
+            AutoResolveRebuildSideListsFromTables();
+            AutoResolveFillContrastGrid();
+            AutoResolveUpdatePowerDisplay();
+        }
+
+        private void GenerateARForceAButton_Click(object sender, EventArgs e)
+        {
+            GenerateAutoResolveForce(false);
+        }
+
+        private void GenerateARForceBButton_Click(object sender, EventArgs e)
+        {
+            GenerateAutoResolveForce(true);
         }
         //Don't put any functions below here if you want it to still compile
     }

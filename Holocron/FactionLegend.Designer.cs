@@ -38,7 +38,7 @@ namespace Holocron
             // TerrainCloseButton
             // 
             this.TerrainCloseButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.TerrainCloseButton.Location = new System.Drawing.Point(125, 786);
+            this.TerrainCloseButton.Location = new System.Drawing.Point(125, 435);
             this.TerrainCloseButton.Name = "TerrainCloseButton";
             this.TerrainCloseButton.Size = new System.Drawing.Size(75, 23);
             this.TerrainCloseButton.TabIndex = 1;
@@ -52,7 +52,7 @@ namespace Holocron
             | System.Windows.Forms.AnchorStyles.Left)));
             this.FactionLegendPictureBox.Location = new System.Drawing.Point(12, 12);
             this.FactionLegendPictureBox.Name = "FactionLegendPictureBox";
-            this.FactionLegendPictureBox.Size = new System.Drawing.Size(300, 768);
+            this.FactionLegendPictureBox.Size = new System.Drawing.Size(300, 417);
             this.FactionLegendPictureBox.TabIndex = 0;
             this.FactionLegendPictureBox.TabStop = false;
             this.FactionLegendPictureBox.Resize += new System.EventHandler(this.FactionLegendPictureBox_Resize);
@@ -61,7 +61,7 @@ namespace Holocron
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(324, 815);
+            this.ClientSize = new System.Drawing.Size(324, 464);
             this.Controls.Add(this.TerrainCloseButton);
             this.Controls.Add(this.FactionLegendPictureBox);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));

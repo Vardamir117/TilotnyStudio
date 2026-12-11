@@ -487,6 +487,7 @@ public static class SharedFunctions
             string locomotor_type = "";
             string container = "";
             string bombingRunUnit = "";
+            string deathAnim = "";
             List<string> terrainMaps = new List<string>();
             int crew = -1;
             int shield = -1;
@@ -499,6 +500,7 @@ public static class SharedFunctions
             float range = -1;
             int techlevel = -1;
             bool hero = false;
+            bool nocalc = false;
             int namedhero = 0;
             int superweaponkiller = 0;
             string uniquespaceunit = "";
@@ -610,6 +612,14 @@ public static class SharedFunctions
             if (!(value is null))
             {
                 if (!(value.LastChild is null)) cp = Single.Parse(value.LastChild.Value);
+            }
+            value = unit.SelectSingleNode("descendant::EaWX_NoCalc");
+            if (!(value is null))
+            {
+                if (!(value.LastChild is null))
+                {
+                    if (value.LastChild.Value.ToLower().Contains("yes")) nocalc = true;
+                }
             }
             value = unit.SelectSingleNode("descendant::Maintenance_Cost");
             if (!(value is null))
@@ -846,6 +856,14 @@ public static class SharedFunctions
                             entities.readerrors += "\nUnit " + name + " is categorized as a bomber but does not have a Land_Bomber_Type defined.";
                         }
                     }
+                }
+            }
+            value = unit.SelectSingleNode("descendant::Specific_Death_Anim_Type");
+            if (!(value is null))
+            {
+                if (!(value.LastChild is null))
+                {
+                    deathAnim = value.LastChild.Value;
                 }
             }
             value = unit.SelectSingleNode("descendant::Shield_Points");
@@ -1823,6 +1841,7 @@ public static class SharedFunctions
                 elementName = unit.LocalName,
                 icon = icon,
                 bombingRunUnit = bombingRunUnit,
+                deathAnim = deathAnim,
                 cost = cost,
                 buildtime = buildtime,
                 skirmcost = skirmcost,
@@ -1919,6 +1938,7 @@ public static class SharedFunctions
                 highlight = highlight,
                 length = length,
                 crew_efficiency = crew_efficiency,
+                nocalc = nocalc,
                 BasicSFXEvents = basicSFXEvents,
                 BasicSFXEvents_baseID = basicSFXEvents_baseID,
                 SFXEvent_Attack_Hardpoint = SFXEvent_Attack_Hardpoint,
@@ -3119,6 +3139,11 @@ public static class SharedFunctions
     public static bool IsTransportObject(unit unit)
     {
         return unit.behaviors.Contains("TRANSPORT");
+    }
+
+    public static bool IsDeathClone(unit unit)
+    {
+        return unit.deathAnim != "";
     }
 
     public static bool IsGroundWar(unit unit)
@@ -4801,6 +4826,7 @@ public static class SharedFunctions
                                 if (string.IsNullOrEmpty(unidad.uniquegroundunit)) unidad.uniquegroundunit = unidad2.uniquegroundunit;
                                 if (unidad.BTS == "" && (unidad.hero == unidad2.hero)) unidad.BTS = unidad2.BTS; //BTS should not be inherited from units to heroes
                                 if (unidad.bombingRunUnit == "") unidad.bombingRunUnit = unidad2.bombingRunUnit;
+                                if (unidad.deathAnim == "") unidad.deathAnim = unidad2.deathAnim;
                                 if (unidad.transport == "") unidad.transport = unidad2.transport;
                                 if (unidad.locomotor_type == "") unidad.locomotor_type = unidad2.locomotor_type;
                                 if (unidad.container == "") unidad.container = unidad2.container;
@@ -4910,6 +4936,7 @@ public static class SharedFunctions
                                     unidad.hyperspaceSpeed = unidad2.hyperspaceSpeed;
                                     unidad.hyperspaceSpeed_baseID = unidad2.hyperspaceSpeed_baseID + 1;
                                 }
+                                if (unidad2.nocalc) unidad.nocalc = true;
                                 if (unidad.crew_efficiency < 0)
                                 {
                                     unidad.crew_efficiency = unidad2.crew_efficiency;
@@ -5172,6 +5199,36 @@ public static class SharedFunctions
         
     }
 
+    public static bool isStructure(unit entity)
+    {
+        return entity.behaviors.Contains("DUMMY_GROUND_STRUCTURE") || entity.modebehaviors.Contains("DUMMY_GROUND_STRUCTURE");
+    }
+
+    public static bool isSpaceStructure(unit entity)
+    {
+        return (entity.behaviors.Contains("DUMMY_ORBITAL_STRUCTURE") || entity.modebehaviors.Contains("DUMMY_ORBITAL_STRUCTURE")) && (entity.elementName != "W_DummyStructure" || entity.elementName != "MiscObject");
+    }
+
+    public static bool isSpaceUnit(unit entity)
+    {
+        return entity.fightermode == fightermode.gunship || entity.behaviors.Contains("SIMPLE_SPACE_LOCOMOTOR") || entity.modebehaviors.Contains("SIMPLE_SPACE_LOCOMOTOR");
+    }
+
+    public static bool isFighter(unit entity)
+    {
+        return (int)entity.fightermode > 0 || entity.behaviors.Contains("DUMMY_SPACE_FIGHTER_SQUADRON") || entity.modebehaviors.Contains("DUMMY_SPACE_FIGHTER_SQUADRON");
+    }
+
+    public static bool isContainer(unit entity)
+    {
+        return entity.behaviors.Contains("LAND_TEAM_CONTAINER_LOCOMOTOR") || entity.modebehaviors.Contains("LAND_TEAM_CONTAINER_LOCOMOTOR") || entity.behaviors.Contains("TEAM_LOCOMOTOR") || entity.modebehaviors.Contains("TEAM_LOCOMOTOR");
+    }
+
+    public static bool isGroundUnit(unit entity)
+    {
+        return entity.companyunits.Count == 0 && entity.behaviors.Contains("WALK_LOCOMOTOR") || entity.behaviors.Contains("LAND_TEAM_INFANTRY_LOCOMOTOR") || entity.behaviors.Contains("FLYING_LOCOMOTOR") || entity.modebehaviors.Contains("WALK_LOCOMOTOR") || entity.modebehaviors.Contains("LAND_TEAM_INFANTRY_LOCOMOTOR") || entity.modebehaviors.Contains("FLYING_LOCOMOTOR") || entity.categories.Contains("NonCombatHero");
+    }
+
     public static void categorizeObjects(entities entities)
     {
         entities.spaceUnits.Clear();
@@ -5192,7 +5249,7 @@ public static class SharedFunctions
         {
             if (!IsHiddenObject(entity))
             {
-                if (entity.behaviors.Contains("DUMMY_GROUND_STRUCTURE") || entity.modebehaviors.Contains("DUMMY_GROUND_STRUCTURE"))
+                if (isStructure(entity))
                 {
                     entities.structures.Add(entity);
                     if (parsearmor)
@@ -5209,7 +5266,7 @@ public static class SharedFunctions
                         if (cat != "" && !entities.GroundCategories.Contains(cat)) entities.GroundCategories.Add(cat);
                     }
                 }
-                else if ((entity.behaviors.Contains("DUMMY_ORBITAL_STRUCTURE") || entity.modebehaviors.Contains("DUMMY_ORBITAL_STRUCTURE")) && (entity.elementName != "W_DummyStructure" || entity.elementName != "MiscObject"))
+                else if (isSpaceStructure(entity))
                 {
                     entities.spaceStructures.Add(entity);
                     if (parsearmor)
@@ -5226,7 +5283,7 @@ public static class SharedFunctions
                         if (cat != "" && !entities.SpaceCategories.Contains(cat)) entities.SpaceCategories.Add(cat);
                     }
                 }
-                else if (entity.fightermode == fightermode.gunship || entity.behaviors.Contains("SIMPLE_SPACE_LOCOMOTOR") || entity.modebehaviors.Contains("SIMPLE_SPACE_LOCOMOTOR"))
+                else if (isSpaceUnit(entity))
                 {
                     if (entity.hero)
                     {
@@ -5249,7 +5306,7 @@ public static class SharedFunctions
                         if (cat != "" && !entities.SpaceCategories.Contains(cat)) entities.SpaceCategories.Add(cat);
                     }
                 }
-                else if ((int)entity.fightermode > 0 || entity.behaviors.Contains("DUMMY_SPACE_FIGHTER_SQUADRON") || entity.modebehaviors.Contains("DUMMY_SPACE_FIGHTER_SQUADRON"))
+                else if (isFighter(entity))
                 {
                     entities.fighters.Add(entity);
 
@@ -5284,7 +5341,7 @@ public static class SharedFunctions
                         if (cat != "" && !entities.SpaceCategories.Contains(cat)) entities.SpaceCategories.Add(cat);
                     }
                 }
-                else if (entity.percompany > 0)
+                else if (entity.companyunits.Count > 0)
                 {
                     if (entity.hero) entities.heroCompanies.Add(entity);
                     else entities.groundCompanies.Add(entity);
@@ -5303,11 +5360,11 @@ public static class SharedFunctions
                         if (cat != "" && !entities.GroundCategories.Contains(cat)) entities.GroundCategories.Add(cat);
                     }
                 }
-                else if (entity.behaviors.Contains("LAND_TEAM_CONTAINER_LOCOMOTOR") || entity.modebehaviors.Contains("LAND_TEAM_CONTAINER_LOCOMOTOR"))
+                else if (isContainer(entity))
                 {
                     entities.containers.Add(entity);
                 }
-                else if (entity.behaviors.Contains("WALK_LOCOMOTOR") || entity.behaviors.Contains("LAND_TEAM_INFANTRY_LOCOMOTOR") || entity.behaviors.Contains("FLYING_LOCOMOTOR") || entity.modebehaviors.Contains("WALK_LOCOMOTOR") || entity.modebehaviors.Contains("LAND_TEAM_INFANTRY_LOCOMOTOR") || entity.modebehaviors.Contains("FLYING_LOCOMOTOR") || entity.categories.Contains("NonCombatHero"))
+                else if (isGroundUnit(entity))
                 {
                     if (entity.hero)
                     {
@@ -5498,8 +5555,129 @@ public static class SharedFunctions
         return corenne; //This is probably really bad if reached
     }
 
-    public static List<garrison_lua> readObjectLuaLibrary(string unitname, entities entities) //todo: change this to edit the unit so it can save other properties like 
+    public static string findStandardFighterFile(string standardtype, entities entities)
     {
+        return getModFile("Scripts\\Library\\standard-fighters\\" + standardtype + ".lua", entities);
+    }
+
+    public static string evaluateStandardFighter(string type, string faction, string native, int tech, entities entities)
+    {
+        string alias = faction; //todo get actual
+        string corenne = type;
+        string[] lines = File.ReadAllLines(getModFile("Scripts\\Library\\StandardFighterFunctions.lua", entities));
+        bool found = false;
+        List<string> amalgams = new List<string>();
+        foreach (string line in lines)
+        {
+            if (found)
+            {
+                string[] split = line.Split('\"');
+                for (int i = 1; i < split.Length; i += 2)
+                {
+                    amalgams.Add(split[i]);
+                }
+                break;
+            }
+            if (line.Contains("Is_Amalgam")) found = true;
+        }
+        //amalgam Scripts\Library\StandardFighterFunctions.lua
+        //Is_Amalgam
+        //split on ", take evey even index
+        lines = File.ReadAllLines(findStandardFighterFile(type, entities));
+        bool intable = false;
+        List<bool> elseable = new List<bool>();
+        int iflevel = 0;
+        int ifoklevel = 0;
+        found = false;
+        List<string> simpleindices = new List<string>();
+        List<string> simpletypes = new List<string>();
+        foreach (string line in lines)
+        {
+            if (line.Contains("return"))
+            {
+                if (found) return corenne;
+                else found = true;
+            }
+            else if (line.Contains("{"))
+            {
+                intable = true;
+            }
+            else if (line.Contains("}"))
+            {
+                intable = false;
+            }
+            else if (intable)
+            {
+                string[] split = line.Split('=');
+                for (int i = 0; i < 2; i++)
+                {
+                    string trimmed = split[i].Replace("\"", "").Replace("[", "").Replace("]", "").Replace(",", "").Trim();
+                    if (i == 0) simpleindices.Add(trimmed);
+                    if (i == 1) simpletypes.Add(trimmed);
+                }
+            }
+            else if (line.Contains("if "))
+            {
+                if (!line.Contains("elseif"))
+                {
+                    iflevel++;
+                    if(elseable.Count < iflevel) elseable.Add(true);
+                }
+                if (ifoklevel + 1 == iflevel)
+                {
+                    if (elseable[iflevel - 1])
+                    {
+                        if (line.Contains("simpletypes"))
+                        {
+                            string simple = "";
+                            if (line.Contains("owner"))
+                            {
+
+                            }
+                            else if (line.Contains("alias"))
+                            {
+
+                            }
+                        }
+                    }
+                }
+            }
+            else if (line.Trim() == "end")
+            {
+                if(iflevel > 0) iflevel--;
+            }
+            else if (line.Contains("=") && ifoklevel == iflevel && !line.Contains("simpletypes"))
+            {
+                string[] split = line.Split('=');
+                string value = "";
+                for (int i = 1; i >= 0; i--)
+                {
+                    string trimmed = split[i].Replace("\"", "").Replace("[", "").Replace("]", "").Replace(",", "").Trim();
+                    if (i == 0)
+                    {
+                        switch (trimmed)
+                        {
+                            case "alias":
+                                alias = value;
+                                break;
+                            case "owner":
+                                faction = value;
+                                break;
+                            case "fighter":
+                                type = value;
+                                break;
+                        }
+                    }
+                    if (i == 1) value = trimmed;
+                }
+            }
+        }
+        return corenne;
+    }
+
+    public static (List<garrison_lua>, string native) readObjectLuaLibrary(string unitname, entities entities) //todo: change this to edit the unit so it can save other properties like 
+    {
+        string native = "";
         List<garrison_lua> corenne = new List<garrison_lua>();
         string path = getSpaceUnitLibraryPath(unitname, entities);
         if (path != "") //fail return for getModFile
@@ -5513,6 +5691,10 @@ public static class SharedFunctions
             foreach (string line in UnitLib)
             {
                 indentlevel += line.Count(c => c == '{') - line.Count(c => c == '}');
+                if (indentlevel == 1 && line.Contains("Native"))
+                {
+                    native = line.Substring(line.IndexOf("\"") + 1, line.LastIndexOf("\"") - line.IndexOf("\"") - 1);
+                }
                 if (checkfighters)
                 {
                     if (line.Contains("[\""))
@@ -5705,7 +5887,7 @@ public static class SharedFunctions
                         spawn = "";
                     }
 
-                    if (indentlevel == 1) break;
+                    if (indentlevel == 0) break;
                 }
                 else
                 {
@@ -5719,7 +5901,7 @@ public static class SharedFunctions
                 }
             }
         }
-        return corenne;
+        return (corenne, native);
     }
 
     public static void unitToCompanyData(entities entities)
@@ -6077,7 +6259,7 @@ public static class SharedFunctions
                 company.garrison = new_garrison;
             }
 
-            company.garrison_lua = readObjectLuaLibrary(company.unitname, entities);
+            (company.garrison_lua, company.garrison_native) = readObjectLuaLibrary(company.unitname, entities);
 
             entities.objects[i] = company;
         }
@@ -6672,10 +6854,10 @@ public static class SharedFunctions
         return corenne;
     }
 
-    public static int CalculateSpacePop(double cp)
+    public static int CalculateSpacePop(double cp, int length)
     {
         int corenne = (int)Math.Round(cp / 100);
-        if(corenne > 200) //Length > 11000
+        if(corenne > 200 && length > 11000)
         {
             corenne = (int)(200 + (corenne - 200) * Math.Pow(2, (-corenne / 200)));
         }
@@ -6713,6 +6895,7 @@ public static class SharedFunctions
 
     public static double CalculateSpaceCPfromUnit(unit unit, float acctier, entities entities)
     {
+        if (acctier is float.NaN) acctier = 0; //Don't let missile only units spoils the rest of the CP calcs
         float avgdps = 0;
         foreach (hardpoint hp in unit.consolidatedhps)
         {
@@ -6842,6 +7025,14 @@ public static class SharedFunctions
         return corenne;
     }
 
+    public static double CalculateUnitCPUniversal(unit unit, entities entities)
+    {
+        double corenne = 0;
+        if (isGroundUnit(unit)) corenne = CalculateGroundCPfromUnit(unit, entities);
+        if (isFighter(unit)) corenne = CalculateFighterCPfromUnit(unit, entities);
+        //if (isSpaceUnit(unit)) CalculateSpaceCPfromUnit(unit, entities);
+        return corenne;
+    }
 
     private static (float range, List<projectileAccuracyTemplate> accs) projectileExamine(string projectile, string damageType)
     {//todo check supers on Aggressor and Peltast
@@ -7411,11 +7602,12 @@ public struct unit
     public int locked; //A boolean, but there needs to be an indeterminate state for inheritance
     public bool targetablehps;
     public bool hero;
+    public bool hpfail;
+    public bool nocalc;
     public int namedhero; //Is_Named_Hero only (hero also covers Is_Generic_Hero). 0 = unset, 1 = yes, -1 = no, so variants can inherit
     public int superweaponkiller; //Is_Super_Weapon_Killer, same tri-state as namedhero
     public string uniquespaceunit; //Unique_Space_Unit, used by autoresolve container substitution
     public string uniquegroundunit; //Unique_Ground_Unit
-    public bool hpfail;
     public string reqstructures;
     public string reqorbit;
     public string reqtemplate;
@@ -7512,6 +7704,8 @@ public struct unit
     public List<unitability> unitabilities;
     public List<garrison_entry> garrison;
     public List<garrison_lua> garrison_lua;
+    public string garrison_native;
+    public string deathAnim;
     public string[] BasicSFXEvents;
     public List<string> SFXEvent_Attack_Hardpoint;
     public List<string> SFXEvent_Attack_Hardpoint_Type;

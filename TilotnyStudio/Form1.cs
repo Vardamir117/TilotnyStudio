@@ -38,6 +38,8 @@ using System.Threading;
 //.Save() should always be ConvertMainPathToMod, never with GetExtantPath/getModFile and certainly never without a wrapper on the path
 //TODO try to autodetect local mods. Try to pull mod from json? Else enable dropdown
 //TODO enable cheats?
+
+//todo create infantry companies from squads including remixes
 //https://github.com/bmk10/TGASharpLib-master-C--Convert-.tga-filetype-Targa-for-noise-3d-texture-game-2d-material-import
 //https://github.com/alexgreenalex/tgasharplib
 
@@ -146,6 +148,7 @@ namespace TilotnyStudio
             CopyModButton.Enabled = false;
             DeleteButton.Enabled = false;
             ModStackButton.Enabled = false;
+            CalcCPForAllButton.Visible = true;
 
             LaunchModButton.Enabled = true;
             for (int i = 0; i<globals.modpaths.Count - 1; i++) LaunchOptionsIndicator.Text += "Modpath=Mods\\" + LastFolderOrFile(UpOneFolder(UpOneFolder(globals.modpaths[i]))) + "\\" + LastFolderOrFile(UpOneFolder(globals.modpaths[i])) + " ";
@@ -865,8 +868,12 @@ namespace TilotnyStudio
                 string workaround = globals.LocalMod + "\\Art\\Textures\\MT_Workaround.tga";
                 System.IO.Directory.CreateDirectory(globals.LocalMod + "\\Art\\Textures");
                 File.Delete(workaround);
-                File.Copy(getModFile("Art\\Textures\\MT_CommandBar.tga", entities), workaround);
-                entities.MTmaster = (Bitmap)Image.FromFile(workaround);
+                if (globals.devmode) entities.MTmaster = (Bitmap)Image.FromFile(getModFile("Art\\Textures\\MT_CommandBar.tga", entities));
+                else
+                {
+                    File.Copy(getModFile("Art\\Textures\\MT_CommandBar.tga", entities), workaround);
+                    entities.MTmaster = (Bitmap)Image.FromFile(workaround);
+                }
                 //Bitmap tmp = (Bitmap)Image.FromFile(getModFile("Art\\Textures\\MT_CommandBar.tga", entities));
                 //entities.MTmaster = tmp.Clone(new Rectangle(0, 0, tmp.Width, tmp.Height), tmp.PixelFormat);
                 //tmp.Dispose();
@@ -1455,7 +1462,7 @@ namespace TilotnyStudio
                                 {
                                     CPCalcBox.Value = (decimal)calccp;
                                     calccp += getComplementCP(unit, entities, true);
-                                    PopCalcBox.Value = (decimal)(CalculateSpacePop(calccp));
+                                    PopCalcBox.Value = (decimal)(CalculateSpacePop(calccp, 20000)); //todo read length
                                     CostCalcBox.Value = (decimal)(CalculateSpaceCost(calccp));
                                     BuildTimeCalcBox.Value = (decimal)(CalculateSpaceBuildTime(calccp, 1)); //todo allow configureable crew efficiency?
                                 }
@@ -5085,7 +5092,7 @@ namespace TilotnyStudio
                     double calcCP = CalculateSpaceCP(avgdps, (float)AccTierBox.Value, healscore, (float)hpBox.Value, ATypeComboBox.Text, (float)ShieldBox.Value, STypeComboBox.Text, (float)RegenBox.Value, defensemod, entities);
                     CPCalcBox.Value = (decimal)calcCP;
                     calcCP += getComplementCP(unit, entities, true);
-                    PopCalcBox.Value = (decimal)CalculateSpacePop(calcCP);
+                    PopCalcBox.Value = (decimal)CalculateSpacePop(calcCP, 20000); //todo read length
                     CostCalcBox.Value = (decimal)CalculateSpaceCost(calcCP);
                     BuildTimeCalcBox.Value = (decimal)CalculateSpaceBuildTime(calcCP, 1); //todo allow configureable crew efficiency?
                 }
@@ -5291,6 +5298,159 @@ namespace TilotnyStudio
                 deets.detail = testnode.OuterXml;
                 deets.Show();
             }
+        }
+
+        private void CalcCPForAllUnits(List<string> files, bool heromode)
+        {
+            foreach (string file in files)
+            {
+                CalcCPForAllButton.BeginInvoke(new Action(() => CalcCPForAllButton.Text = LastFolderOrFile(file)));
+                CalcCPForAllButton.Update();
+                XmlDocument doc = new XmlDocument();
+                doc.PreserveWhitespace = true;
+                doc.Load(file);
+                bool savefile = false;
+                XmlNode root = doc.DocumentElement;
+                XmlNodeList unitcodes = root.SelectNodes("*");
+                foreach (XmlNode unitcode in unitcodes)
+                {
+                    string unitname = unitcode.Attributes[0].Value;
+                    bool spaceunit = true;
+                    bool fighterunit = false;
+                    //todo benchmark the two search options
+                    //unit unit = Entities_ObjectsFirstOrDefault(unitname, entities); //This will not work for units added during the session
+                    //todo categorize found units, continue if misc, set spaceunit value
+                    unit unit = new unit();
+                    if (heromode)
+                    {
+                        unit = entities.spaceHeroes.FirstOrDefault(s => s.unitname == unitname);
+                        if (unit.unitname != unitname)
+                        {
+                            unit = entities.groundHeroes.FirstOrDefault(s => s.unitname == unitname);
+                            spaceunit = false;
+                        }
+                        if (unit.unitname != unitname)
+                        {
+                            unit = entities.fighters.FirstOrDefault(s => s.unitname == unitname);
+                            fighterunit = true;
+                        }
+                    }
+                    else
+                    {
+                        unit = entities.spaceUnits.FirstOrDefault(s => s.unitname == unitname);
+                        if (unit.unitname != unitname)
+                        {
+                            unit = entities.groundUnits.FirstOrDefault(s => s.unitname == unitname);
+                            spaceunit = false;
+                        }
+                        if (unit.unitname != unitname)
+                        {
+                            unit = entities.fighters.FirstOrDefault(s => s.unitname == unitname);
+                            fighterunit = true;
+                        }
+                    }
+                    /*if (unit.unitname != unitname) //todo structures ground and space
+                    {
+                        unit = entities.spaceStructures.FirstOrDefault(s => s.unitname == unitname);
+                        fighterunit = true;
+                    }*/
+                    if (fighterunit && unit.companyunits.Count > 0) continue; //Don't do squadrons
+                    if (unit.unitname != unitname) continue; //Safe to skip if no data found
+
+                    //todo for hash on full list, universal cp from unit. Also apply to Holocron sort. But that makes acctier awkward to get acctier once
+                    double cp = 0;
+                    double compcp = getComplementCP(unit, entities, true, spaceunit);
+                    bool setCP = false;
+                    bool setcomp = false;
+                    if (!IsTransportObject(unit) && !IsHiddenObject(unit) && !IsDeathClone(unit) && !IsGroundWar(unit) && !IsMissionObject(unit) & !isContainer(unit))
+                    {
+                        if (unit.cp_baseID == -1) setCP = true; //-1 if the unit defines its own cp instead of inheriting, or if no cp is defined in the variant chain
+                        if (!heromode || setCP)
+                        {
+                            if (fighterunit) cp = CalculateFighterCPfromUnit(unit, entities);
+                            if (spaceunit)
+                            {
+                                (float range, float acctier) = hardpointExamine(unit);
+                                cp = CalculateSpaceCPfromUnit(unit, acctier, entities);
+                            }
+                            else cp = CalculateGroundCPfromUnit(unit, entities);
+
+                            if (unit.cp_baseID > -1)
+                            {
+                                foreach (string parent in unit.variantchain)
+                                {
+                                    unit ancestor = Entities_ObjectsFirstOrDefault(parent, entities); //parents should always be pre-existing even if units have been added since load
+                                    if (ancestor.unitname != parent) continue;
+                                    else
+                                    {
+                                        if (ancestor.cp_baseID == -1)
+                                        {
+                                            double parentcp = 0; //todo univeral cp from unit
+                                            if (fighterunit) parentcp = CalculateFighterCPfromUnit(ancestor, entities);
+                                            if (spaceunit)
+                                            {
+                                                (float range, float acctier) = hardpointExamine(ancestor);
+                                                parentcp = CalculateSpaceCPfromUnit(ancestor, acctier, entities);
+                                            }
+                                            else parentcp = CalculateGroundCPfromUnit(ancestor, entities);
+                                            double parentcomp = getComplementCP(ancestor, entities, true, spaceunit);
+                                            if (cp != parentcp) setCP = true;
+                                            if (compcp != parentcomp) setcomp = true;
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    string format = "0";
+                    if (fighterunit) format = "0.##";
+                    if (setCP)
+                    {
+                        if(!(cp is double.NaN || cp <= 0)) WriteXMLTag("AI_Combat_Power", cp.ToString(format), doc, unitcode);
+                    }
+                    if (setCP || setcomp)
+                    {
+                        savefile = true;
+                        if (spaceunit && !fighterunit)
+                        {
+                            int length = unit.length;
+                            if (!heromode)
+                            {
+                                if (length > 0) //Pre EawX_Length field )or if it was forgotten, these are not trustworthy
+                                {
+                                    WriteXMLTag("Encyclopedia_Unit_Class", "Ship Crews Cost: " + CalculateCrewCost(length, unit.crew_efficiency).ToString("#,0"), doc, unitcode);
+                                    WriteXMLTag("Build_Time_Seconds", CalculateSpaceBuildTime(cp, unit.crew_efficiency).ToString("0"), doc, unitcode);
+                                }
+                                WriteXMLTag("Build_Cost_Credits", CalculateSpaceCost(cp).ToString("0"), doc, unitcode);
+                            }
+                            if (length < 0) length = 20000; //Technically untrustworthy, but this probably works in practice
+                            WriteXMLTag("Population_Value", CalculateSpacePop(cp, length).ToString("0"), doc, unitcode);
+                        }
+                    }
+                }
+
+                if (savefile)
+                {
+                    doc.Save(file);
+                    string killws = File.ReadAllText(file).Replace(" />","/>").Replace("\"1.0\" encoding=\"ASCII\"","'1.0' encoding='ASCII'");
+                    File.WriteAllText(file, killws);
+                }
+            }
+        }
+
+        private void DevModeUnitPass()
+        {
+            Thread.CurrentThread.CurrentCulture = CultureInfo.InvariantCulture;
+            CalcCPForAllUnits(getModFiles("XML\\Units", "*.xml", entities), false);
+            CalcCPForAllUnits(getModFiles("XML\\Heroes", "*.xml", entities), false);
+            Thread.CurrentThread.CurrentCulture = globals.UIculture;
+            MessageBox.Show("Checked all unit combat power");
+        }
+
+        private void CalcCPForAllButton_Click(object sender, EventArgs e)
+        {
+            DevModeUnitPass();
         }
 
         //leave below this point alone

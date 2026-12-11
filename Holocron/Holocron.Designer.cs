@@ -617,6 +617,13 @@
             this.CmdStaffOptionListBox = new System.Windows.Forms.ListBox();
             this.CommandStaffListBox = new System.Windows.Forms.ListBox();
             this.tabAutoResolve = new System.Windows.Forms.TabPage();
+            this.label60 = new System.Windows.Forms.Label();
+            this.GenerateARForceReplaceCheckbox = new System.Windows.Forms.CheckBox();
+            this.label58 = new System.Windows.Forms.Label();
+            this.GenerateARForcePopBox = new System.Windows.Forms.NumericUpDown();
+            this.GenerateARForceBButton = new System.Windows.Forms.Button();
+            this.GenerateARForceAButton = new System.Windows.Forms.Button();
+            this.GenerateARForceComboBox = new System.Windows.Forms.ComboBox();
             this.AutoResolveTransportLossesNumeric = new System.Windows.Forms.NumericUpDown();
             this.TransportLossesLabel = new System.Windows.Forms.Label();
             this.AutoResolveTechLevelNumeric = new System.Windows.Forms.NumericUpDown();
@@ -704,6 +711,7 @@
             this.FavorTab.SuspendLayout();
             this.CommandStaffTab.SuspendLayout();
             this.tabAutoResolve.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.GenerateARForcePopBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.AutoResolveTransportLossesNumeric)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.AutoResolveTechLevelNumeric)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.AutoResolveRetreatWinnerAttritionNumeric)).BeginInit();
@@ -3729,9 +3737,9 @@
             this.ComplementHeroLabel.AutoSize = true;
             this.ComplementHeroLabel.Location = new System.Drawing.Point(239, 8);
             this.ComplementHeroLabel.Name = "ComplementHeroLabel";
-            this.ComplementHeroLabel.Size = new System.Drawing.Size(100, 13);
+            this.ComplementHeroLabel.Size = new System.Drawing.Size(83, 13);
             this.ComplementHeroLabel.TabIndex = 38;
-            this.ComplementHeroLabel.Text = "Active Researches:";
+            this.ComplementHeroLabel.Text = "Present Heroes:";
             this.ComplementHeroLabel.Visible = false;
             // 
             // ComplementActiveResearchesLabel
@@ -4280,11 +4288,11 @@
             // label9
             // 
             this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(214, 277);
+            this.label9.Location = new System.Drawing.Point(231, 277);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(84, 13);
+            this.label9.Size = new System.Drawing.Size(69, 13);
             this.label9.TabIndex = 20;
-            this.label9.Text = "Range less than";
+            this.label9.Text = "Range under";
             // 
             // TargetRangeBox
             // 
@@ -4294,8 +4302,8 @@
             this.TargetRangeBox.Name = "TargetRangeBox";
             this.TargetRangeBox.Size = new System.Drawing.Size(121, 21);
             this.TargetRangeBox.TabIndex = 19;
-            this.toolTip1.SetToolTip(this.TargetRangeBox, "The range of the unit\'s hardpoints. Select higher ranges to exclude short range h" +
-        "ardpoints from the calculation");
+            this.toolTip1.SetToolTip(this.TargetRangeBox, "The distance to the target. Select higher ranges to exclude short range hardpoint" +
+        "s from the calculation");
             this.TargetRangeBox.SelectedIndexChanged += new System.EventHandler(this.TargetRangeBox_SelectedIndexChanged);
             // 
             // label8
@@ -4446,6 +4454,7 @@
             // 
             this.UnitBTSTextBox.Location = new System.Drawing.Point(0, 6);
             this.UnitBTSTextBox.Name = "UnitBTSTextBox";
+            this.UnitBTSTextBox.ReadOnly = true;
             this.UnitBTSTextBox.Size = new System.Drawing.Size(1036, 139);
             this.UnitBTSTextBox.TabIndex = 6;
             this.UnitBTSTextBox.Text = "";
@@ -5313,6 +5322,7 @@
             // 
             this.PlanetHistoryTextBox.Location = new System.Drawing.Point(513, 209);
             this.PlanetHistoryTextBox.Name = "PlanetHistoryTextBox";
+            this.PlanetHistoryTextBox.ReadOnly = true;
             this.PlanetHistoryTextBox.Size = new System.Drawing.Size(378, 295);
             this.PlanetHistoryTextBox.TabIndex = 72;
             this.PlanetHistoryTextBox.Text = "";
@@ -5392,6 +5402,7 @@
             // 
             this.PlanetBTSTextBox.Location = new System.Drawing.Point(7, 1164);
             this.PlanetBTSTextBox.Name = "PlanetBTSTextBox";
+            this.PlanetBTSTextBox.ReadOnly = true;
             this.PlanetBTSTextBox.Size = new System.Drawing.Size(934, 148);
             this.PlanetBTSTextBox.TabIndex = 78;
             this.PlanetBTSTextBox.Text = "";
@@ -5657,6 +5668,7 @@
             this.GCStoryTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.GCStoryTextBox.Location = new System.Drawing.Point(385, 874);
             this.GCStoryTextBox.Name = "GCStoryTextBox";
+            this.GCStoryTextBox.ReadOnly = true;
             this.GCStoryTextBox.Size = new System.Drawing.Size(676, 199);
             this.GCStoryTextBox.TabIndex = 97;
             this.GCStoryTextBox.Text = "";
@@ -5696,6 +5708,7 @@
             // 
             this.ConquestBTSTextBox.Location = new System.Drawing.Point(0, 1075);
             this.ConquestBTSTextBox.Name = "ConquestBTSTextBox";
+            this.ConquestBTSTextBox.ReadOnly = true;
             this.ConquestBTSTextBox.Size = new System.Drawing.Size(1061, 148);
             this.ConquestBTSTextBox.TabIndex = 93;
             this.ConquestBTSTextBox.Text = "";
@@ -6308,6 +6321,7 @@
             // 
             this.FactionBTSTextBox.Location = new System.Drawing.Point(16, 1135);
             this.FactionBTSTextBox.Name = "FactionBTSTextBox";
+            this.FactionBTSTextBox.ReadOnly = true;
             this.FactionBTSTextBox.Size = new System.Drawing.Size(1167, 148);
             this.FactionBTSTextBox.TabIndex = 94;
             this.FactionBTSTextBox.Text = "";
@@ -7472,6 +7486,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.CmdStaffHireDescRichTextBox.Location = new System.Drawing.Point(806, 187);
             this.CmdStaffHireDescRichTextBox.Name = "CmdStaffHireDescRichTextBox";
+            this.CmdStaffHireDescRichTextBox.ReadOnly = true;
             this.CmdStaffHireDescRichTextBox.Size = new System.Drawing.Size(661, 281);
             this.CmdStaffHireDescRichTextBox.TabIndex = 91;
             this.CmdStaffHireDescRichTextBox.Text = "";
@@ -7484,6 +7499,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.CmdStaffHeroDescRichTextBox.Location = new System.Drawing.Point(806, 474);
             this.CmdStaffHeroDescRichTextBox.Name = "CmdStaffHeroDescRichTextBox";
+            this.CmdStaffHeroDescRichTextBox.ReadOnly = true;
             this.CmdStaffHeroDescRichTextBox.Size = new System.Drawing.Size(661, 269);
             this.CmdStaffHeroDescRichTextBox.TabIndex = 90;
             this.CmdStaffHeroDescRichTextBox.Text = "";
@@ -7546,6 +7562,13 @@
             // 
             // tabAutoResolve
             // 
+            this.tabAutoResolve.Controls.Add(this.label60);
+            this.tabAutoResolve.Controls.Add(this.GenerateARForceReplaceCheckbox);
+            this.tabAutoResolve.Controls.Add(this.label58);
+            this.tabAutoResolve.Controls.Add(this.GenerateARForcePopBox);
+            this.tabAutoResolve.Controls.Add(this.GenerateARForceBButton);
+            this.tabAutoResolve.Controls.Add(this.GenerateARForceAButton);
+            this.tabAutoResolve.Controls.Add(this.GenerateARForceComboBox);
             this.tabAutoResolve.Controls.Add(this.AutoResolveTransportLossesNumeric);
             this.tabAutoResolve.Controls.Add(this.TransportLossesLabel);
             this.tabAutoResolve.Controls.Add(this.AutoResolveTechLevelNumeric);
@@ -7578,6 +7601,96 @@
             this.tabAutoResolve.TabIndex = 8;
             this.tabAutoResolve.Text = "Auto resolve";
             this.tabAutoResolve.UseVisualStyleBackColor = true;
+            // 
+            // label60
+            // 
+            this.label60.AutoSize = true;
+            this.label60.Location = new System.Drawing.Point(525, 243);
+            this.label60.Name = "label60";
+            this.label60.Size = new System.Drawing.Size(41, 13);
+            this.label60.TabIndex = 40;
+            this.label60.Text = "Source";
+            // 
+            // GenerateARForceReplaceCheckbox
+            // 
+            this.GenerateARForceReplaceCheckbox.AutoSize = true;
+            this.GenerateARForceReplaceCheckbox.Checked = true;
+            this.GenerateARForceReplaceCheckbox.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.GenerateARForceReplaceCheckbox.Location = new System.Drawing.Point(279, 264);
+            this.GenerateARForceReplaceCheckbox.Name = "GenerateARForceReplaceCheckbox";
+            this.GenerateARForceReplaceCheckbox.Size = new System.Drawing.Size(124, 17);
+            this.GenerateARForceReplaceCheckbox.TabIndex = 39;
+            this.GenerateARForceReplaceCheckbox.Text = "Clear Existing Forces";
+            this.toolTip1.SetToolTip(this.GenerateARForceReplaceCheckbox, "Remove exisitng forces before generating");
+            this.GenerateARForceReplaceCheckbox.UseVisualStyleBackColor = true;
+            // 
+            // label58
+            // 
+            this.label58.AutoSize = true;
+            this.label58.Location = new System.Drawing.Point(443, 243);
+            this.label58.Name = "label58";
+            this.label58.Size = new System.Drawing.Size(26, 13);
+            this.label58.TabIndex = 38;
+            this.label58.Text = "Pop";
+            // 
+            // GenerateARForcePopBox
+            // 
+            this.GenerateARForcePopBox.Location = new System.Drawing.Point(472, 240);
+            this.GenerateARForcePopBox.Maximum = new decimal(new int[] {
+            999,
+            0,
+            0,
+            0});
+            this.GenerateARForcePopBox.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.GenerateARForcePopBox.Name = "GenerateARForcePopBox";
+            this.GenerateARForcePopBox.Size = new System.Drawing.Size(46, 20);
+            this.GenerateARForcePopBox.TabIndex = 37;
+            this.toolTip1.SetToolTip(this.GenerateARForcePopBox, "The target population of the generated force. May be exceeded on the last unit ro" +
+        "ll");
+            this.GenerateARForcePopBox.Value = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            // 
+            // GenerateARForceBButton
+            // 
+            this.GenerateARForceBButton.Location = new System.Drawing.Point(361, 240);
+            this.GenerateARForceBButton.Name = "GenerateARForceBButton";
+            this.GenerateARForceBButton.Size = new System.Drawing.Size(76, 21);
+            this.GenerateARForceBButton.TabIndex = 36;
+            this.GenerateARForceBButton.Text = "Generate B";
+            this.toolTip1.SetToolTip(this.GenerateARForceBButton, "Generate a random force for side B based on the selected spawn set and target pop" +
+        "ulation");
+            this.GenerateARForceBButton.UseVisualStyleBackColor = true;
+            this.GenerateARForceBButton.Click += new System.EventHandler(this.GenerateARForceBButton_Click);
+            // 
+            // GenerateARForceAButton
+            // 
+            this.GenerateARForceAButton.Location = new System.Drawing.Point(279, 240);
+            this.GenerateARForceAButton.Name = "GenerateARForceAButton";
+            this.GenerateARForceAButton.Size = new System.Drawing.Size(76, 21);
+            this.GenerateARForceAButton.TabIndex = 35;
+            this.GenerateARForceAButton.Text = "Generate A";
+            this.toolTip1.SetToolTip(this.GenerateARForceAButton, "Generate a random force for side A based on the selected spawn set and target pop" +
+        "ulation");
+            this.GenerateARForceAButton.UseVisualStyleBackColor = true;
+            this.GenerateARForceAButton.Click += new System.EventHandler(this.GenerateARForceAButton_Click);
+            // 
+            // GenerateARForceComboBox
+            // 
+            this.GenerateARForceComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.GenerateARForceComboBox.FormattingEnabled = true;
+            this.GenerateARForceComboBox.Location = new System.Drawing.Point(572, 240);
+            this.GenerateARForceComboBox.Name = "GenerateARForceComboBox";
+            this.GenerateARForceComboBox.Size = new System.Drawing.Size(160, 21);
+            this.GenerateARForceComboBox.TabIndex = 33;
+            this.toolTip1.SetToolTip(this.GenerateARForceComboBox, "The faction/planet spawn set to use as a source for unit options and distribution" +
+        "s");
             // 
             // AutoResolveTransportLossesNumeric
             // 
@@ -8032,6 +8145,7 @@
             this.CommandStaffTab.PerformLayout();
             this.tabAutoResolve.ResumeLayout(false);
             this.tabAutoResolve.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.GenerateARForcePopBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.AutoResolveTransportLossesNumeric)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.AutoResolveTechLevelNumeric)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.AutoResolveRetreatWinnerAttritionNumeric)).EndInit();
@@ -8658,6 +8772,13 @@
         private System.Windows.Forms.TextBox IconLookupNameTextBox;
         private System.Windows.Forms.TextBox SoundLookupNameTextBox;
         private System.Windows.Forms.TextBox HighlightLookupNameTextBox;
+        private System.Windows.Forms.Button GenerateARForceAButton;
+        private System.Windows.Forms.ComboBox GenerateARForceComboBox;
+        private System.Windows.Forms.Button GenerateARForceBButton;
+        private System.Windows.Forms.Label label60;
+        private System.Windows.Forms.CheckBox GenerateARForceReplaceCheckbox;
+        private System.Windows.Forms.Label label58;
+        private System.Windows.Forms.NumericUpDown GenerateARForcePopBox;
     }
 }
 
