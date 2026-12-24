@@ -132,8 +132,7 @@ namespace Holocron
 
             List<tradeRoute> routes = BuildTradeRoutes(savePlanets, byID, routeTypes, result);
 
-            // A ground company in galactic mode is held by its company transport (e.g. a landing craft).
-            // Like Starting_Forces, list the company rather than the transport, unless no contents are known.
+            // Retain the cargo as a fallback when the transport's company type cannot be resolved.
             HashSet<ulong> transportsWithKnownContents = new HashSet<ulong>();
             foreach (SaveObject obj in save.Objects)
             {
@@ -144,17 +143,24 @@ namespace Holocron
             }
             List<SaveObject> planetList = savePlanets.Keys.ToList();
 
-            // Forces: every non-planet, non-fleet object whose type is a known unit or structure.
+            // A company transport represents one Starting_Forces entry at the transport's location.
             List<ForceEntry> forces = new List<ForceEntry>();
             foreach (SaveObject obj in save.Objects)
             {
                 if (obj.IsPlanet || obj.IsFleet) continue;
-                if (!unitTypes.TryGetValue(obj.TypeCRC, out string typeName))
+                if (obj.ParentAddress != 0 && byAddress.TryGetValue(obj.ParentAddress, out SaveObject parent)
+                    && parent.CompanyTypeCRC != 0 && unitTypes.ContainsKey(parent.CompanyTypeCRC)) continue;
+
+                string typeName;
+                if (obj.CompanyTypeCRC == 0 || !unitTypes.TryGetValue(obj.CompanyTypeCRC, out typeName))
                 {
-                    if (!planetTypes.ContainsKey(obj.TypeCRC)) result.UnknownTypes++;
-                    continue;
+                    if (!unitTypes.TryGetValue(obj.TypeCRC, out typeName))
+                    {
+                        if (!planetTypes.ContainsKey(obj.TypeCRC)) result.UnknownTypes++;
+                        continue;
+                    }
+                    if (obj.IsTransport && transportsWithKnownContents.Contains(obj.Address)) continue;
                 }
-                if (obj.IsTransport && transportsWithKnownContents.Contains(obj.Address)) continue;
                 SaveObject location = ResolvePlanet(obj, byAddress, planetList);
                 if (location is null || !savePlanets.TryGetValue(location, out planet at))
                 {

@@ -29,7 +29,8 @@ namespace Holocron
     //   0x459 container  GameObjectClass::Load; child 0x4B0 = core micro chunks:
     //                    0 ID, 1 type name CRC, 2 owner player ID, 4 position (3 floats),
     //                    6 ParentContainerObject pointer, 0x16 AttachParentObject pointer
-    //   0x452 container  TransportDataPackClass (present on galactic company transports)
+    //   0x452 container  TransportDataPackClass; child 1 = atomic micro chunks:
+    //                    3 original company type CRC (zero for a transport without a company type)
     //   0x450 container  PlanetaryDataPackClass; child 2 = trade links:
     //                    micro 0x16 count, then pairs of 0x18 other planet object ID, 0x17 route name CRC
     //   0x451 container  FleetDataPackClass; child 1 = atomic micro chunks:
@@ -234,6 +235,14 @@ namespace Holocron
                         break;
                     case 0x452:
                         obj.IsTransport = true;
+                        foreach (SaveChunk sub in reader.Children(chunk))
+                        {
+                            if (sub.ID != 1 || sub.IsContainer) continue;
+                            foreach (MicroChunk micro in reader.ReadMicroChunks(sub))
+                            {
+                                if (micro.ID == 3) obj.CompanyTypeCRC = micro.UInt32();
+                            }
+                        }
                         break;
                     case 0x451:
                         obj.IsFleet = true;
@@ -334,6 +343,7 @@ namespace Holocron
         public bool IsPlanet;
         public bool IsFleet;
         public bool IsTransport;
+        public uint CompanyTypeCRC;
         public string FleetName = "";
         public ulong PlanetOrbitedAddress;
         public ulong PlanetEnrouteToAddress;
