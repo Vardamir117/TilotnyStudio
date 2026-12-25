@@ -64,14 +64,16 @@ public static class SharedFunctions
         return "Files that cannot be located\nText Entries that cannot be located for units and planets\nInvalid projectile types\nUnknown unit abilities\nXML errors in GC files\nBombers that do not have a Land_Bomber_Type\nInvalid Land_Bomber_Type\nLand_Bomber_Type without a model file/undefined model\nLand_Bomber_Type missing LANDBOMBER_LOCOMOTOR";
     }
 
-    public static byte[] getFileFromMegs(string corePath, entities entities)
+    public static byte[] getFileFromMegs(string corePath, entities entities, bool log = false)
     {
         string upper = corePath.ToUpper();
+        if (log) loadlog("Looking for MEG file " + upper);
         byte[] corenne = new byte[0];
         int hash = LookupUntemplateID(corePath); //todo benchmark aganst the usual hash lookup
         int fileIndex = entities.MEGentries.FindIndex(x => x.hash == hash);
         if (fileIndex > -1)
         {
+            if (log) loadlog("Found MEG index");
             bool loopit = true;
             while (loopit)
             {
@@ -80,6 +82,7 @@ public static class SharedFunctions
                 {
                     if (upper == entities.MEGentries[fileIndex].filename)
                     {
+                        if (log) loadlog("Found MEG file " + entities.MEGentries[fileIndex].filename);
                         loopit = false; //found matching hash and string
                         MEGentry entry = entities.MEGentries[fileIndex];
                         int megindex = entry.MEGid;
@@ -87,11 +90,13 @@ public static class SharedFunctions
                         int len = entry.length;
                         corenne = new byte[len];
                         Buffer.BlockCopy(entities.MEGdata[megindex], start, corenne, 0, len);
+                        if (log) loadlog("Loaded MEG file " + entities.MEGentries[fileIndex].filename);
                     }
                     else fileIndex++; //Hash collision, see if the next matches
                 }
                 else
                 {
+                    if (log) loadlog("MEG index not found");
                     loopit = false;
                     fileIndex = -1; //there were only collisions
                 }
@@ -144,7 +149,7 @@ public static class SharedFunctions
         return corenne;
     }
 
-    public static byte[] readModBytesOrMeg(string corepath, entities entities)
+    public static byte[] readModBytesOrMeg(string corepath, entities entities, bool log = false)
     {
         byte[] corenne = new byte[0];
 
@@ -152,7 +157,7 @@ public static class SharedFunctions
         if (filepath != "") corenne = File.ReadAllBytes(filepath);
         else
         {
-            byte[] megfile = SharedFunctions.getFileFromMegs(corepath, entities);
+            byte[] megfile = SharedFunctions.getFileFromMegs(corepath, entities, log);
             if (megfile.Length > 0)
             {
                 corenne = megfile;
@@ -166,7 +171,7 @@ public static class SharedFunctions
         return corenne;
     }
 
-    public static XmlDocument readModXmlOrMeg(string corepath, entities entities) //todo probably want a Lua/txt version eventually
+    public static XmlDocument readModXmlOrMeg(string corepath, entities entities, bool log = false) //todo probably want a Lua/txt version eventually
     {
         XmlDocument doc = new XmlDocument();
 
@@ -174,7 +179,7 @@ public static class SharedFunctions
         if (filepath != "") doc.Load(filepath);
         else
         {
-            byte[] megfile = SharedFunctions.getFileFromMegs(corepath, entities);
+            byte[] megfile = SharedFunctions.getFileFromMegs(corepath, entities, log);
             if(megfile.Length > 0)
             {
                 doc.Load(new MemoryStream(megfile));
@@ -343,13 +348,13 @@ public static class SharedFunctions
 
     public static faction FactionFromCodeName(string codename, entities entities)
     {
-         return entities.factions.FirstOrDefault(s => s.codename == codename);
+         return entities.factions.FirstOrDefault(s => String.Equals(s.codename, codename, StringComparison.OrdinalIgnoreCase));
     }
 
     public static string FactionNameFromCode(string codename, entities entities)
     {
         if (codename == "CCoGM") return codename;
-        faction fac = entities.factions.FirstOrDefault(s => s.codename == codename);
+        faction fac = entities.factions.FirstOrDefault(s => String.Equals(s.codename, codename, StringComparison.OrdinalIgnoreCase));
         return fac.textname;
     }
 
@@ -673,10 +678,12 @@ public static class SharedFunctions
                         if (!(spawn is null))
                         {
                             string[] data = ReadWhiteSpaceAsCommas(spawn.Value);
+                            int qty = 0; 
+                            if(data.Length > 1) qty = ReadIntFromString(data[1]);
                             garrison_entry gar = new garrison_entry
                             {
                                 unitname = data[0],
-                                parsingupfront = ReadIntFromString(data[1]),
+                                parsingupfront = qty,
                                 parsingreserve = 0,
                                 parsingtech = tech,
                             };
@@ -693,12 +700,14 @@ public static class SharedFunctions
                         if (!(spawn is null))
                         {
                             string[] data = ReadWhiteSpaceAsCommas(spawn.Value);
+                            int qty = 0;
+                            if (data.Length > 1) qty = ReadIntFromString(data[1]);
                             for (int i = 0; i < garrison.Count; i++)
                             {
                                 garrison_entry gar = garrison[i];
                                 if (gar.parsingtech == tech && gar.unitname == data[0])
                                 {
-                                    gar.parsingreserve = ReadIntFromString(data[1]);
+                                    gar.parsingreserve = qty;
                                     garrison[i] = gar;
                                     break;
                                 }
@@ -1710,7 +1719,6 @@ public static class SharedFunctions
                     {
                         case "Laser_Defense_Ability": //todo, save PD stats to fields in main unit?
                             break;
-                            //todo get damage on mines, grenades... Also average and target type it
                             //todo be able to add command bonuses to global list for any number of heroes on the field
                             /*
                              * todo interdiction mines documentation. It's just fighter spawn data, right?
@@ -1939,6 +1947,7 @@ public static class SharedFunctions
                 length = length,
                 crew_efficiency = crew_efficiency,
                 nocalc = nocalc,
+                garrison_lua = new List<garrison_lua>(),
                 BasicSFXEvents = basicSFXEvents,
                 BasicSFXEvents_baseID = basicSFXEvents_baseID,
                 SFXEvent_Attack_Hardpoint = SFXEvent_Attack_Hardpoint,
@@ -3269,7 +3278,7 @@ public static class SharedFunctions
 
         string[] gameconstants = new string[0];
         List<string> paths = new List<string>();//Check several old ways of doing this fr backwards compatibility
-        paths.Add(getModFile("Scripts\\Library\\GameConstants.lua", entities));//TODO I am only guessing this is the final version after mod content loader is dead
+        paths.Add(getModFile("Scripts\\Library\\GameConstants.lua", entities));
         paths.Add(getModFile("Scripts\\Library\\eawx-mod-" + entities.modid + "\\GameConstants.lua", entities));
 
         foreach (string path in paths)
@@ -4039,10 +4048,11 @@ public static class SharedFunctions
         }
     }
 
-    public static void parseTradeRoutes(entities entities)
+    public static void parseTradeRoutes(entities entities, bool log = false)
     {
         entities.Routes.Clear();
         XmlDocument trdoc = readModXmlOrMeg("XML\\TradeRouteFiles.xml", entities);
+        if (log) loadlog("Opened XML\\TradeRouteFiles.xml");
         XmlNode trroot = trdoc.DocumentElement;
 
         XmlNodeList files = trroot.SelectNodes("*");
@@ -4051,7 +4061,9 @@ public static class SharedFunctions
         {
             if (!(file.LastChild is null))
             {
-                XmlDocument doc = readModXmlOrMeg("XML\\" + file.LastChild.Value.Trim(), entities);
+                if (log) loadlog("Reading " + file.LastChild.Value.Trim());
+                XmlDocument doc = readModXmlOrMeg("XML\\" + file.LastChild.Value.Trim(), entities, log);
+                if (log) loadlog("Read " + file.LastChild.Value.Trim());
 
                 XmlNode root = doc.DocumentElement;
                 if (root is null) continue; //Skip files that don't exist
@@ -4060,16 +4072,19 @@ public static class SharedFunctions
                 foreach (XmlNode route in routes)
                 {
                     string name = route.Attributes[0].Value;
+                    if (log) loadlog("\tReading route " + name);
                     string[] planets = new string[2];
                     System.Xml.XmlNode value = route.SelectSingleNode("descendant::Point_A");
                     if (!(value is null))
                     {
                         planets[0] = value.LastChild.Value.Trim();
+                        if (log) loadlog("\t\tPlanet A is " + planets[0]);
                     }
                     value = route.SelectSingleNode("descendant::Point_B");
                     if (!(value is null))
                     {
                         planets[1] = value.LastChild.Value.Trim();
+                        if (log) loadlog("\t\tPlanet B is " + planets[0]);
                     }
                     tradeRoute tradeRoute = new tradeRoute
                     {
@@ -4906,7 +4921,16 @@ public static class SharedFunctions
                                     unidad.range_baseID = unidad2.range_baseID + 1;
                                 }
                                 if (unidad.percompany < 0) unidad.percompany = unidad2.percompany;
-                                unidad.variantof = unidad2.variantof;
+                                if (unidad.variantof == unidad2.variantof) //Circular references are bad. And this doesn't fix them
+                                {
+                                    MessageBox.Show("Circular reference for unit " + unidad.unitname + " in file " + unidad.datafile);
+                                    unidad.variantof = "";
+                                }
+                                else
+                                {
+                                    unidad.variantof = unidad2.variantof;
+                                    if (unidad2.variantof != "") needs_templates = true; //Another iteration required
+                                }
                                 if (unidad.garrison_slots < 0)
                                 {
                                     unidad.garrison_slots = unidad2.garrison_slots;
@@ -4921,10 +4945,6 @@ public static class SharedFunctions
                                 {
                                     unidad.garrison_type = unidad2.garrison_type;
                                     unidad.garrisonType_baseID = unidad2.garrisonType_baseID + 1;
-                                }
-                                if (unidad2.variantof != "")
-                                {
-                                    needs_templates = true; //Another iteration required
                                 }
                                 if (unidad.buildtime < 0)
                                 {
@@ -5496,7 +5516,7 @@ public static class SharedFunctions
     public static string getGroundUnitLibraryPath(string unitname, entities entities)
     {
         List<string> paths = new List<string>();//Check several old ways of doing this for backwards compatibility
-        paths.Add(getModFile("Scripts\\Library\\gameobjects\\ground\\company-objects\\" + unitname + ".lua", entities));//TODO I am only guessing this is the final version after mod content loader is dead
+        paths.Add(getModFile("Scripts\\Library\\gameobjects\\ground-companies\\" + unitname + ".lua", entities));
         paths.Add(getModFile("Scripts\\Library\\eawx-mod-" + entities.modid + "\\gameobjects\\ground\\company-objects\\" + unitname + ".lua", entities));
         paths.Add(getModFile("Scripts\\Library\\eawx-mod-" + entities.modid + "\\gameobjects\\company-objects\\" + unitname + ".lua", entities));
 
@@ -5522,7 +5542,7 @@ public static class SharedFunctions
     public static string getSpaceUnitLibraryPath(string unitname, entities entities)
     {
         List<string> paths = new List<string>();//Check several old ways of doing this for backwards compatibility
-        paths.Add(getModFile("Scripts\\Library\\gameobjects\\" + unitname + ".lua", entities));//TODO I am only guessing this is the final version after mod content loader is dead
+        paths.Add(getModFile("Scripts\\Library\\gameobjects\\" + unitname + ".lua", entities));
         paths.Add(getModFile("Scripts\\Library\\eawx-mod-" + entities.modid + "\\gameobjects\\" + unitname + ".lua", entities));
 
         foreach (string path in paths)
@@ -5560,9 +5580,37 @@ public static class SharedFunctions
         return getModFile("Scripts\\Library\\standard-fighters\\" + standardtype + ".lua", entities);
     }
 
-    public static string evaluateStandardFighter(string type, string faction, string native, int tech, entities entities)
+    public static (string, float) evaluateStandardFighter(string type, string faction, string native, int tech, List<string> flags, List<string> research, entities entities)
     {
-        string alias = faction; //todo get actual
+        string suffix = ""; //todo set mult according to suffix edits
+        float mult = 1;
+        if (type.Contains("_DOUBLE"))
+        {
+            type = type.Replace("_DOUBLE", "");
+            suffix = "_DOUBLE";
+        }
+        else if (type.Contains("_HALF"))
+        {
+            type = type.Replace("_HALF", "");
+            suffix = "_HALF";
+        }
+        else if (type.Contains("_TRIPLE"))
+        {
+            type = type.Replace("_TRIPLE", "");
+            suffix = "_TRIPLE";
+        }
+        else if (type.Contains("_THIRD"))
+        {
+            type = type.Replace("_THIRD", "");
+            suffix = "_THIRD";
+        }
+
+        //todo fake tag to set eval tech of fighters (XML too) so e.g. NCMP uses high tech
+        faction factionobj = FactionFromCodeName(faction, entities);
+        string alias = "";
+        if (factionobj.codename is null) alias = faction;
+        else if (factionobj.alias != "") alias = factionobj.alias.ToUpper();
+        faction = faction.ToUpper();
         string corenne = type;
         string[] lines = File.ReadAllLines(getModFile("Scripts\\Library\\StandardFighterFunctions.lua", entities));
         bool found = false;
@@ -5580,22 +5628,21 @@ public static class SharedFunctions
             }
             if (line.Contains("Is_Amalgam")) found = true;
         }
-        //amalgam Scripts\Library\StandardFighterFunctions.lua
-        //Is_Amalgam
         //split on ", take evey even index
         lines = File.ReadAllLines(findStandardFighterFile(type, entities));
-        bool intable = false;
-        List<bool> elseable = new List<bool>();
+        bool intable = false; //reading simpletypes
         int iflevel = 0;
-        int ifoklevel = 0;
-        found = false;
+        List<bool> foundif = new List<bool> { false }; //Has the relevant section of the if block been found
+        List<bool> checkif = new List<bool> { true }; //Should the code in the current if block be evaluated
+        found = false; //skipping to the first return
         List<string> simpleindices = new List<string>();
         List<string> simpletypes = new List<string>();
-        foreach (string line in lines)
+        foreach (string lineraw in lines)
         {
+            string line = removeLuaComment(lineraw);
             if (line.Contains("return"))
             {
-                if (found) return corenne;
+                if (found) return (corenne, mult);
                 else found = true;
             }
             else if (line.Contains("{"))
@@ -5609,50 +5656,329 @@ public static class SharedFunctions
             else if (intable)
             {
                 string[] split = line.Split('=');
-                for (int i = 0; i < 2; i++)
+                if(split.Length > 1)
                 {
-                    string trimmed = split[i].Replace("\"", "").Replace("[", "").Replace("]", "").Replace(",", "").Trim();
-                    if (i == 0) simpleindices.Add(trimmed);
-                    if (i == 1) simpletypes.Add(trimmed);
+                    for (int i = 0; i < 2; i++)
+                    {
+                        string trimmed = split[i].Replace("\"", "").Replace("[", "").Replace("]", "").Replace(",", "").Trim();
+                        if (i == 0) simpleindices.Add(trimmed);
+                        if (i == 1) simpletypes.Add(trimmed);
+                    }
                 }
             }
             else if (line.Contains("if "))
             {
                 if (!line.Contains("elseif"))
                 {
+                    bool leveleval = checkif[iflevel];
                     iflevel++;
-                    if(elseable.Count < iflevel) elseable.Add(true);
-                }
-                if (ifoklevel + 1 == iflevel)
-                {
-                    if (elseable[iflevel - 1])
+                    if (checkif.Count <= iflevel)
                     {
-                        if (line.Contains("simpletypes"))
+                        checkif.Add(leveleval);
+                        foundif.Add(!leveleval);
+                    }
+                    else
+                    {
+                        checkif[iflevel] = leveleval;
+                        foundif[iflevel] = !leveleval;
+                    }
+                }
+                else
+                {
+                    if (foundif[iflevel]) checkif[iflevel] = false;
+                }
+                if (!foundif[iflevel])
+                {
+                    if (line.Contains("simpletypes"))
+                    {
+                        string simple = "";
+                        if (line.Contains("owner")) simple = faction;
+                        else if (line.Contains("alias")) simple = alias;
+                        for(int index = 0; index < simpleindices.Count; index++)
                         {
-                            string simple = "";
-                            if (line.Contains("owner"))
+                            if (simple == simpleindices[index])
                             {
-
+                                corenne = simpletypes[index];
+                                checkif[iflevel] = false;
+                                break;
                             }
-                            else if (line.Contains("alias"))
+                        }
+                    }
+                    else
+                    {
+                        int parenlevel = 0;
+                        List<bool> value = new List<bool> { false };
+                        List<bool> orcomplete = new List<bool> { false };
+                        List<bool> andblock = new List<bool> { false };
+                        string[] split = line.Replace("(\"", "|").Replace("\")", "|").Replace("Check_Flags(", "Check_Flags|").Replace("TestValid(", "TestValid|").Replace("GameRandom.Free_Random(", "Free_Random|").Replace("Double_Suffix(", "Double_Suffix|").Replace("Is_Amalgam(owner)", "Is_Amalgam").Replace("elseif", "(").Replace("if", "(").Replace(" and", "&:").Replace(" or", ":").Replace("then", ")").Split(':');
+                        for(int i = 0; i < split.Length; i++)
+                        {
+                            string block = split[i];
+                            bool andmode;
+                            if (block.Contains("&"))
                             {
+                                andmode = true;
+                                block = block.Replace("&", "");
+                            }
+                            else andmode = false;
+                            if (block.Contains("("))
+                            {
+                                for(int paren = 0; paren < block.Count(x => x == '('); paren++)
+                                {
+                                    parenlevel++;
+                                    if(value.Count <= parenlevel)
+                                    {
+                                        value.Add(false);
+                                        orcomplete.Add(false);
+                                        andblock.Add(false);
+                                    }
+                                    else
+                                    {
+                                        value[parenlevel] = false;
+                                        orcomplete[parenlevel] = false;
+                                        andblock[parenlevel] = false;
+                                    }
+                                }
+                                block = block.Replace("(", "");
+                            }
+                            block = block.Replace("(", "");
+                            bool eval = false;
+                            bool inverteval = false;
+                            if (block.Contains("not"))
+                            {
+                                block = block.Replace("not", "");
+                                inverteval = true;
+                            }
+                            block = block.Trim();
+                            if (andblock[parenlevel] && andmode || orcomplete[parenlevel])
+                            {//can skip evaluation if an and cannot be true because of an earlier false or if an or must be true because of an earlier true
+                                if (block.Contains("TestValid") || block.Contains("Free_Random") || block.Contains("Double_Suffix"))
+                                {//do still need to clear any function parentheses
+                                    int close = block.IndexOf(")");
+                                    if (close > 0) block = block.Substring(0, close - 1) + block.Substring(close + 1, block.Length - close - 1);
+                                }
+                            }
+                            else
+                            {
+                                if (block.Contains("Get_Fighter_Research"))
+                                {
+                                    eval = false;
+                                    string[] checksplit = block.Split('|');
+                                    if (checksplit.Length > 2)
+                                    {
+                                        string check = checksplit[1].Replace("\"", "");
+                                        if (research.Contains(check)) eval = true;
+                                    }
+                                }
+                                else if (block.Contains("Is_Amalgam"))
+                                {
+                                    if(amalgams.Contains(faction)) alias = native;
+                                    eval = false;
+                                }
+                                else if (block.Contains("Check_Flags"))
+                                {
+                                    eval = false;
+                                    string[] checksplit = block.Split('|');
+                                    if(checksplit.Length > 2)
+                                    {
+                                        string check = checksplit[1].Replace("\"","");
+                                        check = check.Substring(6, check.Length - 6);
+                                        if (flags.Contains(check)) eval = true;
+                                    }
+                                }
+                                else if (block.Contains("Find_First_Object"))
+                                {
+                                    eval = false;
+                                }
+                                else if (block.Contains("TestValid"))
+                                {
+                                    eval = false;
+                                    int close = block.IndexOf(")");
+                                    if (close > 0) block = block.Substring(0, close - 1) + block.Substring(close + 1, block.Length - close - 1);
+                                }
+                                else if (block.Contains("Free_Random"))
+                                {
+                                    eval = false;
+                                    int close = block.IndexOf(")");
+                                    if (close > 0) block = block.Substring(0, close - 1) + block.Substring(close + 1, block.Length - close - 1);
+                                }
+                                else if (block.Contains("Double_Suffix"))
+                                {
+                                    eval = false;
+                                    int close = block.IndexOf(")");
+                                    if (close > 0) block = block.Substring(0, close - 1) + block.Substring(close + 1, block.Length - close - 1);
+                                }
+                                else
+                                {
+                                    int mode = 0;
+                                    if (block.Contains("<"))
+                                    {
+                                        block = block.Replace("<", "=");
+                                        mode = 1;
+                                    }
+                                    else if (block.Contains("<="))
+                                    {
+                                        block = block.Replace("<=", "=");
+                                        mode = 2;
+                                    }
+                                    else if (block.Contains("=="))
+                                    {
+                                        block = block.Replace("==", "=");
+                                        mode = 3;
+                                    }
+                                    else if (block.Contains(">=")) //Must check before plain >
+                                    {
+                                        block = block.Replace(">=", "=");
+                                        mode = 5;
+                                    }
+                                    else if (block.Contains(">"))
+                                    {
+                                        block = block.Replace(">", "=");
+                                        mode = 4;
+                                    }
+                                    else if (block.Contains("~="))
+                                    {
+                                        block = block.Replace("~=", "=");
+                                        mode = 6;
+                                    }
+                                    string[] sides = block.Split('=');
+                                    if (sides.Length == 2)
+                                    {
+                                        string leftstring = "";
+                                        string rightstring = "";
+                                        int leftnum = -1;
+                                        int rightnum = -1;
+                                        for (int j = 0; j < 2; j++)
+                                        {
+                                            string str = sides[j].Replace(")","").Trim(); //remove for parsing here, but they need to stay on the main block
+                                            int num = -1;
+                                            if (str == "techLevel" || str == "regime")
+                                            {
+                                                num = tech;
+                                            }
+                                            else if (str == "owner")
+                                            {
+                                                str = faction;
+                                            }
+                                            else if (str == "alias")
+                                            {
+                                                str = alias;
+                                            }
+                                            else if (str == "native")
+                                            {
+                                                str = native;
+                                            }
+                                            else if (str == "paint")
+                                            {
+                                                str = "paint"; //todo turning this into a research would be ideal
+                                            }
+                                            else
+                                            {
+                                                if (str.Contains("\"")) str = str.Replace("\"", "");
+                                                else
+                                                {
+                                                    try
+                                                    {
+                                                        num = int.Parse(str);
+                                                    }
+                                                    catch
+                                                    {
+                                                        string st = "Unknown string type";
+                                                    }
+                                                }
+                                            }
 
+                                            if (j == 0)
+                                            {
+                                                leftstring = str;
+                                                leftnum = num;
+                                            }
+                                            else
+                                            {
+                                                rightstring = str;
+                                                rightnum = num;
+                                            }
+                                        }
+
+                                        switch (mode)
+                                        {
+                                            case 1:
+                                                eval = leftnum < rightnum;
+                                                break;
+                                            case 2:
+                                                eval = leftnum <= rightnum;
+                                                break;
+                                            case 3:
+                                                if (leftstring == "" && rightstring == "") eval = leftnum == rightnum;
+                                                else eval = String.Equals(leftstring, rightstring, StringComparison.OrdinalIgnoreCase);
+                                                break;
+                                            case 4:
+                                                eval = leftnum > rightnum;
+                                                break;
+                                            case 5:
+                                                eval = leftnum >= rightnum;
+                                                break;
+                                            case 6:
+                                                if (leftstring == "" && rightstring == "") eval = leftnum != rightnum;
+                                                else eval = !String.Equals(leftstring, rightstring, StringComparison.OrdinalIgnoreCase);
+                                                break;
+                                        }
+                                    }
+                                }
+                            }
+                            if (inverteval) eval = !eval;
+                            if (block.Contains(")"))
+                            {
+                                int decrement = block.Count(x => x == ')');
+                                for (int paren = 0; paren < decrement; paren++)
+                                {
+                                    if(orcomplete[parenlevel]) value[parenlevel] = true;
+                                    else if (andblock[parenlevel]) value[parenlevel] = false;
+                                    else value[parenlevel] = eval;
+                                    parenlevel--;
+
+                                }
+                                if(parenlevel == 0)
+                                {
+                                    checkif[iflevel] = value[1];
+                                    if (value[1]) foundif[iflevel] = true; //if found, block any trailing else block
+                                }
+                            }
+                            else
+                            {
+                                if (!(andblock[parenlevel] && andmode || orcomplete[parenlevel]))
+                                {
+                                    if (andmode)
+                                    {
+                                        if (!eval) andblock[parenlevel] = true;
+                                    }
+                                    else
+                                    {
+                                        if (eval) orcomplete[parenlevel] = true;
+                                    }
+                                    value[parenlevel] = eval;
+                                }
                             }
                         }
                     }
                 }
             }
+            else if (line.Trim() == "else")
+            {
+                if (!foundif[iflevel]) checkif[iflevel] = true;
+                else checkif[iflevel] = false;
+            }
             else if (line.Trim() == "end")
             {
                 if(iflevel > 0) iflevel--;
             }
-            else if (line.Contains("=") && ifoklevel == iflevel && !line.Contains("simpletypes"))
+            else if (!line.Contains("Evaluate_Fighters") && !line.Contains("..")  && line.Contains("=") && checkif[iflevel] && !line.Contains("simpletypes") && !line.Contains("["))
             {
                 string[] split = line.Split('=');
                 string value = "";
                 for (int i = 1; i >= 0; i--)
                 {
-                    string trimmed = split[i].Replace("\"", "").Replace("[", "").Replace("]", "").Replace(",", "").Trim();
+                    string trimmed = split[i].Replace("\"", "").Replace("[", "").Replace("]", "").Replace(",", "").Replace("local", "").Trim();
                     if (i == 0)
                     {
                         switch (trimmed)
@@ -5664,7 +5990,7 @@ public static class SharedFunctions
                                 faction = value;
                                 break;
                             case "fighter":
-                                type = value;
+                                corenne = value;
                                 break;
                         }
                     }
@@ -5672,239 +5998,269 @@ public static class SharedFunctions
                 }
             }
         }
-        return corenne;
+        return (corenne, mult);
     }
 
-    public static (List<garrison_lua>, string native) readObjectLuaLibrary(string unitname, entities entities) //todo: change this to edit the unit so it can save other properties like 
+    public static (List<garrison_lua>, string native, List<string>) readObjectLuaLibrary(string unitname, entities entities, bool log = false) //todo: change this to edit the unit so it can save other properties like native
     {
+        
         string native = "";
+        List<string> flags = new List<string>();
         List<garrison_lua> corenne = new List<garrison_lua>();
-        string path = getSpaceUnitLibraryPath(unitname, entities);
-        if (path != "") //fail return for getModFile
+        try
         {
-            string[] UnitLib = File.ReadAllLines(path);
-            string spawn = "";
-            int initial = 0;
-            int reserve = 0;
-            int indentlevel = 0;
-            bool checkfighters = false;
-            foreach (string line in UnitLib)
+            string path = getSpaceUnitLibraryPath(unitname, entities);
+            if (path != "") //fail return for getModFile
             {
-                indentlevel += line.Count(c => c == '{') - line.Count(c => c == '}');
-                if (indentlevel == 1 && line.Contains("Native"))
+                if (log) loadlog("\tFound Lua file " + path);
+                string[] UnitLib = File.ReadAllLines(path);
+                string spawn = "";
+                int initial = 0;
+                int reserve = 0;
+                int indentlevel = 0;
+                bool checkfighters = false;
+                foreach (string line in UnitLib)
                 {
-                    native = line.Substring(line.IndexOf("\"") + 1, line.LastIndexOf("\"") - line.IndexOf("\"") - 1);
-                }
-                if (checkfighters)
-                {
-                    if (line.Contains("[\""))
-                    {//Between [" and "] is the spawn name. May need to handle the version without that in the future
-                        spawn = line.Substring(line.IndexOf("[") + 2, line.IndexOf("]") - line.IndexOf("[") - 3);
-                    } //todo the future has arrived
-                    if (spawn == "" && line.Contains("="))
+                    indentlevel += line.Count(c => c == '{') - line.Count(c => c == '}');
+                    if (indentlevel == 1 && line.Contains("Native"))
                     {
-                        spawn = line.Substring(0, line.IndexOf("=") - 1).Trim();
+                        native = line.Substring(line.IndexOf("\"") + 1, line.LastIndexOf("\"") - line.IndexOf("\"") - 1);
                     }
-                    if (line.Contains("Initial"))
+                    if (indentlevel == 1 && line.Contains("FighterFlags"))
                     {
-                        List<string> rtrue = new List<string>();
-                        List<string> rfalse = new List<string>();
-                        List<string> htrue = new List<string>();
-                        List<string> hfalse = new List<string>();
-
-                        string trimmed = fullTrim(line);
-                        string faction = line.Substring(0, line.IndexOf("=") - 1).Trim();
-
-                        int amount = trimmed.IndexOf("Initial=");                            
-                        string qty = trimmed.Substring(amount + 8, nextLuaLibSection(trimmed, amount) - amount - 8);
-                        initial = Int32.Parse(qty);
-
-                        if (line.Contains("Reserve"))
+                        string flaglist = line.Substring(line.IndexOf("{") + 1, line.LastIndexOf("}") - line.IndexOf("{") - 1);
+                        flaglist = flaglist.Replace("\"", "");
+                        string[] split = flaglist.Split(',');
+                        foreach (string flag in split) flags.Add(flag.Trim());
+                    }
+                    if (checkfighters)
+                    {
+                        if (line.Contains("[\""))
+                        {//Between [" and "] is the spawn name. May need to handle the version without that in the future
+                            spawn = line.Substring(line.IndexOf("[") + 2, line.IndexOf("]") - line.IndexOf("[") - 3);
+                        } //todo the future has arrived
+                        if (spawn == "" && line.Contains("="))
                         {
-                            amount = trimmed.IndexOf("Reserve=");
-                            qty = trimmed.Substring(amount + 8, nextLuaLibSection(trimmed, amount) - amount - 8);
-                            reserve = Int32.Parse(qty);
+                            spawn = line.Substring(0, line.IndexOf("=") - 1).Trim();
                         }
-
-                        bool[] tech = new bool[16]; //Probably enough for futureproofing. Maybe it fits into 2 bytes this way?
-                        tech = Enumerable.Repeat(true, tech.Length).ToArray(); //Assume all true
-                        if (line.Contains("TechLevel"))
+                        if (line.Contains("Initial"))
                         {
-                            tech = new bool[16]; //unless a techlevel is defined
-                            try
+                            List<string> rtrue = new List<string>();
+                            List<string> rfalse = new List<string>();
+                            List<string> htrue = new List<string>();
+                            List<string> hfalse = new List<string>();
+
+                            string trimmed = fullTrim(line);
+                            string faction = line.Substring(0, line.IndexOf("=") - 1).Trim();
+
+                            int amount = trimmed.IndexOf("Initial=");
+                            string qty = trimmed.Substring(amount + 8, nextLuaLibSection(trimmed, amount) - amount - 8);
+                            initial = Int32.Parse(qty);
+
+                            if (line.Contains("Reserve"))
                             {
-                                if (line.Contains("(99)") ) continue; //Often used to disable a particular fighter spawn for a faction
-                                amount = trimmed.IndexOf("TechLevel=");
-                                string comp = trimmed.Substring(amount + 10, trimmed.IndexOf(")") - amount - 10);
-                                if (comp.Contains("GreaterOrEqualTo"))
+                                amount = trimmed.IndexOf("Reserve=");
+                                qty = trimmed.Substring(amount + 8, nextLuaLibSection(trimmed, amount) - amount - 8);
+                                reserve = Int32.Parse(qty);
+                            }
+
+                            bool[] tech = new bool[16]; //Probably enough for futureproofing. Maybe it fits into 2 bytes this way?
+                            tech = Enumerable.Repeat(true, tech.Length).ToArray(); //Assume all true
+                            if (line.Contains("TechLevel"))
+                            {
+                                tech = new bool[16]; //unless a techlevel is defined
+                                try
                                 {
-                                    qty = comp.Substring(17, comp.Length - 17); //Length of comparator name + opening paren
-                                    amount = Int32.Parse(qty);
-                                    for (int t = amount; t < tech.Length; t++) tech[t] = true;
-                                }
-                                else if (comp.Contains("GreaterThan"))
-                                {
-                                    qty = comp.Substring(12, comp.Length - 12);
-                                    amount = Int32.Parse(qty);
-                                    for (int t = amount + 1; t < tech.Length; t++) tech[t] = true;
-                                }
-                                else if (comp.Contains("LessThan"))
-                                {
-                                    qty = comp.Substring(9, comp.Length - 9);
-                                    amount = Int32.Parse(qty);
-                                    for (int t = 0; t < amount; t++) tech[t] = true;
-                                }
-                                else if (comp.Contains("LessOrEqualTo"))
-                                {
-                                    qty = comp.Substring(14, comp.Length - 14);
-                                    amount = Int32.Parse(qty);
-                                    for (int t = 0; t <= amount; t++) tech[t] = true;
-                                }
-                                else if (comp.Contains("EqualTo")) //Else is mostly a microoptimization, but it also blocks EqualTo from matching to GreaterOrEqualTo/LessOrEqualTo and triggering an exception/skip
-                                {
-                                    qty = comp.Substring(8, comp.Length - 8);
-                                    amount = Int32.Parse(qty);
-                                    tech[amount] = true;
-                                }
-                                else if (comp.Contains("InInterval"))
-                                {
-                                    qty = comp.Substring(11, comp.Length - 11);
-                                    string[] split = qty.Split(',');
-                                    amount = Int32.Parse(split[0]);
-                                    int end = Int32.Parse(split[1]);
-                                    for (int t = amount; t <= end; t++) tech[t] = true;
-                                }
-                                else if (comp.Contains("IsOneOf"))
-                                {
-                                    qty = comp.Substring(9, comp.Length - 10); //Trim one extra off each side for the { }
-                                    string[] split = qty.Split(',');
-                                    foreach(string oneof in split)
+                                    if (line.Contains("(99)")) continue; //Often used to disable a particular fighter spawn for a faction
+                                    amount = trimmed.IndexOf("TechLevel=");
+                                    string comp = trimmed.Substring(amount + 10, trimmed.IndexOf(")") - amount - 10);
+                                    if (comp.Contains("GreaterOrEqualTo"))
                                     {
-                                        amount = Int32.Parse(oneof);
+                                        qty = comp.Substring(17, comp.Length - 17); //Length of comparator name + opening paren
+                                        amount = Int32.Parse(qty);
+                                        for (int t = amount; t < tech.Length; t++) tech[t] = true;
+                                    }
+                                    else if (comp.Contains("GreaterThan"))
+                                    {
+                                        qty = comp.Substring(12, comp.Length - 12);
+                                        amount = Int32.Parse(qty);
+                                        for (int t = amount + 1; t < tech.Length; t++) tech[t] = true;
+                                    }
+                                    else if (comp.Contains("LessThan"))
+                                    {
+                                        qty = comp.Substring(9, comp.Length - 9);
+                                        amount = Int32.Parse(qty);
+                                        for (int t = 0; t < amount; t++) tech[t] = true;
+                                    }
+                                    else if (comp.Contains("LessOrEqualTo"))
+                                    {
+                                        qty = comp.Substring(14, comp.Length - 14);
+                                        amount = Int32.Parse(qty);
+                                        for (int t = 0; t <= amount; t++) tech[t] = true;
+                                    }
+                                    else if (comp.Contains("EqualTo")) //Else is mostly a microoptimization, but it also blocks EqualTo from matching to GreaterOrEqualTo/LessOrEqualTo and triggering an exception/skip
+                                    {
+                                        qty = comp.Substring(8, comp.Length - 8);
+                                        amount = Int32.Parse(qty);
                                         tech[amount] = true;
                                     }
+                                    else if (comp.Contains("InInterval"))
+                                    {
+                                        qty = comp.Substring(11, comp.Length - 11);
+                                        string[] split = qty.Split(',');
+                                        amount = Int32.Parse(split[0]);
+                                        int end = Int32.Parse(split[1]);
+                                        for (int t = amount; t <= end; t++) tech[t] = true;
+                                    }
+                                    else if (comp.Contains("IsOneOf"))
+                                    {
+                                        qty = comp.Substring(9, comp.Length - 10); //Trim one extra off each side for the { }
+                                        string[] split = qty.Split(',');
+                                        foreach (string oneof in split)
+                                        {
+                                            amount = Int32.Parse(oneof);
+                                            tech[amount] = true;
+                                        }
+                                    }
                                 }
+                                catch { continue; } //Generalize the 99 clause
                             }
-                            catch { continue; } //Generalize the 99 clause
-                        }
-                        if (line.Contains("ResearchType"))
-                        {
-                            amount = trimmed.IndexOf("ResearchType=");
-                            qty = trimmed.Substring(amount + 13, nextLuaLibSection(trimmed, amount) - amount - 13).Replace("\"","");
-                            if (qty.Contains("{"))
+                            if (line.Contains("ResearchType"))
                             {
-                                string[] split = qty.Substring(1,qty.Length - 2).Split(',');
-                                foreach(string rtype in split)
+                                amount = trimmed.IndexOf("ResearchType=");
+                                qty = trimmed.Substring(amount + 13, nextLuaLibSection(trimmed, amount) - amount - 13).Replace("\"", "");
+                                if (qty.Contains("{"))
                                 {
-                                    if (rtype.Contains("~")) rfalse.Add(rtype.Replace("~", ""));
-                                    else rtrue.Add(rtype);
+                                    string[] split = qty.Substring(1, qty.Length - 2).Split(',');
+                                    foreach (string rtype in split)
+                                    {
+                                        if (rtype.Contains("~")) rfalse.Add(rtype.Replace("~", ""));
+                                        else rtrue.Add(rtype);
+                                    }
+                                }
+                                else
+                                {
+                                    if (qty.Contains("~")) rfalse.Add(qty.Replace("~", ""));
+                                    else rtrue.Add(qty);
                                 }
                             }
+                            //todo hero overrides
+                            string cut = spawn;
+                            bool standard = false;
+                            bool random = false;
+
+                            float squad_size = 1;
+                            if (spawn.Contains("_DOUBLE"))
+                            {
+                                squad_size = 2;
+                                cut = spawn.Replace("_DOUBLE", "");
+                            }
+                            else if (spawn.Contains("_HALF"))
+                            {
+                                squad_size = 0.5f;
+                                cut = spawn.Replace("_HALF", "");
+                            }
+                            else if (spawn.Contains("_THIRD"))
+                            {
+                                squad_size = 1f / 3;
+                                cut = spawn.Replace("_THIRD", "");
+                            }
+                            else if (spawn.Contains("_TRIPLE"))
+                            {
+                                squad_size = 3;
+                                cut = spawn.Replace("_TRIPLE", "");
+                            }
+
+                            string name = spawn.Replace("_", " ");
+                            fightermode fightermode = fightermode.fighter; //Technically standard/random types should check if this is 0, but that currently only applies to Eyttyrmin Batiiv and probably has to wait if/until types are evaluated anyway
+                            float cp = 0;
+                            if (getModFile("Scripts\\Library\\standard-fighters\\" + cut + ".lua", entities) != "") standard = true;
+                            else if (getModFile("Scripts\\Library\\random-fighters\\" + cut + ".lua", entities) != "") random = true;
                             else
                             {
-                                if (qty.Contains("~")) rfalse.Add(qty.Replace("~", ""));
-                                else rtrue.Add(qty);
-                            }
-                        }
-                        //todo hero overrides
-                        string cut = spawn;
-                        bool standard = false;
-                        bool random = false;
-
-                        float squad_size = 1;
-                        if (spawn.Contains("_DOUBLE"))
-                        {
-                            squad_size = 2;
-                            cut = spawn.Replace("_DOUBLE","");
-                        }
-                        else if (spawn.Contains("_HALF"))
-                        {
-                            squad_size = 0.5f;
-                            cut = spawn.Replace("_HALF", "");
-                        }
-                        else if (spawn.Contains("_THIRD"))
-                        {
-                            squad_size = 1f / 3;
-                            cut = spawn.Replace("_THIRD", "");
-                        }
-                        else if (spawn.Contains("_TRIPLE"))
-                        {
-                            squad_size = 3;
-                            cut = spawn.Replace("_TRIPLE", "");
-                        }
-
-                        string name = spawn.Replace("_", " ");
-                        fightermode fightermode = fightermode.fighter; //Technically standard/random types should check if this is 0, but that currently only applies to Eyttyrmin Batiiv and probably has to wait if/until types are evaluated anyway
-                        float cp = 0;
-                        if (getModFile("Scripts\\Library\\standard-fighters\\" + cut + ".lua", entities) != "") standard = true;
-                        else if (getModFile("Scripts\\Library\\random-fighters\\" + cut + ".lua", entities) != "") random = true;
-                        else
-                        {
-                            int index = LookupUntemplateID(spawn);
-                            if (index < entities.objecthashes.Count)
-                            {
-                                foreach (int cachedindex in entities.objecthashes[index])
+                                int index = LookupUntemplateID(spawn);
+                                if (index < entities.objecthashes.Count)
                                 {
-                                    unit spawntype = entities.objects[cachedindex];
-                                    if (spawntype.unitname.ToUpper() == spawn)
+                                    foreach (int cachedindex in entities.objecthashes[index])
                                     {
-                                        name = spawntype.username;
-                                        cp = spawntype.cp;
+                                        unit spawntype = entities.objects[cachedindex];
+                                        if (spawntype.unitname.ToUpper() == spawn)
+                                        {
+                                            name = spawntype.username;
+                                            cp = spawntype.cp;
+                                        }
                                     }
                                 }
                             }
-                        }
-                        if(cp == 0)
-                        {
-                            if (spawn.Contains("BOMBER")) fightermode = fightermode.bomber;
+                            if (cp == 0)
+                            {
+                                if (spawn.Contains("BOMBER")) fightermode = fightermode.bomber;
+                            }
+
+                            garrison_lua entry = new garrison_lua
+                            {
+                                unitname = spawn,
+                                username = name,
+                                ownerAlias = faction,
+                                upfront = initial,
+                                reserve = reserve,
+                                squad_size = squad_size,
+                                cp = cp,
+                                fightermode = fightermode,
+                                standard = standard,
+                                random = random,
+                                tech = tech,
+                                ResearchRequired = rtrue,
+                                ResearchForbidden = rfalse,
+                                HeroesToEnable = htrue,
+                                HeroesToDisable = hfalse,
+                            };
+                            corenne.Add(entry);
                         }
 
-                        garrison_lua entry = new garrison_lua
+                        if (line.Contains("}") && indentlevel == 2)
                         {
-                            unitname = spawn,
-                            username = name,
-                            ownerAlias = faction,
-                            upfront = initial,
-                            reserve = reserve,
-                            squad_size = squad_size,
-                            cp = cp,
-                            fightermode = fightermode,
-                            standard = standard,
-                            random = random,
-                            tech = tech,
-                            ResearchRequired = rtrue,
-                            ResearchForbidden = rfalse,
-                            HeroesToEnable = htrue,
-                            HeroesToDisable = hfalse,
-                        };
-                        corenne.Add(entry);
-                    }
-                        
-                    if (line.Contains("}") && indentlevel == 2)
-                    {
-                        //todo handle standard fighters, get size from name in general and in the case of them in specific
-                            
-                        spawn = "";
-                    }
+                            //todo handle standard fighters, get size from name in general and in the case of them in specific
 
-                    if (indentlevel == 0) break;
-                }
-                else
-                {
-                    if (line.Contains("Spawn_Units") || line.Contains("Fighters")) checkfighters = true;
-                    if (line.Contains("FULLINHERIT") || line.Contains("FIGHTERINHERIT"))
+                            spawn = "";
+                        }
+
+                        if (indentlevel == 0) break;
+                    }
+                    else
                     {
-                        int index = line.IndexOf("\"") + 1;
-                        string inherit = line.Substring(index, nextLuaLibSection(line, index) - index - 1);
-                        return readObjectLuaLibrary(inherit, entities);
+                        if (line.Contains("Spawn_Units") || line.Contains("Fighters")) checkfighters = true;
+                        if (line.Contains("FULLINHERIT") || line.Contains("FIGHTERINHERIT"))
+                        {
+                            int index = line.IndexOf("\"") + 1;
+                            string inherit = line.Substring(index, nextLuaLibSection(line, index) - index - 1);
+                            if (log) loadlog("\tFound inheritance " + inherit);
+                            return readObjectLuaLibrary(inherit, entities, log);
+                        }
                     }
                 }
             }
+            if (log) loadlog("\tFinished reading Lua file");
         }
-        return (corenne, native);
+        catch (Exception e)
+        {
+            if (log) loadlog("\tException reading Lua file: " + e.Message);
+        }
+
+        return (corenne, native, flags);
     }
 
-    public static void unitToCompanyData(entities entities)
+    public static void loadlog(string line)
+    {
+        File.AppendAllText("Readlog.txt", line + Environment.NewLine);
+    }
+
+    public static void resetlog()
+    {
+        File.WriteAllText("Readlog.txt","");
+    }
+
+    public static void unitToCompanyData(entities entities, bool log = false)
     {//todo hash units, companies, and containers. But even in TR this is ~2 seconds and a minor gain
         string limpath = getModFile("Scripts\\Library\\BuildLimitLibrary.lua", entities);
         string[] luabuild = new string[0];
@@ -5914,12 +6270,14 @@ public static class SharedFunctions
             unit company = entities.objects[i];
             if (company.percompany > 0 || company.unitname.Contains("_Group")) //Only companies, squadrons, and suchlike need to be considered
             {
+                if(log) loadlog("Checking company data for " + company.unitname);
                 string caps = "\"" + company.unitname.ToUpper() + "\"";
                 //Check for Lua build limits
                 for (int j = 0; j < luabuild.Length; j++)
                 {
                     if (luabuild[j].Contains(caps))
                     {
+                        if (log) loadlog("\tFound Lua build limit");
                         bool unclosed = true;
                         int k = j;
                         while (unclosed && k < luabuild.Length) //Shouldn't need the fallback if there are no syntax errors, but...
@@ -5961,14 +6319,16 @@ public static class SharedFunctions
                 {
                     if (target.Contains("_Dummy"))
                     {
+                        if (log) loadlog("\tChecking EaWX infantry spawner");
                         List<string> returned = getGroundUnitLibrary(target, entities);
                         foreach (string unit in returned) newcompanyunits.Add(unit);
+                        company.spawner_dummies.Add(target);
                     }
                     //else newcompanyunits.Add(target); //Will need this if spawners are ever mixed with regular units
-                    company.spawner_dummies.Add(target);
                 }
                 if (company.unitname.Contains("_Group"))
                 {
+                    if (log) loadlog("\tChecking EaWX gunship group spawner");
                     List<string> returned = getSpaceUnitLibrary(company.unitname, entities);
                     foreach (string unit in returned) newcompanyunits.Add(unit);
                     if (newcompanyunits.Count > 0)
@@ -5983,6 +6343,7 @@ public static class SharedFunctions
                 //Convert identical units in company (you know, most of them) into a multiplier instead of another pass through the loop
                 foreach (string unidad in company.companyunits)
                 {
+                    if (log) loadlog("\tAdding unit " + unidad + " to company");
                     quantizedObject q = new quantizedObject
                     {
                         quantity = 1,
@@ -6000,6 +6361,7 @@ public static class SharedFunctions
                 bool use_unit_garrison = true;
                 if (company.container != "")
                 {
+                    if (log) loadlog("\tChecking for container");
                     int index = LookupUntemplateID(company.container);
                     if (index < entities.objecthashes.Count)
                     {
@@ -6008,6 +6370,7 @@ public static class SharedFunctions
                             unit contain = entities.objects[entities.objecthashes[index][j]];
                             if (contain.unitname == company.container)
                             {
+                                if (log) loadlog("Found container " + contain.unitname);
                                 use_unit_garrison = false;
                                 company.garrison_value = contain.garrison_value;
                                 company.garrison_type = contain.garrison_type; //The container probably should win even if the company has one defined
@@ -6019,6 +6382,7 @@ public static class SharedFunctions
                 for (int j = 0; j < company.consolidatedUnits.Count; j++)
                 {
                     quantizedObject q = company.consolidatedUnits[j];
+                    if (log) loadlog("\tChecking for data for unit type " + q.codename);
                     int index = LookupUntemplateID(q.codename);
                     if (index < entities.objecthashes.Count)
                     {
@@ -6029,6 +6393,7 @@ public static class SharedFunctions
                             {
                                 if (unit.percompany <= 0)
                                 {
+                                    if (log) loadlog("\tFound for data for unit type " + q.codename);
                                     q.codename = unit.unitname; //Check upper for Lua spawns that use units that are probably capitalized
                                     q.username = unit.username;
                                     company.consolidatedUnits[j] = q;
@@ -6069,6 +6434,7 @@ public static class SharedFunctions
                                 }
                                 else
                                 {
+                                    if (log) loadlog("\tFound for data for subcompany type " + q.codename);
                                     quantizedObject q2 = new quantizedObject
                                     {
                                         quantity = q.quantity,
@@ -6082,8 +6448,8 @@ public static class SharedFunctions
                         }
                     }
                 }
+                entities.objects[i] = company;
             }
-            entities.objects[i] = company;
         }
         //A second pass to apply unit data from subcompanies to the main company after all subs are collected
         //And it also does garrisons on the assumption that objects with subcompanies are not spawned, otherwise it'd have to be on a third pass
@@ -6092,6 +6458,7 @@ public static class SharedFunctions
             unit company = entities.objects[i];
             if (!(company.subcompanies is null) && company.subcompanies.Count > 0)
             {
+                if (log) loadlog("Parsing subcompanies for  " + company.unitname);
                 company.consolidatedUnits.Clear();
                 company.hp = 0;
                 company.shield = 0;
@@ -6101,6 +6468,7 @@ public static class SharedFunctions
                 company.garrison_value = 0;
                 foreach (quantizedObject subcomp in company.subcompanies)
                 {
+                    if (log) loadlog("\tChecking for data for subcompany type " + subcomp.codename);
                     int index = LookupUntemplateID(subcomp.codename);
                     if (index < entities.objecthashes.Count)
                     {
@@ -6109,6 +6477,7 @@ public static class SharedFunctions
                             unit subcompany = entities.objects[entities.objecthashes[index][j]];
                             if (subcompany.unitname == subcomp.codename)
                             {
+                                if (log) loadlog("\tFound for data for subcompany type " + subcomp.codename);
                                 company.percompany += subcompany.percompany * subcomp.quantity;
                                 if (company.BTS == "") company.BTS = subcompany.BTS;
                                 foreach (string terrain in subcompany.terrainMaps)
@@ -6154,9 +6523,12 @@ public static class SharedFunctions
                         }
                     }
                 }
+                entities.objects[i] = company;
+                if (log) loadlog("Unit complete");
             }
             if (company.garrison.Count > 0)
             {
+                if (log) loadlog("Parsing garrisons for  " + company.unitname);
                 List<string> finalBombers = new List<string>();
                 List<string> bomberTypes = new List<string>();
                 List<string> landTypes = new List<string>();
@@ -6194,28 +6566,33 @@ public static class SharedFunctions
                     if (!found)
                     {
                         int index = LookupUntemplateID(initial_entry.unitname);
+                        if (log) loadlog("\tLooking for garrison type " + initial_entry.unitname);
+                        float squad_size = 1;
+                        string lower = initial_entry.unitname.ToLower();
+                        if (lower.Contains("_double")) squad_size = 2;
+                        else if (lower.Contains("_half")) squad_size = 0.5f;
+                        else if (lower.Contains("_third")) squad_size = 1f / 3;
+                        else if (lower.Contains("_triple")) squad_size = 3;
+                        if (squad_size != 1) lower = initial_entry.unitname.Substring(0, initial_entry.unitname.LastIndexOf("_"));
+                        else lower = initial_entry.unitname;
+
                         unit spawned = new unit();
                         if (index < entities.objecthashes.Count)
                         {
                             for (int j = 0; j < entities.objecthashes[index].Count; j++)
                             {
                                 unit candidate = entities.objects[entities.objecthashes[index][j]];
-                                if (String.Equals(candidate.unitname, initial_entry.unitname, StringComparison.OrdinalIgnoreCase)) //Can't trust people to match case!
+                                if (String.Equals(candidate.unitname, lower, StringComparison.OrdinalIgnoreCase)) //Can't trust people to match case!
                                 {
+                                    if (log) loadlog("\tFound garrison type " + initial_entry.unitname);
                                     spawned = candidate;
                                     break;
                                 }
                             }
                         }
-                        float squad_size = 1;
-                        string lower = initial_entry.unitname.ToLower();
-                        if (lower.Contains("_double")) squad_size = 2;
-                        else if (lower.Contains("_half")) squad_size = 0.5f;
-                        else if (lower.Contains("_third")) squad_size = 1f/3;
-                        else if (lower.Contains("_triple")) squad_size = 3;
                         garrison_entry new_garr = new garrison_entry
                         {
-                            unitname = initial_entry.unitname,
+                            unitname = lower,
                             tech = new bool[6],
                             upfront = new int[6],
                             reserve = new int[6],
@@ -6224,7 +6601,6 @@ public static class SharedFunctions
                             fightermode = spawned.fightermode,
                             cp = spawned.cp,
                         };
-                        //todo get user facing name, squad size float, is bomber from unit data
                         new_garr.tech[newtech] = true;
                         new_garr.upfront[newtech] = initial_entry.parsingupfront;
                         new_garr.reserve[newtech] = initial_entry.parsingreserve;
@@ -6257,11 +6633,19 @@ public static class SharedFunctions
                 if (lastbomber != "" && !finalBombers.Contains(lastbomber)) finalBombers.Add(lastbomber); //Save the last bomber loaded into memory if it isn't already saved from an earlier tech level
                 company.bombingRunUnit = SerializeStringArray(finalBombers);
                 company.garrison = new_garrison;
+
+                entities.objects[i] = company;
+                if (log) loadlog("Unit complete");
             }
 
-            (company.garrison_lua, company.garrison_native) = readObjectLuaLibrary(company.unitname, entities);
+            if (log) loadlog("Reading Lua garrison for " + company.unitname);
+            (company.garrison_lua, company.garrison_native, company.garrison_flags) = readObjectLuaLibrary(company.unitname, entities);
+            if (log) loadlog("Unit complete");
 
-            entities.objects[i] = company;
+            if (company.garrison_lua.Count > 0)
+            {
+                entities.objects[i] = company;
+            }
         }
     }
 
@@ -6802,7 +7186,7 @@ public static class SharedFunctions
                     unit garrison = Entities_ObjectsFirstOrDefault(gar.unitname, entities);
                     if (garrison.unitname == gar.unitname)
                     {
-                        if (spacecalc) cp = (float)CalculateSquadronCP(garrison, entities);
+                        if (spacecalc) cp = (float)CalculateSquadronCP(garrison, entities) * gar.squad_size;
                         else
                         {
                             if(garrison.companyunits.Count > 0) cp = (float)CalculateGroundCPfromCompany(garrison, entities);
@@ -6815,6 +7199,54 @@ public static class SharedFunctions
                 if (gar.reserve[1] == -1) reserveratio = 0;
                 float reservecp = upfrontcp * (1 - reserveratio);
                 corenne += upfrontcp + reservecp;
+            }
+        }
+        if (corenne == 0 && unit.garrison_lua.Count > 0) //XML has failed, probably because xml has interdiction mines
+        {
+            foreach (garrison_lua gar in unit.garrison_lua)
+            {
+                string type = gar.unitname;
+                float mult = 1;
+                if (gar.standard) (type, mult) = evaluateStandardFighter(gar.unitname, unit.garrison_native, unit.garrison_native, 0, unit.garrison_flags, new List<string>(), entities);
+                else if (gar.random)
+                {
+                    type = gar.unitname.Replace("_TRIPLE","").Replace("_DOUBLE", "").Replace("_HALF", "").Replace("_THIRD", "");
+                    string path = getModFile("Scripts\\Library\\random-fighters\\" + gar.random + ".lua", entities);
+                    if(path != "")
+                    {
+                        string[] split = (File.ReadAllText(path)).Split('\"');
+                        if (split.Length > 1) type = split[1];
+                    }
+                }
+                if (gar.tech[0] && (gar.ownerAlias == unit.garrison_native || gar.ownerAlias == "DEFAULT") && gar.ResearchRequired.Count == 0)
+                {
+                    float cp = gar.cp;
+                    if (calced || gar.standard || gar.random) //todo read listed cp in else block
+                    {
+                        unit garrison = Entities_ObjectsFirstOrDefault(type, entities);
+                        if (String.Equals(garrison.unitname, type, StringComparison.OrdinalIgnoreCase))
+                        {
+                            if (!calced)
+                            {
+                                cp = garrison.cp;
+                            }
+                            else
+                            {
+                                if (spacecalc) cp = (float)CalculateSquadronCP(garrison, entities) * gar.squad_size;
+                                else
+                                {
+                                    if (garrison.companyunits.Count > 0) cp = (float)CalculateGroundCPfromCompany(garrison, entities);
+                                    else cp = (float)CalculateGroundCPfromUnit(garrison, entities);
+                                }
+                            }
+                        }
+                    }
+                    float upfrontcp = cp * gar.upfront; //For debug purposes
+                    float reserveratio = (float)Math.Pow(0.5, (double)gar.reserve / gar.upfront);
+                    if (gar.reserve == -1) reserveratio = 0;
+                    float reservecp = upfrontcp * (1 - reserveratio);
+                    corenne += upfrontcp + reservecp;
+                }
             }
         }
         return corenne;
@@ -7705,6 +8137,7 @@ public struct unit
     public List<garrison_entry> garrison;
     public List<garrison_lua> garrison_lua;
     public string garrison_native;
+    public List<string> garrison_flags;
     public string deathAnim;
     public string[] BasicSFXEvents;
     public List<string> SFXEvent_Attack_Hardpoint;

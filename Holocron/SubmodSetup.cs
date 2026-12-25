@@ -20,6 +20,7 @@ namespace Holocron
 
         public List<String> Args = new List<string>();
         public bool reload = false;
+        public bool log = false;
         string displayargs = "";
 
         public SubmodSetup()
@@ -131,6 +132,7 @@ namespace Holocron
         private void ReloadButton_Click(object sender, EventArgs e)
         {
             if(Args.Count > 0) reload = true;
+            if (LoggingCheckBox.Checked) log = true;
             this.Close();
         }
 

@@ -138,9 +138,10 @@ namespace TilotnyStudio
             }
         }
 
-        private void devModeOn()
+        private void devModeOn(bool greaterdev = false)
         {
             globals.devmode = true;
+            globals.greaterdevmode = greaterdev;
             //globals.allplanets = devChoice.allplanet;
             tabHidePanel.Visible = false;
             ModListBox.Enabled = false;
@@ -148,7 +149,7 @@ namespace TilotnyStudio
             CopyModButton.Enabled = false;
             DeleteButton.Enabled = false;
             ModStackButton.Enabled = false;
-            CalcCPForAllButton.Visible = true;
+            CalcCPForAllButton.Visible = greaterdev;
 
             LaunchModButton.Enabled = true;
             for (int i = 0; i<globals.modpaths.Count - 1; i++) LaunchOptionsIndicator.Text += "Modpath=Mods\\" + LastFolderOrFile(UpOneFolder(UpOneFolder(globals.modpaths[i]))) + "\\" + LastFolderOrFile(UpOneFolder(globals.modpaths[i])) + " ";
@@ -187,7 +188,7 @@ namespace TilotnyStudio
 
                 for (int i = 2; i < lines.Length; i++) globals.modpaths.Add(lines[i]);
 
-                if (globals.modpaths[0].Contains("Imperial_Civil_War")) devModeOn();
+                if (globals.modpaths[0].Contains("Imperial_Civil_War")) devModeOn(true);
             }
             else if (nested > 4)
             {
@@ -206,7 +207,7 @@ namespace TilotnyStudio
                             devChoice.ShowDialog();
 
                             globals.modpaths = devChoice.args;
-                            devModeOn();
+                            devModeOn(true);
                         }
                         else globals.modpaths.Add(modfolder);
                     }
@@ -252,7 +253,8 @@ namespace TilotnyStudio
             public static string LocalMod = "";
             public static string LocalModName = "";
             public static bool unitsloaded = false;
-            public static bool devmode = false;
+            public static bool devmode = false; //No Tilotny mod: write directly to the highest priority in the satck
+            public static bool greaterdevmode = false; //EaWX dev mode with some extra features (E.G. write to the original source file anywhere in the stack)
 
             public static List<playablefaction> playablefactions = new List<playablefaction>(); //Playable factions only
             public static List<string> allfactories = new List<string>();
@@ -309,6 +311,7 @@ namespace TilotnyStudio
 
         private string ConvertMainPathToMod(string MainPath, bool suppress_creation = false, bool keepdata = false)
         {
+            if (globals.greaterdevmode) return MainPath;
             int start = MainPath.IndexOf("\\Data\\") + 5; //5 being the length of Data\
             if (keepdata) start -= 5;
             string ModPath = globals.LocalMod + MainPath.Substring(start, MainPath.Length - start);
@@ -868,7 +871,7 @@ namespace TilotnyStudio
                 string workaround = globals.LocalMod + "\\Art\\Textures\\MT_Workaround.tga";
                 System.IO.Directory.CreateDirectory(globals.LocalMod + "\\Art\\Textures");
                 File.Delete(workaround);
-                if (globals.devmode) entities.MTmaster = (Bitmap)Image.FromFile(getModFile("Art\\Textures\\MT_CommandBar.tga", entities));
+                if (globals.greaterdevmode) entities.MTmaster = (Bitmap)Image.FromFile(getModFile("Art\\Textures\\MT_CommandBar.tga", entities));
                 else
                 {
                     File.Copy(getModFile("Art\\Textures\\MT_CommandBar.tga", entities), workaround);
@@ -3235,7 +3238,7 @@ namespace TilotnyStudio
                 if (spaceObjPath != "") spaceObjs = File.ReadAllLines(spaceObjPath);
                 bool saveSpaceObjs = false;
 
-                string spaceLibPath = getModFile("Scripts\\Library\\GameObjectLibrary.lua", entities); //todo this is only a guess for where it goes after modcontentloader gets removed
+                string spaceLibPath = getModFile("Scripts\\Library\\GameObjectLibrary.lua", entities);
                 string[] spaceLibs = new string[0];
                 if (spaceLibPath != "") spaceLibs = File.ReadAllLines(spaceObjPath);
                 else
@@ -4004,7 +4007,8 @@ namespace TilotnyStudio
                     //todo create better way to assign heroes
                     //until then, copy spawn sets
 
-                    string corepath = "scripts\\library\\eawx-mod-" + entities.modid + "\\spawn-sets";
+                    string corepath = "scripts\\library\\era-spawn-sets";
+                    if (!Directory.Exists(corepath)) corepath = "scripts\\library\\eawx-mod-" + entities.modid + "\\spawn-sets";
                     string path = globals.LocalMod + "\\" + corepath;
                     if (!Directory.Exists(path))
                     {
@@ -4846,9 +4850,10 @@ namespace TilotnyStudio
             //Set mod specific settings like factory behaviors/specail factories here
             //May include legacy versions of mods for backend changes, custom config files if people need them. To be enabled instead of autohandled then
             //Once mod contentloader is removed, add 3.5 Legacy version
+            globals.ContentLoaderPath = "";
             if ((String)VersionComboBox.SelectedItem == "Thrawn's Revenge")
             {
-                globals.ContentLoaderPath = "\\eawx-mod-icw";
+                if (entities.version <= 35) globals.ContentLoaderPath = "\\eawx-mod-icw";
                 algorithm_data.level2crew = 100;
                 algorithm_data.level2shield = 1700;
                 algorithm_data.level3crew = -1;
@@ -4858,7 +4863,7 @@ namespace TilotnyStudio
             }
             else if ((String)VersionComboBox.SelectedItem == "Fall of the Republic")
             {
-                globals.ContentLoaderPath = "\\eawx-mod-fotr";
+                if (entities.version <= 35) globals.ContentLoaderPath = "\\eawx-mod-fotr";
                 algorithm_data.level2crew = 70;
                 algorithm_data.level2shield = -1;
                 algorithm_data.level3crew = 190;
@@ -4868,7 +4873,7 @@ namespace TilotnyStudio
             }
             else if ((String)VersionComboBox.SelectedItem == "Revan's Revenge")
             {
-                globals.ContentLoaderPath = "\\eawx-mod-rev";
+                if (entities.version <= 35) globals.ContentLoaderPath = "\\eawx-mod-rev";
                 algorithm_data.level2crew = 30;
                 algorithm_data.level2shield = -1;
                 algorithm_data.level3crew = 100;
@@ -5354,8 +5359,11 @@ namespace TilotnyStudio
                         unit = entities.spaceStructures.FirstOrDefault(s => s.unitname == unitname);
                         fighterunit = true;
                     }*/
-                    if (fighterunit && unit.companyunits.Count > 0) continue; //Don't do squadrons
                     if (unit.unitname != unitname) continue; //Safe to skip if no data found
+                    if (unit.nocalc) continue;
+                    if (fighterunit && unit.companyunits.Count > 0) continue; //Don't do squadrons
+                    string lower = unit.unitname.ToLower();
+                    if (spaceunit && unit.companyunits.Count > 0 && !lower.Contains("_group") && lower.Contains("template")) continue; //Don't do gunship squadrons, but do do gunship groups, but don't do gunship group templates. I love gunships
 
                     //todo for hash on full list, universal cp from unit. Also apply to Holocron sort. But that makes acctier awkward to get acctier once
                     double cp = 0;
@@ -5370,7 +5378,12 @@ namespace TilotnyStudio
                             if (fighterunit) cp = CalculateFighterCPfromUnit(unit, entities);
                             if (spaceunit)
                             {
-                                (float range, float acctier) = hardpointExamine(unit);
+                                float acctier = 0;
+                                float range = 0;
+                                if (unit.fightermode != fightermode.gunship)
+                                {
+                                    (range, acctier) = hardpointExamine(unit);
+                                }
                                 cp = CalculateSpaceCPfromUnit(unit, acctier, entities);
                             }
                             else cp = CalculateGroundCPfromUnit(unit, entities);

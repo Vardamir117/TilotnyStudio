@@ -286,6 +286,7 @@
             this.UnitAbilityListBox = new System.Windows.Forms.ListBox();
             this.CollapseUnitSubunitPanel = new System.Windows.Forms.Button();
             this.UnitSubunitPanel = new System.Windows.Forms.Panel();
+            this.ShowStandardSlotsCheckBox = new System.Windows.Forms.CheckBox();
             this.ComplementXMLCheckBox = new System.Windows.Forms.CheckBox();
             this.ComplementLuaTechLevelLabel = new System.Windows.Forms.Label();
             this.ComplementTechLevelLabel = new System.Windows.Forms.Label();
@@ -383,6 +384,8 @@
             this.tabPlanets = new System.Windows.Forms.TabPage();
             this.PlanetListBox = new System.Windows.Forms.ListBox();
             this.PlanetPanel = new System.Windows.Forms.Panel();
+            this.label61 = new System.Windows.Forms.Label();
+            this.TradeRouteListBox = new System.Windows.Forms.ListBox();
             this.PlanetCodeTextBox = new System.Windows.Forms.TextBox();
             this.PlanetNameTextBox = new System.Windows.Forms.TextBox();
             this.PlanetSharedSpaceSelectAllButton = new System.Windows.Forms.Button();
@@ -3629,6 +3632,7 @@
             // 
             // UnitSubunitPanel
             // 
+            this.UnitSubunitPanel.Controls.Add(this.ShowStandardSlotsCheckBox);
             this.UnitSubunitPanel.Controls.Add(this.ComplementXMLCheckBox);
             this.UnitSubunitPanel.Controls.Add(this.ComplementLuaTechLevelLabel);
             this.UnitSubunitPanel.Controls.Add(this.ComplementTechLevelLabel);
@@ -3647,10 +3651,23 @@
             this.UnitSubunitPanel.TabIndex = 6;
             this.UnitSubunitPanel.Tag = "";
             // 
+            // ShowStandardSlotsCheckBox
+            // 
+            this.ShowStandardSlotsCheckBox.AutoSize = true;
+            this.ShowStandardSlotsCheckBox.Location = new System.Drawing.Point(222, 6);
+            this.ShowStandardSlotsCheckBox.Name = "ShowStandardSlotsCheckBox";
+            this.ShowStandardSlotsCheckBox.Size = new System.Drawing.Size(125, 17);
+            this.ShowStandardSlotsCheckBox.TabIndex = 38;
+            this.ShowStandardSlotsCheckBox.Text = "Show Standard Slots";
+            this.toolTip1.SetToolTip(this.ShowStandardSlotsCheckBox, "Show the standard fighter slots instead of the type of unit they evaluate to in t" +
+        "he specfied parameters");
+            this.ShowStandardSlotsCheckBox.UseVisualStyleBackColor = true;
+            this.ShowStandardSlotsCheckBox.CheckedChanged += new System.EventHandler(this.ShowStandardSlotsCheckBox_CheckedChanged);
+            // 
             // ComplementXMLCheckBox
             // 
             this.ComplementXMLCheckBox.AutoSize = true;
-            this.ComplementXMLCheckBox.Location = new System.Drawing.Point(120, 6);
+            this.ComplementXMLCheckBox.Location = new System.Drawing.Point(66, 6);
             this.ComplementXMLCheckBox.Name = "ComplementXMLCheckBox";
             this.ComplementXMLCheckBox.Size = new System.Drawing.Size(144, 17);
             this.ComplementXMLCheckBox.TabIndex = 37;
@@ -4653,6 +4670,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.UnitTooltipLabelRichTextBox.Location = new System.Drawing.Point(0, 81);
             this.UnitTooltipLabelRichTextBox.Name = "UnitTooltipLabelRichTextBox";
+            this.UnitTooltipLabelRichTextBox.ReadOnly = true;
             this.UnitTooltipLabelRichTextBox.Size = new System.Drawing.Size(903, 234);
             this.UnitTooltipLabelRichTextBox.TabIndex = 4;
             this.UnitTooltipLabelRichTextBox.Text = "";
@@ -4773,6 +4791,8 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.PlanetPanel.AutoScroll = true;
+            this.PlanetPanel.Controls.Add(this.label61);
+            this.PlanetPanel.Controls.Add(this.TradeRouteListBox);
             this.PlanetPanel.Controls.Add(this.PlanetCodeTextBox);
             this.PlanetPanel.Controls.Add(this.PlanetNameTextBox);
             this.PlanetPanel.Controls.Add(this.PlanetSharedSpaceSelectAllButton);
@@ -4834,6 +4854,25 @@
             this.PlanetPanel.Name = "PlanetPanel";
             this.PlanetPanel.Size = new System.Drawing.Size(1288, 775);
             this.PlanetPanel.TabIndex = 63;
+            // 
+            // label61
+            // 
+            this.label61.AutoSize = true;
+            this.label61.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label61.Location = new System.Drawing.Point(365, 633);
+            this.label61.Name = "label61";
+            this.label61.Size = new System.Drawing.Size(106, 20);
+            this.label61.TabIndex = 123;
+            this.label61.Text = "Trade Routes";
+            // 
+            // TradeRouteListBox
+            // 
+            this.TradeRouteListBox.FormattingEnabled = true;
+            this.TradeRouteListBox.Location = new System.Drawing.Point(372, 657);
+            this.TradeRouteListBox.Name = "TradeRouteListBox";
+            this.TradeRouteListBox.SelectionMode = System.Windows.Forms.SelectionMode.MultiExtended;
+            this.TradeRouteListBox.Size = new System.Drawing.Size(170, 225);
+            this.TradeRouteListBox.TabIndex = 122;
             // 
             // PlanetCodeTextBox
             // 
@@ -8779,6 +8818,9 @@
         private System.Windows.Forms.CheckBox GenerateARForceReplaceCheckbox;
         private System.Windows.Forms.Label label58;
         private System.Windows.Forms.NumericUpDown GenerateARForcePopBox;
+        private System.Windows.Forms.CheckBox ShowStandardSlotsCheckBox;
+        private System.Windows.Forms.Label label61;
+        private System.Windows.Forms.ListBox TradeRouteListBox;
     }
 }
 

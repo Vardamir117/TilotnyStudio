@@ -42,6 +42,7 @@
             this.FoCButton = new System.Windows.Forms.Button();
             this.EaWButton = new System.Windows.Forms.Button();
             this.AdvancedDataFileButton = new System.Windows.Forms.Button();
+            this.LoggingCheckBox = new System.Windows.Forms.CheckBox();
             this.SuspendLayout();
             // 
             // SubmodButton
@@ -179,11 +180,22 @@
             this.AdvancedDataFileButton.UseVisualStyleBackColor = true;
             this.AdvancedDataFileButton.Click += new System.EventHandler(this.AdvancedDataFileButton_Click);
             // 
+            // LoggingCheckBox
+            // 
+            this.LoggingCheckBox.AutoSize = true;
+            this.LoggingCheckBox.Location = new System.Drawing.Point(622, 290);
+            this.LoggingCheckBox.Name = "LoggingCheckBox";
+            this.LoggingCheckBox.Size = new System.Drawing.Size(100, 17);
+            this.LoggingCheckBox.TabIndex = 13;
+            this.LoggingCheckBox.Text = "Enable Logging";
+            this.LoggingCheckBox.UseVisualStyleBackColor = true;
+            // 
             // SubmodSetup
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(740, 398);
+            this.Controls.Add(this.LoggingCheckBox);
             this.Controls.Add(this.AdvancedDataFileButton);
             this.Controls.Add(this.EaWButton);
             this.Controls.Add(this.FoCButton);
@@ -221,5 +233,6 @@
         private System.Windows.Forms.Button FoCButton;
         private System.Windows.Forms.Button EaWButton;
         private System.Windows.Forms.Button AdvancedDataFileButton;
+        private System.Windows.Forms.CheckBox LoggingCheckBox;
     }
 }

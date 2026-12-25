@@ -354,8 +354,9 @@ namespace Holocron
             this.WindowState = FormWindowState.Maximized;
         }
 
-        private void load_mods()
+        private void load_mods(bool log = false)
         {
+            if (log) resetlog();
             Loading loadscreen = new Loading();
             loadscreen.Show();
             loadscreen.Activate();
@@ -367,7 +368,7 @@ namespace Holocron
             UnitListBox.Items.Clear();
             FavorListBox.Items.Clear();
             CommandStaffListBox.Items.Clear();
-            System.Threading.Thread t = new System.Threading.Thread(() => LoadThread(loadscreen));
+            System.Threading.Thread t = new System.Threading.Thread(() => LoadThread(loadscreen, log));
             t.Start();
             MissionListBox.Items.Clear();
             SpawnListBox.Items.Clear();
@@ -383,13 +384,14 @@ namespace Holocron
             loadscreen.Activate();
         }
 
-        private void LoadThread(Loading loadscreen)
+        private void LoadThread(Loading loadscreen, bool log = false)
         {
             try
             {
                 Thread.CurrentThread.CurrentCulture = CultureInfo.InvariantCulture;
                 this.BeginInvoke(new Action(() => this.Enabled = false));
                 loadscreen.ChangeText("Reading text file");
+                if(log) loadlog("Reading text file");
                 entities.Text = DatParser.ReadDat(getModFile("Text\\MasterTextFile_ENGLISH.dat", entities), ',', 0);
                 loadscreen.SetQuote(getLoadQuote(entities));
                 crcGlobals.initTable();
@@ -399,9 +401,11 @@ namespace Holocron
                 parsemodid(entities);
 
                 loadscreen.ChangeText("Reading MEG files");
+                if (log) loadlog("Reading MEG files");
                 parseMEGs(entities, UpOneFolder(UpOneFolder(globals.localmodpath)));
 
                 loadscreen.ChangeText("Reading icon file");
+                if (log) loadlog("Reading icon file");
                 entities.IconData = DatParser.ReadMTD(entities);
                 try
                 {
@@ -425,6 +429,7 @@ namespace Holocron
                 entities.readerrors = "";
 
                 loadscreen.ChangeText("Parsing faction data");
+                if (log) loadlog("Parsing faction data");
                 parseFactions(entities);
                 foreach (faction faction in entities.factions)
                 {
@@ -434,13 +439,16 @@ namespace Holocron
                 ComplementFactionListBox.BeginInvoke(new Action(() => ComplementFactionListBox.SelectedIndex = 0));
 
                 loadscreen.ChangeText("Parsing projectile data");
+                if (log) loadlog("Parsing projectile data");
                 List<string> listfiles = getModFiles("XML\\Projectiles", "*.xml", entities);
                 parseProjectiles(entities);
 
                 loadscreen.ChangeText("Parsing hardpoint data");
+                if (log) loadlog("Parsing hardpoint data");
                 parseHardpoints(entities);
 
                 loadscreen.ChangeText("Parsing sound entries");
+                if (log) loadlog("Parsing sound entries");
                 parseSFX(entities);
 
                 entities.spaceUnits = new List<unit>();
@@ -454,18 +462,23 @@ namespace Holocron
                 entities.fighters = new List<unit>();
 
                 loadscreen.ChangeText("Parsing constants");
+                if (log) loadlog("Parsing constants");
                 parseCategories(entities);
                 parseFlags(entities);
                 parseGameConstants(entities);
                 AutoResolveApplySettingsDefaults();
 
                 loadscreen.ChangeText("Parsing object data");
+                if (log) loadlog("Parsing object data");
                 parseObjects(entities);
                 loadscreen.ChangeText("Resolving object dependencies");
+                if (log) loadlog("Resolving object dependencies");
                 untemplate(entities);
                 loadscreen.ChangeText("Assembing company unit lists");
-                unitToCompanyData(entities);
+                if (log) loadlog("Assembing company unit lists");
+                unitToCompanyData(entities, log);
                 loadscreen.ChangeText("Categorizing object types");
+                if (log) loadlog("Categorizing object types");
                 categorizeObjects(entities);
                 /*listfiles = getModFiles("XML\\Units", "*.xml");
                 parseUnitFolder(listfiles, entities);
@@ -491,21 +504,29 @@ namespace Holocron
                 //entities.spaceHeroes = unitToCompanyData(entities.spaceHeroes, entities.spaceUnits, entities.containers); //Todo: fix for the rare gunship hero
                 //entities.spaceHeroes = unitToCompanyData(entities.spaceHeroes, entities.spaceUnits, entities.containers, true);
                 loadscreen.ChangeText("Parsing planet data");
+                if (log) loadlog("Parsing planet data");
                 parsePlanets(entities, globals.allplanets);
                 loadscreen.ChangeText("Reading Planet specific spawn sets");
+                if (log) loadlog("Reading Planet specific spawn sets");
                 readPlanetSpawnTables(entities);
                 loadscreen.ChangeText("Parsing trade routes");
-                parseTradeRoutes(entities);
+                if (log) loadlog("Parsing trade routes");
+                parseTradeRoutes(entities, log);
                 loadscreen.ChangeText("Parsing galactic conquests");
+                if (log) loadlog("Parsing galactic conquests");
                 parseGCs(entities);
                 loadscreen.ChangeText("Parsing unit highlights");
+                if (log) loadlog("Parsing unit highlights");
                 parseHighlights(entities);
                 loadscreen.ChangeText("Parsing movies");
+                if (log) loadlog("Parsing movies");
                 parseMovies(entities);
                 loadscreen.ChangeText("Parsing government mechanics");
+                if (log) loadlog("Parsing government mechanics");
                 parseGovernment(entities);
 
                 loadscreen.ChangeText("Reading AI contrast values");
+                if (log) loadlog("Reading AI contrast values");
                 globals.ContrastValues = ReadContrastValues();
                 //Assume picturebox is a square of odd pixel count
                 globals.origin = (PlanetPictureBox.Width - 1) / 2;
@@ -518,7 +539,7 @@ namespace Holocron
             }
             catch (Exception e)
             {
-                MessageBox.Show("Parsing error: " + e.Message);
+                MessageBox.Show("Parsing error: " + e.ToString());
             }
         }
 
@@ -607,7 +628,7 @@ namespace Holocron
             if (subs.reload)
             {
                 entities.modpaths = subs.Args;
-                load_mods();
+                load_mods(subs.log);
                 MainTab.SelectedIndex = 0;
             }
         }
@@ -1195,9 +1216,10 @@ namespace Holocron
                     }
                     break;
                 case (int)lookupsubtabs.lkSpawn:
-                    if (SpawnListBox.Items.Count == 0) //todo may have to check a new location after modcontent loader dies
+                    if (SpawnListBox.Items.Count == 0)
                     {
-                        List<string> missionfiles = getModFiles("Scripts\\Library\\spawn-sets", "*.lua", entities);
+                        List<string> missionfiles = getModFiles("Scripts\\Library\\group-spawn-sets", "*.lua", entities);
+                        if(missionfiles.Count == 0) missionfiles = getModFiles("Scripts\\Library\\spawn-sets", "*.lua", entities); //compatibility
                         foreach (string file in missionfiles)
                         {
                             if (!file.Contains("DEBUG")) SpawnListBox.Items.Add(LastFolderOrFile(file).ToUpper().Replace(".LUA", ""));
@@ -1217,8 +1239,8 @@ namespace Holocron
                 case (int)lookupsubtabs.lkRandom:
                     if (RandomFListBox.Items.Count == 0)
                     {
-                        List<string> missionfiles = getModFiles("Scripts\\Library\\random-fighters", "*.lua", entities);
-                        foreach (string file in missionfiles)
+                        List<string> randomfiles = getModFiles("Scripts\\Library\\random-fighters", "*.lua", entities);
+                        foreach (string file in randomfiles)
                         {
                             RandomFListBox.Items.Add(LastFolderOrFile(file).ToUpper().Replace(".LUA", ""));
                         }
@@ -1992,14 +2014,13 @@ namespace Holocron
             AutoResolveSideBFactionComboBox.SelectedIndex = autoResolveSideBOwner;
             AutoResolveUpdatePowerDisplay();
 
-            List<string> spawnfiles = getModFiles("Scripts\\Library\\spawn-sets", "*.lua", entities);
+            List<string> spawnfiles = getModFiles("Scripts\\Library\\group-spawn-sets", "*.lua", entities);
+            if (spawnfiles.Count == 0) spawnfiles = getModFiles("Scripts\\Library\\spawn-sets", "*.lua", entities);
             foreach (string file in spawnfiles)
             {
                 if (!file.Contains("DEBUG")) GenerateARForceComboBox.Items.Add(LastFolderOrFile(file).ToUpper().Replace(".LUA", ""));
             }
             if (GenerateARForceComboBox.Items.Count > 0) GenerateARForceComboBox.SelectedIndex = 0;
-
-            evaluateStandardFighter("BOMBER", "REBEL", "", 0, entities);
         }
 
         private bool AutoResolveUnitHasSufficientInformation(unit candidate)
@@ -2941,7 +2962,9 @@ namespace Holocron
         private void SpawnListBox_SelectedIndexChanged(object sender, EventArgs e)
         {//Todo list planets where used
             insert_history((int)historymaintabs.lookups, (int)lookupsubtabs.lkSpawn, (string)SpawnListBox.SelectedItem, true);
-            SpawnText.Text = File.ReadAllText(getModFile("Scripts\\Library\\spawn-sets\\" + SpawnListBox.SelectedItem + ".lua", entities));
+            string filepath = getModFile("Scripts\\Library\\group-spawn-sets\\" + SpawnListBox.SelectedItem + ".lua", entities);
+            if(filepath == "") filepath = getModFile("Scripts\\Library\\spawn-sets\\" + SpawnListBox.SelectedItem + ".lua", entities);
+            SpawnText.Text = File.ReadAllText(filepath);
             SpawnPlanetListBox.Items.Clear();
             spawnSet set = entities.spawnSets.FirstOrDefault(s => String.Equals(s.name, (string)SpawnListBox.SelectedItem, StringComparison.OrdinalIgnoreCase));
             if (!(set.name is null))
@@ -3281,7 +3304,8 @@ namespace Holocron
             FactionUnitAvailabilityLabel.Update();
             FactionUnitAvailabilityLabel.Text = checkUnitAvailibility(unit, faction);
 
-            string spawnsetlib = getModFile("Scripts\\Library\\spawn-sets\\" + faction.codename.ToUpper() + ".lua", entities); //TODO make sure this is still correct when modcontentloader is cut
+            string spawnsetlib = getModFile("Scripts\\Library\\group-spawn-sets\\" + faction.codename.ToUpper() + ".lua", entities);
+            if(spawnsetlib == "") spawnsetlib = getModFile("Scripts\\Library\\spawn-sets\\" + faction.codename.ToUpper() + ".lua", entities);
             if (spawnsetlib != "")
             {
                 string filetext = File.ReadAllText(spawnsetlib);
@@ -3766,6 +3790,38 @@ namespace Holocron
                                 ComplementResearchListBox.Items.Add(research);
                             }
                         }
+                        if (gar.standard)
+                        {
+                            string type = gar.unitname;
+                            if (type.Contains("_DOUBLE")) type = type.Replace("_DOUBLE", "");
+                            else if (type.Contains("_HALF")) type = type.Replace("_HALF", "");
+                            else if (type.Contains("_TRIPLE")) type = type.Replace("_TRIPLE", "");
+                            else if (type.Contains("_THIRD")) type = type.Replace("_THIRD", "");
+                            string file = File.ReadAllText(findStandardFighterFile(type, entities));
+                            file = file.Replace("Get_Fighter_Research(\"", "|");
+                            string[] split = file.Split('|');
+                            bool skip = true;
+                            foreach(string chunk in split)
+                            {
+                                if (skip) skip = false;
+                                else
+                                {
+                                    try
+                                    {
+                                        string research = chunk.Substring(0, chunk.IndexOf("\""));
+                                        if (!researches.Contains(research))
+                                        {
+                                            researches.Add(research);
+                                            ComplementResearchListBox.Items.Add(research);
+                                        }
+                                    }
+                                    catch
+                                    {
+                                        //not possible to hit without a syntax error in the file, but why not be thorough?
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
                 else setSubUnitVisibility(1);
@@ -3878,7 +3934,8 @@ namespace Holocron
             if (selectedUnit.reqorbit != "") ReqUnitLabel.Text = "Required Units: " + selectedUnit.reqorbit;
             else ReqUnitLabel.Text = "";
 
-            List<string> spawnsets = getModFiles("Scripts\\Library\\spawn-sets", "*.lua", entities); //TODO make sure this is still correct when modcontentloader is cut
+            List<string> spawnsets = getModFiles("Scripts\\Library\\group-spawn-sets", "*.lua", entities);
+            if (spawnsets.Count == 0) spawnsets = getModFiles("Scripts\\Library\\spawn-sets", "*.lua", entities);
             UnitSpawnSetListBox.Items.Clear();
             foreach (string file in spawnsets)
             {
@@ -3991,6 +4048,10 @@ namespace Holocron
                     UnitAccTierLabel.Text = "Accuracy Tier: " + acctier.ToString("0.#");
                 }
                 calcCP = CalculateSpaceCPfromUnit(selectedUnit, acctier, entities);
+            }
+            else if(selectedUnit.fightermode == fightermode.gunship)
+            {
+                calcCP = CalculateSpaceCPfromUnit(selectedUnit, 0, entities);
             }
             else if (FighterRadioButton.Checked)
             {
@@ -4189,17 +4250,27 @@ namespace Holocron
                 string owner = ((faction)ComplementFactionListBox.SelectedItem).codename.ToUpper();
                 string alias = ((faction)ComplementFactionListBox.SelectedItem).alias.ToUpper();
                 int tech = (int)ComplementLuaTechLevelBox.Value;
+                List<string> researches = new List<string>();
+                foreach (string item in ComplementResearchListBox.SelectedItems) researches.Add(item);
 
                 foreach (garrison_lua gar in unit.garrison_lua)
                 {
-                    if (gar.tech[tech] && (gar.ownerAlias == owner || gar.ownerAlias == alias || gar.ownerAlias == "DEFAULT"))
+                    garrison_lua garr = gar;
+                    if (!ShowStandardSlotsCheckBox.Checked && gar.standard)
                     {
-                        if (gar.ResearchRequired.Count > 0)
+                        (string evaltype, float mult) = evaluateStandardFighter(gar.unitname, owner, unit.garrison_native, tech, unit.garrison_flags, researches, entities); //TODO evaluate on page to be sure!
+                        garr.unitname = evaltype;
+                        garr.username = UsernameFromUnitname(evaltype, entities);
+                        garr.squad_size = gar.squad_size * mult;
+                    }//standards can still be subject to normal filters
+                    if (garr.tech[tech] && (garr.ownerAlias == owner || garr.ownerAlias == alias || garr.ownerAlias == "DEFAULT"))
+                    {
+                        if (garr.ResearchRequired.Count > 0)
                         {
                             bool match = false;
                             foreach (string research in ComplementResearchListBox.SelectedItems)
                             {
-                                if (gar.ResearchRequired.FindIndex(s => s == research) >= 0)
+                                if (garr.ResearchRequired.FindIndex(s => s == research) >= 0)
                                 {
                                     match = true;
                                     break;
@@ -4207,12 +4278,12 @@ namespace Holocron
                             }
                             if (!match) continue;
                         }
-                        if (gar.ResearchForbidden.Count > 0)
+                        if (garr.ResearchForbidden.Count > 0)
                         {
                             bool match = true;
                             foreach (string research in ComplementResearchListBox.SelectedItems)
                             {
-                                if (gar.ResearchForbidden.FindIndex(s => s == research) >= 0)
+                                if (garr.ResearchForbidden.FindIndex(s => s == research) >= 0)
                                 {
                                     match = false;
                                     break;
@@ -4220,7 +4291,7 @@ namespace Holocron
                             }
                             if (!match) continue;
                         }
-                        UnitSubunitListbox.Items.Add(gar);
+                        UnitSubunitListbox.Items.Add(garr);
                     }
                 }
             }
@@ -4238,7 +4309,13 @@ namespace Holocron
             ComplementLuaTechLevelLabel.Visible = !ComplementXMLCheckBox.Checked;
             ComplementLuaTechLevelBox.Visible = !ComplementXMLCheckBox.Checked;
             LuaGarrisonPanel.Visible = !ComplementXMLCheckBox.Checked;
+            ShowStandardSlotsCheckBox.Visible = !ComplementXMLCheckBox.Checked;
 
+            populateSubUnitComplements();
+        }
+
+        private void ShowStandardSlotsCheckBox_CheckedChanged(object sender, EventArgs e)
+        {
             populateSubUnitComplements();
         }
 
@@ -5724,7 +5801,7 @@ namespace Holocron
                 {
                     garrison_lua gar = ((garrison_lua)UnitSubunitListbox.SelectedItem);
                     obj = gar.unitname;
-                    if (gar.standard)
+                    if (gar.standard && ShowStandardSlotsCheckBox.Checked)
                     {
                         insert_history((int)historymaintabs.lookups, (int)lookupsubtabs.lkStandard, obj, true);
                         return;
@@ -6976,6 +7053,15 @@ namespace Holocron
                 BTS = "";
                 if (path != "") BTS = readBTS(path, planet.spaceMap);
                 if (BTS != "") PlanetBTSTextBox.Text += "Space map information\n\n" + BTS + "\n";
+
+                TradeRouteListBox.Items.Clear();
+                foreach(tradeRoute route in entities.Routes)
+                {
+                    if(string.Equals(planet.codename, route.planets[0], StringComparison.OrdinalIgnoreCase) || string.Equals(planet.codename, route.planets[1], StringComparison.OrdinalIgnoreCase))
+                    {
+                        TradeRouteListBox.Items.Add(route.name);
+                    }
+                }
             }
         }
 
@@ -9417,6 +9503,22 @@ namespace Holocron
                         uniterror += ",hp warning: " + hphp + " hardpoints " + unit.hp + " base hp";
                     }
                 }
+                if(unit.shield > 0 && !(unit.behaviors.Contains("SHIELDED") || unit.modebehaviors.Contains("SHIELDED")))
+                {
+                    foreach(string tip in SplitXMLWhitespaceList(unit.tooltip))
+                    {
+                        if (tip.Contains("_SHIELD"))
+                        {
+                            uniterror += ",No SHIELDED BEHAVIOR but shields in tooltip";
+                            break;
+                        }
+                        if (Find_Text_Entry(tip, entities).Contains("Shields:"))
+                        {
+                            uniterror += ",No SHIELDED BEHAVIOR but shields in tooltip";
+                            break;
+                        }
+                    }
+                }
                 if(entities.modid != "" && (SpaceRadioButton.Checked || SpaceHeroRadioButton.Checked || SpaceStructureRadioButton.Checked))
                 {
                     (float range, float acctier) = hardpointExamine(unit);
@@ -9437,6 +9539,7 @@ namespace Holocron
             if(errors == "")
             {
                 MessageBox.Show("No errors detected");
+                return;
             }
             SaveFileDialog fil = new SaveFileDialog();
             fil.Filter = ("Text Files (*.txt)|*.txt|All files (*.*)|*.*");
@@ -10183,7 +10286,7 @@ namespace Holocron
             if(TextLookupListbox.SelectedItems.Count > 0)
             {
                 TextLookupIDTextBox.Text = (string)TextLookupListbox.SelectedItem;
-                TextLookupRichTextBox.Text = Find_Text_Entry(TextLookupIDLabel.Text, entities);
+                TextLookupRichTextBox.Text = Find_Text_Entry(TextLookupIDTextBox.Text, entities);
             }
         }
 
@@ -10544,7 +10647,9 @@ namespace Holocron
                 MessageBox.Show("A source spawn set must be selected");
                 return;
             }
-            string[] lines = File.ReadAllLines(getModFile("Scripts\\Library\\spawn-sets\\" + (string)GenerateARForceComboBox.SelectedItem + ".lua", entities));
+            string filepath = getModFile("Scripts\\Library\\group-spawn-sets\\" + (string)GenerateARForceComboBox.SelectedItem + ".lua", entities);
+            if (filepath == "") filepath = getModFile("Scripts\\Library\\spawn-sets\\" + (string)GenerateARForceComboBox.SelectedItem + ".lua", entities);
+            string[] lines = File.ReadAllLines(filepath);
 
             string target = "Space_Unit_Table";
             if(AutoResolveLandRadioButton.Checked) target = "Land_Unit_Table";
