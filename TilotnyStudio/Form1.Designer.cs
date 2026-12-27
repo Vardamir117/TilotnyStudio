@@ -224,6 +224,10 @@
             this.SuperToolTip = new System.Windows.Forms.ToolTip(this.components);
             this.contextMenuStrip2 = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.CalcCPForAllButton = new System.Windows.Forms.Button();
+            this.UnderlayLabel = new System.Windows.Forms.Label();
+            this.UnderlayComboBox = new System.Windows.Forms.ComboBox();
+            this.ClearUnderlayButton = new System.Windows.Forms.Button();
+            this.ChangeHighlightButton = new System.Windows.Forms.Button();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.tabPage2.SuspendLayout();
@@ -955,6 +959,7 @@
             // 
             // BuildTimeCalcBox
             // 
+            this.BuildTimeCalcBox.Enabled = false;
             this.BuildTimeCalcBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BuildTimeCalcBox.Increment = new decimal(new int[] {
             5,
@@ -983,6 +988,7 @@
             // 
             // CostCalcBox
             // 
+            this.CostCalcBox.Enabled = false;
             this.CostCalcBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.CostCalcBox.Increment = new decimal(new int[] {
             100,
@@ -1826,6 +1832,10 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.HeroCreatePanel.AutoScroll = true;
+            this.HeroCreatePanel.Controls.Add(this.ChangeHighlightButton);
+            this.HeroCreatePanel.Controls.Add(this.ClearUnderlayButton);
+            this.HeroCreatePanel.Controls.Add(this.UnderlayComboBox);
+            this.HeroCreatePanel.Controls.Add(this.UnderlayLabel);
             this.HeroCreatePanel.Controls.Add(this.TierCodeTestButton);
             this.HeroCreatePanel.Controls.Add(this.Command2Clear1Button);
             this.HeroCreatePanel.Controls.Add(this.label31);
@@ -1886,7 +1896,7 @@
             // TierCodeTestButton
             // 
             this.TierCodeTestButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TierCodeTestButton.Location = new System.Drawing.Point(698, 615);
+            this.TierCodeTestButton.Location = new System.Drawing.Point(698, 645);
             this.TierCodeTestButton.Name = "TierCodeTestButton";
             this.TierCodeTestButton.Size = new System.Drawing.Size(186, 31);
             this.TierCodeTestButton.TabIndex = 125;
@@ -1898,7 +1908,7 @@
             // Command2Clear1Button
             // 
             this.Command2Clear1Button.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Command2Clear1Button.Location = new System.Drawing.Point(821, 692);
+            this.Command2Clear1Button.Location = new System.Drawing.Point(821, 722);
             this.Command2Clear1Button.Name = "Command2Clear1Button";
             this.Command2Clear1Button.Size = new System.Drawing.Size(63, 24);
             this.Command2Clear1Button.TabIndex = 124;
@@ -1910,7 +1920,7 @@
             // 
             this.label31.AutoSize = true;
             this.label31.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label31.Location = new System.Drawing.Point(559, 696);
+            this.label31.Location = new System.Drawing.Point(559, 726);
             this.label31.Name = "label31";
             this.label31.Size = new System.Drawing.Size(134, 20);
             this.label31.TabIndex = 123;
@@ -1921,7 +1931,7 @@
             this.Command2ComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.Command2ComboBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Command2ComboBox.FormattingEnabled = true;
-            this.Command2ComboBox.Location = new System.Drawing.Point(698, 692);
+            this.Command2ComboBox.Location = new System.Drawing.Point(698, 722);
             this.Command2ComboBox.Name = "Command2ComboBox";
             this.Command2ComboBox.Size = new System.Drawing.Size(121, 24);
             this.Command2ComboBox.TabIndex = 122;
@@ -1930,7 +1940,7 @@
             // Command1Clear1Button
             // 
             this.Command1Clear1Button.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Command1Clear1Button.Location = new System.Drawing.Point(467, 692);
+            this.Command1Clear1Button.Location = new System.Drawing.Point(467, 722);
             this.Command1Clear1Button.Name = "Command1Clear1Button";
             this.Command1Clear1Button.Size = new System.Drawing.Size(63, 24);
             this.Command1Clear1Button.TabIndex = 121;
@@ -1942,7 +1952,7 @@
             // 
             this.label30.AutoSize = true;
             this.label30.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label30.Location = new System.Drawing.Point(205, 696);
+            this.label30.Location = new System.Drawing.Point(205, 726);
             this.label30.Name = "label30";
             this.label30.Size = new System.Drawing.Size(134, 20);
             this.label30.TabIndex = 120;
@@ -1953,7 +1963,7 @@
             this.Command1ComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.Command1ComboBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Command1ComboBox.FormattingEnabled = true;
-            this.Command1ComboBox.Location = new System.Drawing.Point(344, 692);
+            this.Command1ComboBox.Location = new System.Drawing.Point(344, 722);
             this.Command1ComboBox.Name = "Command1ComboBox";
             this.Command1ComboBox.Size = new System.Drawing.Size(121, 24);
             this.Command1ComboBox.TabIndex = 119;
@@ -1962,7 +1972,7 @@
             // SpecializationClearButton
             // 
             this.SpecializationClearButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.SpecializationClearButton.Location = new System.Drawing.Point(821, 652);
+            this.SpecializationClearButton.Location = new System.Drawing.Point(821, 682);
             this.SpecializationClearButton.Name = "SpecializationClearButton";
             this.SpecializationClearButton.Size = new System.Drawing.Size(63, 24);
             this.SpecializationClearButton.TabIndex = 118;
@@ -2026,7 +2036,7 @@
             // ClearFighterSourceButton
             // 
             this.ClearFighterSourceButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ClearFighterSourceButton.Location = new System.Drawing.Point(809, 479);
+            this.ClearFighterSourceButton.Location = new System.Drawing.Point(809, 509);
             this.ClearFighterSourceButton.Name = "ClearFighterSourceButton";
             this.ClearFighterSourceButton.Size = new System.Drawing.Size(63, 31);
             this.ClearFighterSourceButton.TabIndex = 112;
@@ -2080,7 +2090,7 @@
             // NewHeroAffilListBox
             // 
             this.NewHeroAffilListBox.FormattingEnabled = true;
-            this.NewHeroAffilListBox.Location = new System.Drawing.Point(25, 556);
+            this.NewHeroAffilListBox.Location = new System.Drawing.Point(25, 586);
             this.NewHeroAffilListBox.Name = "NewHeroAffilListBox";
             this.NewHeroAffilListBox.SelectionMode = System.Windows.Forms.SelectionMode.MultiExtended;
             this.NewHeroAffilListBox.Size = new System.Drawing.Size(120, 264);
@@ -2122,7 +2132,7 @@
             // RankTierButton
             // 
             this.RankTierButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.RankTierButton.Location = new System.Drawing.Point(423, 653);
+            this.RankTierButton.Location = new System.Drawing.Point(423, 683);
             this.RankTierButton.Name = "RankTierButton";
             this.RankTierButton.Size = new System.Drawing.Size(110, 31);
             this.RankTierButton.TabIndex = 103;
@@ -2136,7 +2146,7 @@
             // 
             this.label26.AutoSize = true;
             this.label26.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label26.Location = new System.Drawing.Point(559, 657);
+            this.label26.Location = new System.Drawing.Point(559, 687);
             this.label26.Name = "label26";
             this.label26.Size = new System.Drawing.Size(111, 20);
             this.label26.TabIndex = 102;
@@ -2147,7 +2157,7 @@
             this.SpecializationComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.SpecializationComboBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.SpecializationComboBox.FormattingEnabled = true;
-            this.SpecializationComboBox.Location = new System.Drawing.Point(676, 653);
+            this.SpecializationComboBox.Location = new System.Drawing.Point(676, 683);
             this.SpecializationComboBox.Name = "SpecializationComboBox";
             this.SpecializationComboBox.Size = new System.Drawing.Size(143, 24);
             this.SpecializationComboBox.TabIndex = 101;
@@ -2156,7 +2166,7 @@
             // 
             this.label25.AutoSize = true;
             this.label25.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label25.Location = new System.Drawing.Point(204, 657);
+            this.label25.Location = new System.Drawing.Point(204, 687);
             this.label25.Name = "label25";
             this.label25.Size = new System.Drawing.Size(116, 20);
             this.label25.TabIndex = 100;
@@ -2165,7 +2175,7 @@
             // TierBox
             // 
             this.TierBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TierBox.Location = new System.Drawing.Point(344, 653);
+            this.TierBox.Location = new System.Drawing.Point(344, 683);
             this.TierBox.Maximum = new decimal(new int[] {
             11,
             0,
@@ -2179,7 +2189,7 @@
             // 
             this.StandardFighterModeCheckBox.AutoSize = true;
             this.StandardFighterModeCheckBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.StandardFighterModeCheckBox.Location = new System.Drawing.Point(570, 513);
+            this.StandardFighterModeCheckBox.Location = new System.Drawing.Point(570, 543);
             this.StandardFighterModeCheckBox.Name = "StandardFighterModeCheckBox";
             this.StandardFighterModeCheckBox.Size = new System.Drawing.Size(192, 24);
             this.StandardFighterModeCheckBox.TabIndex = 98;
@@ -2190,7 +2200,7 @@
             // NewHeroFighterListBox
             // 
             this.NewHeroFighterListBox.FormattingEnabled = true;
-            this.NewHeroFighterListBox.Location = new System.Drawing.Point(208, 513);
+            this.NewHeroFighterListBox.Location = new System.Drawing.Point(208, 543);
             this.NewHeroFighterListBox.Name = "NewHeroFighterListBox";
             this.NewHeroFighterListBox.Size = new System.Drawing.Size(353, 134);
             this.NewHeroFighterListBox.TabIndex = 97;
@@ -2200,7 +2210,7 @@
             // 
             this.checkBox3.AutoSize = true;
             this.checkBox3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.checkBox3.Location = new System.Drawing.Point(26, 526);
+            this.checkBox3.Location = new System.Drawing.Point(26, 556);
             this.checkBox3.Name = "checkBox3";
             this.checkBox3.Size = new System.Drawing.Size(184, 24);
             this.checkBox3.TabIndex = 96;
@@ -2222,7 +2232,7 @@
             // 
             this.FighterSourceLabel.AutoSize = true;
             this.FighterSourceLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.FighterSourceLabel.Location = new System.Drawing.Point(22, 484);
+            this.FighterSourceLabel.Location = new System.Drawing.Point(22, 514);
             this.FighterSourceLabel.Name = "FighterSourceLabel";
             this.FighterSourceLabel.Size = new System.Drawing.Size(181, 20);
             this.FighterSourceLabel.TabIndex = 94;
@@ -2252,7 +2262,7 @@
             // SetFighterSourceButton
             // 
             this.SetFighterSourceButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.SetFighterSourceButton.Location = new System.Drawing.Point(650, 479);
+            this.SetFighterSourceButton.Location = new System.Drawing.Point(650, 509);
             this.SetFighterSourceButton.Name = "SetFighterSourceButton";
             this.SetFighterSourceButton.Size = new System.Drawing.Size(153, 31);
             this.SetFighterSourceButton.TabIndex = 48;
@@ -2265,7 +2275,7 @@
             // 
             this.FighterSourceTextBox.Enabled = false;
             this.FighterSourceTextBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.FighterSourceTextBox.Location = new System.Drawing.Point(208, 481);
+            this.FighterSourceTextBox.Location = new System.Drawing.Point(208, 511);
             this.FighterSourceTextBox.Name = "FighterSourceTextBox";
             this.FighterSourceTextBox.Size = new System.Drawing.Size(436, 26);
             this.FighterSourceTextBox.TabIndex = 46;
@@ -2273,7 +2283,7 @@
             // 
             // richTextBox2
             // 
-            this.richTextBox2.Location = new System.Drawing.Point(208, 729);
+            this.richTextBox2.Location = new System.Drawing.Point(208, 759);
             this.richTextBox2.Name = "richTextBox2";
             this.richTextBox2.Size = new System.Drawing.Size(616, 95);
             this.richTextBox2.TabIndex = 45;
@@ -2607,6 +2617,53 @@
             this.CalcCPForAllButton.Visible = false;
             this.CalcCPForAllButton.Click += new System.EventHandler(this.CalcCPForAllButton_Click);
             // 
+            // UnderlayLabel
+            // 
+            this.UnderlayLabel.AutoSize = true;
+            this.UnderlayLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.UnderlayLabel.Location = new System.Drawing.Point(23, 475);
+            this.UnderlayLabel.Name = "UnderlayLabel";
+            this.UnderlayLabel.Size = new System.Drawing.Size(76, 20);
+            this.UnderlayLabel.TabIndex = 126;
+            this.UnderlayLabel.Text = "Underlay:";
+            this.UnderlayLabel.Visible = false;
+            // 
+            // UnderlayComboBox
+            // 
+            this.UnderlayComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.UnderlayComboBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.UnderlayComboBox.FormattingEnabled = true;
+            this.UnderlayComboBox.Location = new System.Drawing.Point(105, 471);
+            this.UnderlayComboBox.Name = "UnderlayComboBox";
+            this.UnderlayComboBox.Size = new System.Drawing.Size(394, 24);
+            this.UnderlayComboBox.TabIndex = 127;
+            this.UnderlayComboBox.Visible = false;
+            // 
+            // ClearUnderlayButton
+            // 
+            this.ClearUnderlayButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.ClearUnderlayButton.Location = new System.Drawing.Point(667, 468);
+            this.ClearUnderlayButton.Name = "ClearUnderlayButton";
+            this.ClearUnderlayButton.Size = new System.Drawing.Size(63, 27);
+            this.ClearUnderlayButton.TabIndex = 128;
+            this.ClearUnderlayButton.Text = "Clear";
+            this.ClearUnderlayButton.UseVisualStyleBackColor = true;
+            this.ClearUnderlayButton.Visible = false;
+            this.ClearUnderlayButton.Click += new System.EventHandler(this.ClearUnderlayButton_Click);
+            // 
+            // ChangeHighlightButton
+            // 
+            this.ChangeHighlightButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.ChangeHighlightButton.Location = new System.Drawing.Point(505, 469);
+            this.ChangeHighlightButton.Name = "ChangeHighlightButton";
+            this.ChangeHighlightButton.Size = new System.Drawing.Size(156, 27);
+            this.ChangeHighlightButton.TabIndex = 129;
+            this.ChangeHighlightButton.Text = "Change Highlight...";
+            this.SuperToolTip.SetToolTip(this.ChangeHighlightButton, "Select an existing icon or add a new one to use for the hero");
+            this.ChangeHighlightButton.UseVisualStyleBackColor = true;
+            this.ChangeHighlightButton.Visible = false;
+            this.ChangeHighlightButton.Click += new System.EventHandler(this.ChangeHighlightButton_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -2623,7 +2680,7 @@
             this.Controls.Add(this.tabControl1);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "Form1";
-            this.Text = "Tilotny Submodding Studio v0.5c";
+            this.Text = "Tilotny Submodding Studio v0.6";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Load += new System.EventHandler(this.Form1_Load);
             this.tabControl1.ResumeLayout(false);
@@ -2869,6 +2926,10 @@
         private System.Windows.Forms.Label CostCalcLabel;
         private System.Windows.Forms.NumericUpDown CostCalcBox;
         private System.Windows.Forms.Button CalcCPForAllButton;
+        private System.Windows.Forms.Button ClearUnderlayButton;
+        private System.Windows.Forms.ComboBox UnderlayComboBox;
+        private System.Windows.Forms.Label UnderlayLabel;
+        private System.Windows.Forms.Button ChangeHighlightButton;
     }
 }
 

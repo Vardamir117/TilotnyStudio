@@ -10531,18 +10531,18 @@ namespace Holocron
                         {
 
                         }
-                        //todo DDS
+                        //todo DDS. Generalize this or make the same changes to Tilotny
                     };
                     Bitmap pic2 = new Bitmap(50, 50);
                     try
                     {
-                        pic2 = (Bitmap)Image.FromFile(getModFile("Art\\Textures\\" + hilite.texture, entities));
+                        pic2 = (Bitmap)Image.FromFile(getModFile("Art\\Textures\\" + hilite.texture2, entities));
                     }
                     catch
                     {
                         try
                         {
-                            pic2 = (Bitmap)(new TGA(readModBytesOrMeg("Art\\Textures\\" + hilite.texture, entities)));
+                            pic2 = (Bitmap)(new TGA(readModBytesOrMeg("Art\\Textures\\" + hilite.texture2, entities)));
                         }
                         catch
                         {

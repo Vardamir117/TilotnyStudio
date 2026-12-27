@@ -68,6 +68,12 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="HighlightPick.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="HighlightPick.Designer.cs">
+      <DependentUpon>HighlightPick.cs</DependentUpon>
+    </Compile>
     <Compile Include="IconPickAndAdd.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -107,6 +113,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="HighlightPick.resx">
+      <DependentUpon>HighlightPick.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="IconPickAndAdd.resx">
       <DependentUpon>IconPickAndAdd.cs</DependentUpon>

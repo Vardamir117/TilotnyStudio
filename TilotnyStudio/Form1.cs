@@ -1046,6 +1046,15 @@ namespace TilotnyStudio
             }
             DropshipComboBox.BeginInvoke(new Action(() => DropshipComboBox.SelectedIndex = 0));
 
+            UnderlayComboBox.BeginInvoke(new Action(() => UnderlayComboBox.Items.Clear()));
+            foreach (highlight highlight in entities.highlights)
+            {
+                if (highlight.name.Contains("Highlight_"))
+                {
+                    UnderlayComboBox.BeginInvoke(new Action(() => UnderlayComboBox.Items.Add(highlight.name)));
+                }
+            }
+
             SpecializationComboBox.BeginInvoke(new Action(() => SpecializationComboBox.Items.Clear()));
             foreach (Specialization spec in entities.Specializations)
             {
@@ -1170,6 +1179,10 @@ namespace TilotnyStudio
                     DropshipLabel.Visible = groundmode;
                     NewDropshipCheckBox.Visible = groundmode;
                     NewHeroAffilListBox.Visible = groundmode;
+                    UnderlayComboBox.Visible = groundmode;
+                    UnderlayLabel.Visible = groundmode;
+                    ChangeHighlightButton.Visible = groundmode;
+                    ClearUnderlayButton.Visible = groundmode;
 
                     if (groundmode) FighterSourceLabel.Text = "Escort Source Override:";
                     else FighterSourceLabel.Text = "Fighter Source Override:";
@@ -3484,6 +3497,13 @@ namespace TilotnyStudio
                                 }
                                 WriteXMLTag("Create_Team", "No", savedoc, import);
 
+                                if (globals.NewHeroGroundMode)
+                                {
+                                    string highlight = "";
+                                    if (UnderlayComboBox.SelectedIndex >= 0) highlight = (string)UnderlayComboBox.SelectedItem;
+                                    WriteXMLTag("Highlight_Blob_Material_Name", highlight, savedoc, import);
+                                }
+
                                 if (!unit.flags.Contains("GTSImmune"))
                                 {
                                     unit.flags.Add("GTSImmune");
@@ -4105,7 +4125,7 @@ namespace TilotnyStudio
                     GroundHeroRadioButton.Visible = true;
                     GroundRadioButton.Visible = false;
                     if (HeroTeamRadioButton.Checked) SpaceRadioButton.Checked = true;
-                    if (GroundHeroRadioButton.Checked) SpaceRadioButton.Checked = true;
+                    if (GroundRadioButton.Checked) SpaceRadioButton.Checked = true;
                     AffilClearButton.Visible = false;
                     AffilListBox.SelectionMode = SelectionMode.One;
                     if (save >= 0)
@@ -5171,6 +5191,11 @@ namespace TilotnyStudio
                     FlagshipTextBox.Text = unit.username + ", SHIPNAMEHERE";
                 }
                 SetHeroCopy(spacebase, false);
+                if (unit.highlight != "")
+                {
+                    UnderlayComboBox.SelectedItem = unit.highlight;
+                }
+                else UnderlayComboBox.SelectedIndex = -1;
             }
             else MessageBox.Show("Select a unit to continue");
         }
@@ -5464,6 +5489,23 @@ namespace TilotnyStudio
         private void CalcCPForAllButton_Click(object sender, EventArgs e)
         {
             DevModeUnitPass();
+        }
+
+        private void ClearUnderlayButton_Click(object sender, EventArgs e)
+        {
+            UnderlayComboBox.SelectedIndex = -1;
+        }
+
+        private void ChangeHighlightButton_Click(object sender, EventArgs e)
+        {
+            HighlightPick hil = new HighlightPick();
+            if (UnderlayComboBox.SelectedIndex >= 0)
+            {
+                hil.highlight = (string)UnderlayComboBox.SelectedItem;
+            }
+            hil.ShowDialog();
+
+            if (!hil.cancel) UnderlayComboBox.SelectedItem = hil.highlight;
         }
 
         //leave below this point alone
