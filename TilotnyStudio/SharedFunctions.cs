@@ -5649,7 +5649,7 @@ public static class SharedFunctions
             {
                 intable = true;
             }
-            else if (line.Contains("}"))
+            else if (intable && line.Contains("}"))
             {
                 intable = false;
             }
@@ -5699,7 +5699,7 @@ public static class SharedFunctions
                             if (simple == simpleindices[index])
                             {
                                 corenne = simpletypes[index];
-                                checkif[iflevel] = false;
+                                foundif[iflevel] = true;
                                 break;
                             }
                         }
@@ -5710,7 +5710,7 @@ public static class SharedFunctions
                         List<bool> value = new List<bool> { false };
                         List<bool> orcomplete = new List<bool> { false };
                         List<bool> andblock = new List<bool> { false };
-                        string[] split = line.Replace("(\"", "|").Replace("\")", "|").Replace("Check_Flags(", "Check_Flags|").Replace("TestValid(", "TestValid|").Replace("GameRandom.Free_Random(", "Free_Random|").Replace("Double_Suffix(", "Double_Suffix|").Replace("Is_Amalgam(owner)", "Is_Amalgam").Replace("elseif", "(").Replace("if", "(").Replace(" and", "&:").Replace(" or", ":").Replace("then", ")").Split(':');
+                        string[] split = line.Replace("(\"", "|").Replace("Check_Flags(", "Check_Flags|").Replace("TestValid(", "TestValid|").Replace("GameRandom.Free_Random(", "Free_Random|").Replace("Double_Suffix(", "Double_Suffix|").Replace("Is_Amalgam(owner)", "Is_Amalgam").Replace("elseif", "(").Replace("if", "(").Replace(" and", "&:").Replace(" or", ":").Replace("then", ")").Split(':');
                         for(int i = 0; i < split.Length; i++)
                         {
                             string block = split[i];
@@ -5757,12 +5757,14 @@ public static class SharedFunctions
                                     int close = block.IndexOf(")");
                                     if (close > 0) block = block.Substring(0, close - 1) + block.Substring(close + 1, block.Length - close - 1);
                                 }
+                                if (orcomplete[parenlevel]) eval = true;
                             }
                             else
                             {
                                 if (block.Contains("Get_Fighter_Research"))
                                 {
                                     eval = false;
+                                    block = block.Replace("\")", "|");
                                     string[] checksplit = block.Split('|');
                                     if (checksplit.Length > 2)
                                     {
@@ -5770,14 +5772,21 @@ public static class SharedFunctions
                                         if (research.Contains(check)) eval = true;
                                     }
                                 }
+                                else if (block.Contains("is_main_empire"))
+                                {
+                                    if (research.Contains("is_main_empire")) eval = true;
+                                    else eval = false;
+                                }
                                 else if (block.Contains("Is_Amalgam"))
                                 {
-                                    if(amalgams.Contains(faction)) alias = native;
-                                    eval = false;
+                                    block = block.Replace("\")", "|");
+                                    if (amalgams.Contains(faction)) alias = native;
+                                    else eval = false;
                                 }
                                 else if (block.Contains("Check_Flags"))
                                 {
                                     eval = false;
+                                    block = block.Replace("\")", "|");
                                     string[] checksplit = block.Split('|');
                                     if(checksplit.Length > 2)
                                     {
@@ -5789,10 +5798,12 @@ public static class SharedFunctions
                                 else if (block.Contains("Find_First_Object"))
                                 {
                                     eval = false;
+                                    block = block.Replace("\")", "|");
                                 }
                                 else if (block.Contains("TestValid"))
                                 {
                                     eval = false;
+                                    block = block.Replace("\")", "|");
                                     int close = block.IndexOf(")");
                                     if (close > 0) block = block.Substring(0, close - 1) + block.Substring(close + 1, block.Length - close - 1);
                                 }
@@ -5855,6 +5866,7 @@ public static class SharedFunctions
                                             if (str == "techLevel" || str == "regime")
                                             {
                                                 num = tech;
+                                                str = "";
                                             }
                                             else if (str == "owner")
                                             {
@@ -5880,6 +5892,7 @@ public static class SharedFunctions
                                                     try
                                                     {
                                                         num = int.Parse(str);
+                                                        str = "";
                                                     }
                                                     catch
                                                     {
@@ -5944,7 +5957,7 @@ public static class SharedFunctions
                                     if (value[1]) foundif[iflevel] = true; //if found, block any trailing else block
                                 }
                             }
-                            else
+                            if (parenlevel > 0)
                             {
                                 if (!(andblock[parenlevel] && andmode || orcomplete[parenlevel]))
                                 {
@@ -5954,6 +5967,7 @@ public static class SharedFunctions
                                     }
                                     else
                                     {
+                                        andblock[parenlevel] = false;
                                         if (eval) orcomplete[parenlevel] = true;
                                     }
                                     value[parenlevel] = eval;

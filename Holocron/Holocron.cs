@@ -3766,6 +3766,8 @@ namespace Holocron
                     ComplementLabel.Text += otherUpfront.ToString("0.##") + " / " + otherReserve.ToString("0.##");
                 }
 
+                NativeLabel.Text = "";
+                FlagsLabel.Text = "";
                 if (selectedUnit.garrison_lua.Count > 0)
                 {
                     setSubUnitVisibility(2);
@@ -3801,7 +3803,9 @@ namespace Holocron
                             file = file.Replace("Get_Fighter_Research(\"", "|");
                             string[] split = file.Split('|');
                             bool skip = true;
-                            foreach(string chunk in split)
+                            string main = "is_main_empire"; //every file has it once as an argument, treat as a research if present twice or more
+                            if (!ComplementResearchListBox.Items.Contains(main) && file.Replace(main, "").Length < file.Length - main.Length) ComplementResearchListBox.Items.Add(main);
+                            foreach (string chunk in split)
                             {
                                 if (skip) skip = false;
                                 else
@@ -3823,9 +3827,10 @@ namespace Holocron
                             }
                         }
                     }
+                    if (!(selectedUnit.garrison_native is null) && selectedUnit.garrison_native != "") NativeLabel.Text = "Native: " + selectedUnit.garrison_native;
+                    if (!(selectedUnit.garrison_flags is null) && selectedUnit.garrison_flags.Count > 0) FlagsLabel.Text = "Flags: " + SerializeStringArray(selectedUnit.garrison_flags);
                 }
                 else setSubUnitVisibility(1);
-
 
                 populateSubUnitComplements();
             }

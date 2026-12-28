@@ -28,11 +28,12 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Holocron));
-            this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip();
+            this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
             this.backToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.forwardToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -285,6 +286,8 @@
             this.UnitAbilityListBox = new System.Windows.Forms.ListBox();
             this.CollapseUnitSubunitPanel = new System.Windows.Forms.Button();
             this.UnitSubunitPanel = new System.Windows.Forms.Panel();
+            this.FlagsLabel = new System.Windows.Forms.Label();
+            this.NativeLabel = new System.Windows.Forms.Label();
             this.ShowStandardSlotsCheckBox = new System.Windows.Forms.CheckBox();
             this.ComplementXMLCheckBox = new System.Windows.Forms.CheckBox();
             this.ComplementLuaTechLevelLabel = new System.Windows.Forms.Label();
@@ -652,8 +655,8 @@
             this.AutoResolveSpaceRadioButton = new System.Windows.Forms.RadioButton();
             this.AutoResolveLandRadioButton = new System.Windows.Forms.RadioButton();
             this.AutoResolveBattleTypeLabel = new System.Windows.Forms.Label();
-            this.contextMenuStrip2 = new System.Windows.Forms.ContextMenuStrip();
-            this.toolTip1 = new System.Windows.Forms.ToolTip();
+            this.contextMenuStrip2 = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.menuStrip1.SuspendLayout();
             this.tabLookups.SuspendLayout();
             this.LookupTabControl.SuspendLayout();
@@ -3631,6 +3634,8 @@
             // 
             // UnitSubunitPanel
             // 
+            this.UnitSubunitPanel.Controls.Add(this.FlagsLabel);
+            this.UnitSubunitPanel.Controls.Add(this.NativeLabel);
             this.UnitSubunitPanel.Controls.Add(this.ShowStandardSlotsCheckBox);
             this.UnitSubunitPanel.Controls.Add(this.ComplementXMLCheckBox);
             this.UnitSubunitPanel.Controls.Add(this.ComplementLuaTechLevelLabel);
@@ -3649,6 +3654,27 @@
             this.UnitSubunitPanel.Size = new System.Drawing.Size(1039, 166);
             this.UnitSubunitPanel.TabIndex = 6;
             this.UnitSubunitPanel.Tag = "";
+            // 
+            // FlagsLabel
+            // 
+            this.FlagsLabel.AutoSize = true;
+            this.FlagsLabel.Location = new System.Drawing.Point(962, 79);
+            this.FlagsLabel.Name = "FlagsLabel";
+            this.FlagsLabel.Size = new System.Drawing.Size(35, 13);
+            this.FlagsLabel.TabIndex = 40;
+            this.FlagsLabel.Text = "Flags:";
+            this.toolTip1.SetToolTip(this.FlagsLabel, "Boolean values to trigger special cases for standard spawns on this ship");
+            // 
+            // NativeLabel
+            // 
+            this.NativeLabel.AutoSize = true;
+            this.NativeLabel.Location = new System.Drawing.Point(962, 56);
+            this.NativeLabel.Name = "NativeLabel";
+            this.NativeLabel.Size = new System.Drawing.Size(38, 13);
+            this.NativeLabel.TabIndex = 39;
+            this.NativeLabel.Text = "Native";
+            this.toolTip1.SetToolTip(this.NativeLabel, "The faction or alias used by the ship for Independent Forces spawns and other eff" +
+        "ects (e.g. TIE Fighters on captured Star destroyers)");
             // 
             // ShowStandardSlotsCheckBox
             // 
@@ -8820,6 +8846,8 @@
         private System.Windows.Forms.CheckBox ShowStandardSlotsCheckBox;
         private System.Windows.Forms.Label label61;
         private System.Windows.Forms.ListBox TradeRouteListBox;
+        private System.Windows.Forms.Label FlagsLabel;
+        private System.Windows.Forms.Label NativeLabel;
     }
 }
 
