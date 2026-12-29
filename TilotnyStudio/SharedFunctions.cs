@@ -527,6 +527,7 @@ public static class SharedFunctions
             int garrison_value = -1;
             int length = -1;
             float crew_efficiency = -1;
+            int bounty = -1;
             string reqstructures = null;
             string reqorbit = "";
             string BTS = "";
@@ -630,6 +631,11 @@ public static class SharedFunctions
             if (!(value is null))
             {
                 if (!(value.LastChild is null)) maintenance = Single.Parse(value.LastChild.Value);
+            }
+            value = unit.SelectSingleNode("descendant::Override_Bounty_SP");
+            if (!(value is null))
+            {
+                if (!(value.LastChild is null)) bounty = int.Parse(value.LastChild.Value);
             }
             XmlNodeList values = unit.SelectNodes("descendant::Company_Units");
             foreach (XmlNode val in values)
@@ -1863,6 +1869,7 @@ public static class SharedFunctions
                 reqorbit = reqorbit,
                 cp = cp,
                 maintenance = maintenance,
+                bounty = bounty,
                 percompany = percompany,
                 companyunits = companyunits,
                 datafile = file,
@@ -1933,6 +1940,7 @@ public static class SharedFunctions
                 length_baseID = -1,
                 efficiency_baseID = -1,
                 cp_baseID = -1,
+                bounty_baseID = -1,
                 abilities = abilities,
                 unitabilities = unitabilities,
                 hero = hero,
@@ -4860,6 +4868,11 @@ public static class SharedFunctions
                                     unidad.maintenance = unidad2.maintenance;
                                     unidad.maintenance_baseID = unidad2.maintenance_baseID + 1;
                                 }
+                                if (unidad.bounty < 0)
+                                {
+                                    unidad.bounty = unidad2.bounty;
+                                    unidad.bounty_baseID = unidad2.bounty_baseID + 1;
+                                }
                                 if (unidad.shield < 0)
                                 {
                                     unidad.shield = unidad2.shield;
@@ -5110,6 +5123,7 @@ public static class SharedFunctions
                 unidad.efficiency_baseID = -1;
                 unidad.crew_efficiency = 1; //-1 to account for inheritance, but undefined is the base case of 1
             }
+            if (unidad.bounty < 0) unidad.bounty_baseID = -1;
             if (unidad.highlight == "") unidad.highlight_baseID = -1;
             if (unidad.abilities.Count == 0) unidad.ability_baseID = -1;
             if (unidad.unitabilities.Count == 0) unidad.unitability_baseID = -1;
@@ -7277,6 +7291,7 @@ public static class SharedFunctions
         corenne = roundto * (int)Math.Round((double)corenne / roundto);
         return corenne;
     }
+
     public static int CalculateSpaceCost(double cp)
     {
         int unscaledpop = (int)Math.Round(cp / 100); //The difference between cp and round cp is key
@@ -7290,6 +7305,23 @@ public static class SharedFunctions
         else if (corenne > 5000) roundto = 100;
         corenne = roundto * (int)Math.Round((double)corenne / roundto);
         return corenne;
+    }
+
+    public static int CalculateBounty(double cost, int length)
+    {
+        double corenne = cost * 0.04;
+        if (length >= 7200) corenne = Math.Pow(cost / 275, 1.5);
+
+        int roundto = 5;
+        if (corenne > 1000) roundto = 50;
+        else if (corenne > 500) roundto = 25;
+        corenne = roundto * (int)Math.Round((double)corenne / roundto);
+        return (int)corenne;
+    }
+
+    public static int CalculateMaintenance(int buildtime)
+    {
+        return buildtime * 30 / 50; //Eaw's maintenance perception takes cost, built time, and the maintenance tag into account. Need to cancel out build time to make it purely proportional to cost
     }
 
     public static int CalculateSpaceBuildTime(double cp, double efficiency)
@@ -8061,6 +8093,7 @@ public struct unit
     public float cp;
     public float maintenance;
     public int percompany;
+    public int bounty;
     public string shield_type;
     public string armor_type;
     public string unitclass;
@@ -8127,6 +8160,7 @@ public struct unit
     public int highlight_baseID;
     public int length_baseID;
     public int efficiency_baseID;
+    public int bounty_baseID;
     public hardpoint builtin;
     public List<string> companyunits;
     public List<quantizedObject> consolidatedUnits;

@@ -3707,7 +3707,7 @@ namespace Holocron
                 toolTip1.SetToolTip(MapsAndBombingRunLabel, "The type of bomber that this unit will unlock in land tactical. Multiple entries for a carrier represent changes across tech level, not a random choice");
             }
             else MapsAndBombingRunLabel.Text = "";
-            if (selectedUnit.maintenance > 0 && selectedUnit.fightermode > 0) MaintenanceLabel.Text = "Maintenance (actual/calculated): " + selectedUnit.maintenance + "/" + (selectedUnit.buildtime * 30 / 50).ToString("0"); //Maintenance is weird, don't question the formula
+            if (selectedUnit.maintenance > 0 && selectedUnit.fightermode > 0) MaintenanceLabel.Text = "Maintenance (actual/calculated): " + selectedUnit.maintenance + "/" + CalculateMaintenance(selectedUnit.buildtime).ToString("0");
             else MaintenanceLabel.Text = "";
             if (selectedUnit.variantchain.Count > 0)
             {

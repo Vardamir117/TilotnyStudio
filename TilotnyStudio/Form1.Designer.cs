@@ -228,6 +228,14 @@
             this.UnderlayComboBox = new System.Windows.Forms.ComboBox();
             this.ClearUnderlayButton = new System.Windows.Forms.Button();
             this.ChangeHighlightButton = new System.Windows.Forms.Button();
+            this.MaintenanceCalcLabel = new System.Windows.Forms.Label();
+            this.MaintenanceCalcBox = new System.Windows.Forms.NumericUpDown();
+            this.MaintenanceLabel = new System.Windows.Forms.Label();
+            this.MaintenanceBox = new System.Windows.Forms.NumericUpDown();
+            this.BountyCalcLabel = new System.Windows.Forms.Label();
+            this.BountyCalcBox = new System.Windows.Forms.NumericUpDown();
+            this.label32 = new System.Windows.Forms.Label();
+            this.BountyBox = new System.Windows.Forms.NumericUpDown();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.tabPage2.SuspendLayout();
@@ -263,6 +271,10 @@
             this.HeroCreatePanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.TierBox)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.HeroIconPictureBox)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.MaintenanceCalcBox)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.MaintenanceBox)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.BountyCalcBox)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.BountyBox)).BeginInit();
             this.SuspendLayout();
             // 
             // tabControl1
@@ -883,6 +895,14 @@
             // 
             // StatsTab
             // 
+            this.StatsTab.Controls.Add(this.BountyCalcLabel);
+            this.StatsTab.Controls.Add(this.BountyCalcBox);
+            this.StatsTab.Controls.Add(this.label32);
+            this.StatsTab.Controls.Add(this.BountyBox);
+            this.StatsTab.Controls.Add(this.MaintenanceCalcLabel);
+            this.StatsTab.Controls.Add(this.MaintenanceCalcBox);
+            this.StatsTab.Controls.Add(this.MaintenanceLabel);
+            this.StatsTab.Controls.Add(this.MaintenanceBox);
             this.StatsTab.Controls.Add(this.BuildTimeCalcLabel);
             this.StatsTab.Controls.Add(this.BuildTimeCalcBox);
             this.StatsTab.Controls.Add(this.CostCalcLabel);
@@ -951,7 +971,7 @@
             // 
             this.BuildTimeCalcLabel.AutoSize = true;
             this.BuildTimeCalcLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BuildTimeCalcLabel.Location = new System.Drawing.Point(724, 220);
+            this.BuildTimeCalcLabel.Location = new System.Drawing.Point(724, 198);
             this.BuildTimeCalcLabel.Name = "BuildTimeCalcLabel";
             this.BuildTimeCalcLabel.Size = new System.Drawing.Size(110, 20);
             this.BuildTimeCalcLabel.TabIndex = 95;
@@ -966,7 +986,7 @@
             0,
             0,
             0});
-            this.BuildTimeCalcBox.Location = new System.Drawing.Point(837, 218);
+            this.BuildTimeCalcBox.Location = new System.Drawing.Point(837, 196);
             this.BuildTimeCalcBox.Maximum = new decimal(new int[] {
             9999,
             0,
@@ -980,7 +1000,7 @@
             // 
             this.CostCalcLabel.AutoSize = true;
             this.CostCalcLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.CostCalcLabel.Location = new System.Drawing.Point(724, 186);
+            this.CostCalcLabel.Location = new System.Drawing.Point(724, 169);
             this.CostCalcLabel.Name = "CostCalcLabel";
             this.CostCalcLabel.Size = new System.Drawing.Size(46, 20);
             this.CostCalcLabel.TabIndex = 93;
@@ -995,7 +1015,7 @@
             0,
             0,
             0});
-            this.CostCalcBox.Location = new System.Drawing.Point(837, 182);
+            this.CostCalcBox.Location = new System.Drawing.Point(837, 165);
             this.CostCalcBox.Maximum = new decimal(new int[] {
             9999999,
             0,
@@ -1048,7 +1068,7 @@
             // 
             this.HPExamineFinePrintLabel.AutoSize = true;
             this.HPExamineFinePrintLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 6.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.HPExamineFinePrintLabel.Location = new System.Drawing.Point(18, 326);
+            this.HPExamineFinePrintLabel.Location = new System.Drawing.Point(18, 378);
             this.HPExamineFinePrintLabel.Name = "HPExamineFinePrintLabel";
             this.HPExamineFinePrintLabel.Size = new System.Drawing.Size(415, 12);
             this.HPExamineFinePrintLabel.TabIndex = 87;
@@ -1059,7 +1079,7 @@
             // 
             this.CalcLabel.AutoSize = true;
             this.CalcLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.CalcLabel.Location = new System.Drawing.Point(720, 115);
+            this.CalcLabel.Location = new System.Drawing.Point(720, 110);
             this.CalcLabel.Name = "CalcLabel";
             this.CalcLabel.Size = new System.Drawing.Size(156, 20);
             this.CalcLabel.TabIndex = 86;
@@ -1073,7 +1093,7 @@
             0,
             0,
             0});
-            this.RangeAdjustBox.Location = new System.Drawing.Point(129, 292);
+            this.RangeAdjustBox.Location = new System.Drawing.Point(129, 328);
             this.RangeAdjustBox.Maximum = new decimal(new int[] {
             999999,
             0,
@@ -1088,7 +1108,7 @@
             // 
             this.RangeAdjustLabel.AutoSize = true;
             this.RangeAdjustLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.RangeAdjustLabel.Location = new System.Drawing.Point(16, 294);
+            this.RangeAdjustLabel.Location = new System.Drawing.Point(16, 330);
             this.RangeAdjustLabel.Name = "RangeAdjustLabel";
             this.RangeAdjustLabel.Size = new System.Drawing.Size(110, 20);
             this.RangeAdjustLabel.TabIndex = 85;
@@ -1099,7 +1119,7 @@
             // 
             this.AccTierLabel.AutoSize = true;
             this.AccTierLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.AccTierLabel.Location = new System.Drawing.Point(250, 294);
+            this.AccTierLabel.Location = new System.Drawing.Point(250, 330);
             this.AccTierLabel.Name = "AccTierLabel";
             this.AccTierLabel.Size = new System.Drawing.Size(108, 20);
             this.AccTierLabel.TabIndex = 83;
@@ -1108,7 +1128,7 @@
             // AccTierBox
             // 
             this.AccTierBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.AccTierBox.Location = new System.Drawing.Point(390, 292);
+            this.AccTierBox.Location = new System.Drawing.Point(390, 328);
             this.AccTierBox.Maximum = new decimal(new int[] {
             2,
             0,
@@ -1127,7 +1147,7 @@
             // ApplyCalcButton
             // 
             this.ApplyCalcButton.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ApplyCalcButton.Location = new System.Drawing.Point(701, 295);
+            this.ApplyCalcButton.Location = new System.Drawing.Point(701, 347);
             this.ApplyCalcButton.Name = "ApplyCalcButton";
             this.ApplyCalcButton.Size = new System.Drawing.Size(207, 35);
             this.ApplyCalcButton.TabIndex = 81;
@@ -1139,7 +1159,7 @@
             // 
             this.PopCalcLabel.AutoSize = true;
             this.PopCalcLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.PopCalcLabel.Location = new System.Drawing.Point(723, 152);
+            this.PopCalcLabel.Location = new System.Drawing.Point(723, 138);
             this.PopCalcLabel.Name = "PopCalcLabel";
             this.PopCalcLabel.Size = new System.Drawing.Size(88, 20);
             this.PopCalcLabel.TabIndex = 41;
@@ -1149,7 +1169,7 @@
             // 
             this.PopCalcBox.Enabled = false;
             this.PopCalcBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.PopCalcBox.Location = new System.Drawing.Point(836, 150);
+            this.PopCalcBox.Location = new System.Drawing.Point(836, 136);
             this.PopCalcBox.Maximum = new decimal(new int[] {
             9999,
             0,
@@ -1163,7 +1183,7 @@
             // 
             this.CPCalcLabel.AutoSize = true;
             this.CPCalcLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.CPCalcLabel.Location = new System.Drawing.Point(697, 262);
+            this.CPCalcLabel.Location = new System.Drawing.Point(697, 298);
             this.CPCalcLabel.Name = "CPCalcLabel";
             this.CPCalcLabel.Size = new System.Drawing.Size(117, 20);
             this.CPCalcLabel.TabIndex = 39;
@@ -1178,7 +1198,7 @@
             0,
             0,
             0});
-            this.CPCalcBox.Location = new System.Drawing.Point(837, 260);
+            this.CPCalcBox.Location = new System.Drawing.Point(837, 296);
             this.CPCalcBox.Maximum = new decimal(new int[] {
             999999,
             0,
@@ -1192,7 +1212,7 @@
             // 
             this.CPLabel.AutoSize = true;
             this.CPLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.CPLabel.Location = new System.Drawing.Point(250, 258);
+            this.CPLabel.Location = new System.Drawing.Point(250, 294);
             this.CPLabel.Name = "CPLabel";
             this.CPLabel.Size = new System.Drawing.Size(117, 20);
             this.CPLabel.TabIndex = 37;
@@ -1206,7 +1226,7 @@
             0,
             0,
             0});
-            this.CPBox.Location = new System.Drawing.Point(390, 256);
+            this.CPBox.Location = new System.Drawing.Point(390, 292);
             this.CPBox.Maximum = new decimal(new int[] {
             999999,
             0,
@@ -1233,7 +1253,7 @@
             // 
             this.hpFinePrintLabel.AutoSize = true;
             this.hpFinePrintLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 6.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.hpFinePrintLabel.Location = new System.Drawing.Point(21, 408);
+            this.hpFinePrintLabel.Location = new System.Drawing.Point(21, 460);
             this.hpFinePrintLabel.Name = "hpFinePrintLabel";
             this.hpFinePrintLabel.Size = new System.Drawing.Size(202, 12);
             this.hpFinePrintLabel.TabIndex = 34;
@@ -1243,7 +1263,7 @@
             // 
             this.CrewLabel.AutoSize = true;
             this.CrewLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.CrewLabel.Location = new System.Drawing.Point(16, 258);
+            this.CrewLabel.Location = new System.Drawing.Point(16, 294);
             this.CrewLabel.Name = "CrewLabel";
             this.CrewLabel.Size = new System.Drawing.Size(86, 20);
             this.CrewLabel.TabIndex = 33;
@@ -1258,7 +1278,7 @@
             0,
             0,
             0});
-            this.CrewBox.Location = new System.Drawing.Point(129, 256);
+            this.CrewBox.Location = new System.Drawing.Point(129, 292);
             this.CrewBox.Maximum = new decimal(new int[] {
             999999,
             0,
@@ -1273,7 +1293,7 @@
             // 
             this.LifetimeLabel.AutoSize = true;
             this.LifetimeLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.LifetimeLabel.Location = new System.Drawing.Point(556, 520);
+            this.LifetimeLabel.Location = new System.Drawing.Point(556, 572);
             this.LifetimeLabel.Name = "LifetimeLabel";
             this.LifetimeLabel.Size = new System.Drawing.Size(145, 20);
             this.LifetimeLabel.TabIndex = 31;
@@ -1282,7 +1302,7 @@
             // LifetimeBox
             // 
             this.LifetimeBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.LifetimeBox.Location = new System.Drawing.Point(724, 518);
+            this.LifetimeBox.Location = new System.Drawing.Point(724, 570);
             this.LifetimeBox.Name = "LifetimeBox";
             this.LifetimeBox.Size = new System.Drawing.Size(72, 26);
             this.LifetimeBox.TabIndex = 30;
@@ -1291,7 +1311,7 @@
             // 
             this.ConcurrentLabel.AutoSize = true;
             this.ConcurrentLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ConcurrentLabel.Location = new System.Drawing.Point(556, 477);
+            this.ConcurrentLabel.Location = new System.Drawing.Point(556, 529);
             this.ConcurrentLabel.Name = "ConcurrentLabel";
             this.ConcurrentLabel.Size = new System.Drawing.Size(168, 20);
             this.ConcurrentLabel.TabIndex = 29;
@@ -1300,7 +1320,7 @@
             // ConcurrentBox
             // 
             this.ConcurrentBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ConcurrentBox.Location = new System.Drawing.Point(724, 475);
+            this.ConcurrentBox.Location = new System.Drawing.Point(724, 527);
             this.ConcurrentBox.Name = "ConcurrentBox";
             this.ConcurrentBox.Size = new System.Drawing.Size(72, 26);
             this.ConcurrentBox.TabIndex = 28;
@@ -1309,7 +1329,7 @@
             // 
             this.TurnLabel.AutoSize = true;
             this.TurnLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TurnLabel.Location = new System.Drawing.Point(19, 512);
+            this.TurnLabel.Location = new System.Drawing.Point(19, 564);
             this.TurnLabel.Name = "TurnLabel";
             this.TurnLabel.Size = new System.Drawing.Size(45, 20);
             this.TurnLabel.TabIndex = 27;
@@ -1319,7 +1339,7 @@
             // 
             this.TurnBox.DecimalPlaces = 2;
             this.TurnBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TurnBox.Location = new System.Drawing.Point(127, 510);
+            this.TurnBox.Location = new System.Drawing.Point(127, 562);
             this.TurnBox.Name = "TurnBox";
             this.TurnBox.Size = new System.Drawing.Size(72, 26);
             this.TurnBox.TabIndex = 26;
@@ -1328,7 +1348,7 @@
             // 
             this.AccelLabel.AutoSize = true;
             this.AccelLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.AccelLabel.Location = new System.Drawing.Point(19, 555);
+            this.AccelLabel.Location = new System.Drawing.Point(19, 607);
             this.AccelLabel.Name = "AccelLabel";
             this.AccelLabel.Size = new System.Drawing.Size(101, 20);
             this.AccelLabel.TabIndex = 25;
@@ -1338,7 +1358,7 @@
             // 
             this.AccelBox.DecimalPlaces = 2;
             this.AccelBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.AccelBox.Location = new System.Drawing.Point(127, 553);
+            this.AccelBox.Location = new System.Drawing.Point(127, 605);
             this.AccelBox.Name = "AccelBox";
             this.AccelBox.Size = new System.Drawing.Size(72, 26);
             this.AccelBox.TabIndex = 24;
@@ -1347,7 +1367,7 @@
             // 
             this.MinSpeedLabel.AutoSize = true;
             this.MinSpeedLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.MinSpeedLabel.Location = new System.Drawing.Point(232, 469);
+            this.MinSpeedLabel.Location = new System.Drawing.Point(232, 521);
             this.MinSpeedLabel.Name = "MinSpeedLabel";
             this.MinSpeedLabel.Size = new System.Drawing.Size(89, 20);
             this.MinSpeedLabel.TabIndex = 23;
@@ -1363,7 +1383,7 @@
             0,
             0,
             65536});
-            this.MinSpeedBox.Location = new System.Drawing.Point(336, 467);
+            this.MinSpeedBox.Location = new System.Drawing.Point(336, 519);
             this.MinSpeedBox.Name = "MinSpeedBox";
             this.MinSpeedBox.Size = new System.Drawing.Size(72, 26);
             this.MinSpeedBox.TabIndex = 22;
@@ -1373,7 +1393,7 @@
             // 
             this.SpeedLabel.AutoSize = true;
             this.SpeedLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.SpeedLabel.Location = new System.Drawing.Point(19, 469);
+            this.SpeedLabel.Location = new System.Drawing.Point(19, 521);
             this.SpeedLabel.Name = "SpeedLabel";
             this.SpeedLabel.Size = new System.Drawing.Size(60, 20);
             this.SpeedLabel.TabIndex = 21;
@@ -1383,7 +1403,7 @@
             // 
             this.SpeedBox.DecimalPlaces = 2;
             this.SpeedBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.SpeedBox.Location = new System.Drawing.Point(127, 467);
+            this.SpeedBox.Location = new System.Drawing.Point(127, 519);
             this.SpeedBox.Name = "SpeedBox";
             this.SpeedBox.Size = new System.Drawing.Size(72, 26);
             this.SpeedBox.TabIndex = 20;
@@ -1392,7 +1412,7 @@
             // 
             this.RegenLabel.AutoSize = true;
             this.RegenLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.RegenLabel.Location = new System.Drawing.Point(556, 430);
+            this.RegenLabel.Location = new System.Drawing.Point(556, 482);
             this.RegenLabel.Name = "RegenLabel";
             this.RegenLabel.Size = new System.Drawing.Size(158, 20);
             this.RegenLabel.TabIndex = 19;
@@ -1402,7 +1422,7 @@
             // 
             this.RegenBox.DecimalPlaces = 1;
             this.RegenBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.RegenBox.Location = new System.Drawing.Point(724, 428);
+            this.RegenBox.Location = new System.Drawing.Point(724, 480);
             this.RegenBox.Maximum = new decimal(new int[] {
             99999,
             0,
@@ -1417,7 +1437,7 @@
             // 
             this.ShieldLabel.AutoSize = true;
             this.ShieldLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ShieldLabel.Location = new System.Drawing.Point(19, 426);
+            this.ShieldLabel.Location = new System.Drawing.Point(19, 478);
             this.ShieldLabel.Name = "ShieldLabel";
             this.ShieldLabel.Size = new System.Drawing.Size(105, 20);
             this.ShieldLabel.TabIndex = 17;
@@ -1431,7 +1451,7 @@
             0,
             0,
             0});
-            this.ShieldBox.Location = new System.Drawing.Point(127, 424);
+            this.ShieldBox.Location = new System.Drawing.Point(127, 476);
             this.ShieldBox.Maximum = new decimal(new int[] {
             999999999,
             0,
@@ -1446,7 +1466,7 @@
             // 
             this.STypeLabel.AutoSize = true;
             this.STypeLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.STypeLabel.Location = new System.Drawing.Point(232, 426);
+            this.STypeLabel.Location = new System.Drawing.Point(232, 478);
             this.STypeLabel.Name = "STypeLabel";
             this.STypeLabel.Size = new System.Drawing.Size(95, 20);
             this.STypeLabel.TabIndex = 15;
@@ -1457,7 +1477,7 @@
             this.STypeComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.STypeComboBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.STypeComboBox.FormattingEnabled = true;
-            this.STypeComboBox.Location = new System.Drawing.Point(336, 422);
+            this.STypeComboBox.Location = new System.Drawing.Point(336, 474);
             this.STypeComboBox.Name = "STypeComboBox";
             this.STypeComboBox.Size = new System.Drawing.Size(207, 28);
             this.STypeComboBox.TabIndex = 14;
@@ -1467,7 +1487,7 @@
             // 
             this.ATypeLabel.AutoSize = true;
             this.ATypeLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ATypeLabel.Location = new System.Drawing.Point(232, 382);
+            this.ATypeLabel.Location = new System.Drawing.Point(232, 434);
             this.ATypeLabel.Name = "ATypeLabel";
             this.ATypeLabel.Size = new System.Drawing.Size(94, 20);
             this.ATypeLabel.TabIndex = 13;
@@ -1478,7 +1498,7 @@
             this.ATypeComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.ATypeComboBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.ATypeComboBox.FormattingEnabled = true;
-            this.ATypeComboBox.Location = new System.Drawing.Point(336, 379);
+            this.ATypeComboBox.Location = new System.Drawing.Point(336, 431);
             this.ATypeComboBox.Name = "ATypeComboBox";
             this.ATypeComboBox.Size = new System.Drawing.Size(207, 28);
             this.ATypeComboBox.TabIndex = 12;
@@ -1488,7 +1508,7 @@
             // 
             this.BuildTimeLabel.AutoSize = true;
             this.BuildTimeLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BuildTimeLabel.Location = new System.Drawing.Point(16, 220);
+            this.BuildTimeLabel.Location = new System.Drawing.Point(16, 198);
             this.BuildTimeLabel.Name = "BuildTimeLabel";
             this.BuildTimeLabel.Size = new System.Drawing.Size(110, 20);
             this.BuildTimeLabel.TabIndex = 11;
@@ -1502,7 +1522,7 @@
             0,
             0,
             0});
-            this.BuildTimeBox.Location = new System.Drawing.Point(129, 218);
+            this.BuildTimeBox.Location = new System.Drawing.Point(129, 196);
             this.BuildTimeBox.Maximum = new decimal(new int[] {
             9999,
             0,
@@ -1516,7 +1536,7 @@
             // 
             this.CostLabel.AutoSize = true;
             this.CostLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.CostLabel.Location = new System.Drawing.Point(16, 186);
+            this.CostLabel.Location = new System.Drawing.Point(16, 169);
             this.CostLabel.Name = "CostLabel";
             this.CostLabel.Size = new System.Drawing.Size(46, 20);
             this.CostLabel.TabIndex = 9;
@@ -1530,7 +1550,7 @@
             0,
             0,
             0});
-            this.CostBox.Location = new System.Drawing.Point(129, 182);
+            this.CostBox.Location = new System.Drawing.Point(129, 165);
             this.CostBox.Maximum = new decimal(new int[] {
             9999999,
             0,
@@ -1544,7 +1564,7 @@
             // 
             this.PopLabel.AutoSize = true;
             this.PopLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.PopLabel.Location = new System.Drawing.Point(15, 148);
+            this.PopLabel.Location = new System.Drawing.Point(15, 138);
             this.PopLabel.Name = "PopLabel";
             this.PopLabel.Size = new System.Drawing.Size(88, 20);
             this.PopLabel.TabIndex = 7;
@@ -1553,7 +1573,7 @@
             // PopBox
             // 
             this.PopBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.PopBox.Location = new System.Drawing.Point(128, 146);
+            this.PopBox.Location = new System.Drawing.Point(128, 136);
             this.PopBox.Maximum = new decimal(new int[] {
             9999,
             0,
@@ -1590,7 +1610,7 @@
             // 
             this.hpLabel.AutoSize = true;
             this.hpLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.hpLabel.Location = new System.Drawing.Point(19, 383);
+            this.hpLabel.Location = new System.Drawing.Point(19, 435);
             this.hpLabel.Name = "hpLabel";
             this.hpLabel.Size = new System.Drawing.Size(81, 20);
             this.hpLabel.TabIndex = 3;
@@ -1604,7 +1624,7 @@
             0,
             0,
             0});
-            this.hpBox.Location = new System.Drawing.Point(127, 381);
+            this.hpBox.Location = new System.Drawing.Point(127, 433);
             this.hpBox.Maximum = new decimal(new int[] {
             999999999,
             0,
@@ -1619,7 +1639,7 @@
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.Location = new System.Drawing.Point(15, 347);
+            this.label6.Location = new System.Drawing.Point(15, 399);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(424, 20);
             this.label6.TabIndex = 1;
@@ -2664,6 +2684,110 @@
             this.ChangeHighlightButton.Visible = false;
             this.ChangeHighlightButton.Click += new System.EventHandler(this.ChangeHighlightButton_Click);
             // 
+            // MaintenanceCalcLabel
+            // 
+            this.MaintenanceCalcLabel.AutoSize = true;
+            this.MaintenanceCalcLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.MaintenanceCalcLabel.Location = new System.Drawing.Point(724, 230);
+            this.MaintenanceCalcLabel.Name = "MaintenanceCalcLabel";
+            this.MaintenanceCalcLabel.Size = new System.Drawing.Size(105, 20);
+            this.MaintenanceCalcLabel.TabIndex = 99;
+            this.MaintenanceCalcLabel.Text = "Maintenance:";
+            // 
+            // MaintenanceCalcBox
+            // 
+            this.MaintenanceCalcBox.Enabled = false;
+            this.MaintenanceCalcBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.MaintenanceCalcBox.Increment = new decimal(new int[] {
+            5,
+            0,
+            0,
+            0});
+            this.MaintenanceCalcBox.Location = new System.Drawing.Point(837, 228);
+            this.MaintenanceCalcBox.Maximum = new decimal(new int[] {
+            99999,
+            0,
+            0,
+            0});
+            this.MaintenanceCalcBox.Name = "MaintenanceCalcBox";
+            this.MaintenanceCalcBox.Size = new System.Drawing.Size(71, 26);
+            this.MaintenanceCalcBox.TabIndex = 98;
+            // 
+            // MaintenanceLabel
+            // 
+            this.MaintenanceLabel.AutoSize = true;
+            this.MaintenanceLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.MaintenanceLabel.Location = new System.Drawing.Point(16, 230);
+            this.MaintenanceLabel.Name = "MaintenanceLabel";
+            this.MaintenanceLabel.Size = new System.Drawing.Size(105, 20);
+            this.MaintenanceLabel.TabIndex = 97;
+            this.MaintenanceLabel.Text = "Maintenance:";
+            // 
+            // MaintenanceBox
+            // 
+            this.MaintenanceBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.MaintenanceBox.Location = new System.Drawing.Point(129, 228);
+            this.MaintenanceBox.Maximum = new decimal(new int[] {
+            99999,
+            0,
+            0,
+            0});
+            this.MaintenanceBox.Name = "MaintenanceBox";
+            this.MaintenanceBox.Size = new System.Drawing.Size(71, 26);
+            this.MaintenanceBox.TabIndex = 96;
+            // 
+            // BountyCalcLabel
+            // 
+            this.BountyCalcLabel.AutoSize = true;
+            this.BountyCalcLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BountyCalcLabel.Location = new System.Drawing.Point(723, 262);
+            this.BountyCalcLabel.Name = "BountyCalcLabel";
+            this.BountyCalcLabel.Size = new System.Drawing.Size(109, 20);
+            this.BountyCalcLabel.TabIndex = 103;
+            this.BountyCalcLabel.Text = "Bounty Credit:";
+            // 
+            // BountyCalcBox
+            // 
+            this.BountyCalcBox.Enabled = false;
+            this.BountyCalcBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BountyCalcBox.Increment = new decimal(new int[] {
+            5,
+            0,
+            0,
+            0});
+            this.BountyCalcBox.Location = new System.Drawing.Point(836, 260);
+            this.BountyCalcBox.Maximum = new decimal(new int[] {
+            99999,
+            0,
+            0,
+            0});
+            this.BountyCalcBox.Name = "BountyCalcBox";
+            this.BountyCalcBox.Size = new System.Drawing.Size(71, 26);
+            this.BountyCalcBox.TabIndex = 102;
+            // 
+            // label32
+            // 
+            this.label32.AutoSize = true;
+            this.label32.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label32.Location = new System.Drawing.Point(15, 262);
+            this.label32.Name = "label32";
+            this.label32.Size = new System.Drawing.Size(109, 20);
+            this.label32.TabIndex = 101;
+            this.label32.Text = "Bounty Credit:";
+            // 
+            // BountyBox
+            // 
+            this.BountyBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BountyBox.Location = new System.Drawing.Point(128, 260);
+            this.BountyBox.Maximum = new decimal(new int[] {
+            99999,
+            0,
+            0,
+            0});
+            this.BountyBox.Name = "BountyBox";
+            this.BountyBox.Size = new System.Drawing.Size(71, 26);
+            this.BountyBox.TabIndex = 100;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -2725,6 +2849,10 @@
             this.HeroCreatePanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.TierBox)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.HeroIconPictureBox)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.MaintenanceCalcBox)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.MaintenanceBox)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.BountyCalcBox)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.BountyBox)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -2930,6 +3058,14 @@
         private System.Windows.Forms.ComboBox UnderlayComboBox;
         private System.Windows.Forms.Label UnderlayLabel;
         private System.Windows.Forms.Button ChangeHighlightButton;
+        private System.Windows.Forms.Label BountyCalcLabel;
+        private System.Windows.Forms.NumericUpDown BountyCalcBox;
+        private System.Windows.Forms.Label label32;
+        private System.Windows.Forms.NumericUpDown BountyBox;
+        private System.Windows.Forms.Label MaintenanceCalcLabel;
+        private System.Windows.Forms.NumericUpDown MaintenanceCalcBox;
+        private System.Windows.Forms.Label MaintenanceLabel;
+        private System.Windows.Forms.NumericUpDown MaintenanceBox;
     }
 }
 

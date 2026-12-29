@@ -175,8 +175,10 @@ namespace TilotnyStudio
                 string[] split = args[1].Split(';');
                 for (int i = 0; i < split.Length; i++)
                 { //First arg is exe, second is semicolon delimited mod args
-                    globals.modpaths.Add(split[i]);
+                    if (split[i].Contains("-autopen")) globals.autopen = true;
+                    else globals.modpaths.Add(split[i]);
                 }
+                if (globals.autopen) devModeOn(true);
             }
             int nested = exePath.Count(s => s == '\\');
             //Run on real mod data from the debugger
@@ -255,6 +257,7 @@ namespace TilotnyStudio
             public static bool unitsloaded = false;
             public static bool devmode = false; //No Tilotny mod: write directly to the highest priority in the satck
             public static bool greaterdevmode = false; //EaWX dev mode with some extra features (E.G. write to the original source file anywhere in the stack)
+            public static bool autopen = false;
 
             public static List<playablefaction> playablefactions = new List<playablefaction>(); //Playable factions only
             public static List<string> allfactories = new List<string>();
@@ -1064,6 +1067,8 @@ namespace TilotnyStudio
             SpaceRadioButton.BeginInvoke(new Action(() => SpaceRadioButton.Checked = true));
             //populateAffilUnits(true);
             this.BeginInvoke(new Action(() => this.Enabled = true));
+
+            if (globals.autopen) DevModeUnitPass();
         }
 
         private void populateAffilUnits(bool furst = false)
@@ -1488,6 +1493,8 @@ namespace TilotnyStudio
                                     PopCalcBox.Value = 0;
                                     CostCalcBox.Value = 0;
                                     BuildTimeCalcBox.Value = 0;
+                                    MaintenanceCalcBox.Value = 0;
+                                    BountyCalcBox.Value = 0;
                                 }
                                 try
                                 {
@@ -1529,8 +1536,32 @@ namespace TilotnyStudio
                             AccTierLabel.Visible = space;
                             CostCalcLabel.Visible = space;
                             CostCalcBox.Visible = space;
+                            MaintenanceCalcBox.Visible = space;
+                            BountyCalcBox.Visible = space;
                             BuildTimeCalcLabel.Visible = space;
                             BuildTimeCalcBox.Visible = space;
+                        }
+                        if (MaintenanceBox.Visible)
+                        {
+                            try
+                            {
+                                MaintenanceBox.Value = (decimal)unit.maintenance;
+                            }
+                            catch
+                            {
+                                MaintenanceBox.Value = 0;
+                            }
+                        }
+                        if (BountyBox.Visible)
+                        {
+                            try
+                            {
+                                BountyBox.Value = unit.bounty;
+                            }
+                            catch
+                            {
+                                BountyBox.Value = 0;
+                            }
                         }
                         if (GUIRowComboBox.Visible)
                         {
@@ -2627,6 +2658,54 @@ namespace TilotnyStudio
                                     }
                                 }
                                 WriteXMLTag("Build_Time_Seconds", unit.buildtime.ToString(), doc, XMLunit);
+                                changed = true;
+                            }
+
+                            if (MaintenanceBox.Enabled && MaintenanceBox.Visible && MaintenanceBox.Value != (decimal)unit.maintenance && (MainUnit && (!StatTemplateCheckBox.Checked || unit.maintenance_baseID < 0) || templates[count].maintenance_baseID == j))
+                            {
+                                unit.maintenance = (int)MaintenanceBox.Value;
+                                if (MainUnit)
+                                {
+                                    unit.maintenance_baseID = -1;
+                                    templates[count].maintenance_baseID = -1;
+                                }
+                                for (int k = 0; k < unitlist.Count; k++)
+                                {
+                                    unit unit2 = unitlist[k];
+                                    for (int l = 0; l < unit2.variantchain.Count; l++)
+                                    {
+                                        if (unit2.variantchain[l] == unit.unitname && unit2.maintenance_baseID == l)
+                                        {
+                                            unit2.maintenance = unit.maintenance;
+                                            break;
+                                        }
+                                    }
+                                }
+                                WriteXMLTag("Maintenance_Cost", unit.maintenance.ToString(), doc, XMLunit);
+                                changed = true;
+                            }
+
+                            if (BountyBox.Enabled && BountyBox.Visible && BountyBox.Value != unit.bounty && (MainUnit && (!StatTemplateCheckBox.Checked || unit.bounty_baseID < 0) || templates[count].bounty_baseID == j))
+                            {
+                                unit.bounty = (int)BountyBox.Value;
+                                if (MainUnit)
+                                {
+                                    unit.bounty_baseID = -1;
+                                    templates[count].bounty_baseID = -1;
+                                }
+                                for (int k = 0; k < unitlist.Count; k++)
+                                {
+                                    unit unit2 = unitlist[k];
+                                    for (int l = 0; l < unit2.variantchain.Count; l++)
+                                    {
+                                        if (unit2.variantchain[l] == unit.unitname && unit2.bounty_baseID == l)
+                                        {
+                                            unit2.bounty = unit.bounty;
+                                            break;
+                                        }
+                                    }
+                                }
+                                WriteXMLTag("Override_Bounty_SP", unit.bounty.ToString(), doc, XMLunit);
                                 changed = true;
                             }
 
@@ -5078,9 +5157,11 @@ namespace TilotnyStudio
         private void ApplyCalcButton_Click(object sender, EventArgs e)
         {
             CPBox.Value = CPCalcBox.Value;
-            PopBox.Value = PopCalcBox.Value;
-            BuildTimeBox.Value = BuildTimeCalcBox.Value;
-            CostBox.Value = CostCalcBox.Value;
+            if(PopCalcBox.Visible) PopBox.Value = PopCalcBox.Value;
+            if (BuildTimeCalcBox.Visible) BuildTimeBox.Value = BuildTimeCalcBox.Value;
+            if (CostCalcBox.Visible) CostBox.Value = CostCalcBox.Value;
+            if (MaintenanceCalcBox.Visible) MaintenanceBox.Value = MaintenanceCalcBox.Value;
+            if (BountyCalcBox.Visible) BountyBox.Value = BountyCalcBox.Value;
         }
 
         private void RecalcCPHook(object sender, EventArgs e)
@@ -5120,6 +5201,8 @@ namespace TilotnyStudio
                     PopCalcBox.Value = (decimal)CalculateSpacePop(calcCP, 20000); //todo read length
                     CostCalcBox.Value = (decimal)CalculateSpaceCost(calcCP);
                     BuildTimeCalcBox.Value = (decimal)CalculateSpaceBuildTime(calcCP, 1); //todo allow configureable crew efficiency?
+                    MaintenanceCalcBox.Value = (decimal)CalculateMaintenance((int)BuildTimeCalcBox.Value);
+                    BountyCalcBox.Value = (decimal)CalculateBounty((int)CostCalcBox.Value, unit.length); //undefined length means the low break point is used
                 }
                 if (UnitRadioButton.Checked || GroundHeroRadioButton.Checked)
                 {
@@ -5335,7 +5418,7 @@ namespace TilotnyStudio
             foreach (string file in files)
             {
                 CalcCPForAllButton.BeginInvoke(new Action(() => CalcCPForAllButton.Text = LastFolderOrFile(file)));
-                CalcCPForAllButton.Update();
+                CalcCPForAllButton.BeginInvoke(new Action(() => CalcCPForAllButton.Update()));
                 XmlDocument doc = new XmlDocument();
                 doc.PreserveWhitespace = true;
                 doc.Load(file);
@@ -5455,12 +5538,16 @@ namespace TilotnyStudio
                             int length = unit.length;
                             if (!heromode)
                             {
-                                if (length > 0) //Pre EawX_Length field )or if it was forgotten, these are not trustworthy
+                                int cost = CalculateSpaceCost(cp);
+                                WriteXMLTag("Build_Cost_Credits", cost.ToString("0"), doc, unitcode);
+                                if (length > 0) //Pre EawX_Length field or if it was forgotten, these are not trustworthy
                                 {
                                     WriteXMLTag("Encyclopedia_Unit_Class", "Ship Crews Cost: " + CalculateCrewCost(length, unit.crew_efficiency).ToString("#,0"), doc, unitcode);
-                                    WriteXMLTag("Build_Time_Seconds", CalculateSpaceBuildTime(cp, unit.crew_efficiency).ToString("0"), doc, unitcode);
+                                    int buildtime = CalculateSpaceBuildTime(cp, unit.crew_efficiency);
+                                    WriteXMLTag("Build_Time_Seconds", buildtime.ToString("0"), doc, unitcode);
+                                    WriteXMLTag("Maintenance_Cost", CalculateMaintenance(buildtime).ToString("0"), doc, unitcode);
+                                    WriteXMLTag("Override_Bounty_SP", CalculateBounty(cost, length).ToString("0"), doc, unitcode);
                                 }
-                                WriteXMLTag("Build_Cost_Credits", CalculateSpaceCost(cp).ToString("0"), doc, unitcode);
                             }
                             if (length < 0) length = 20000; //Technically untrustworthy, but this probably works in practice
                             WriteXMLTag("Population_Value", CalculateSpacePop(cp, length).ToString("0"), doc, unitcode);
@@ -5483,7 +5570,8 @@ namespace TilotnyStudio
             CalcCPForAllUnits(getModFiles("XML\\Units", "*.xml", entities), false);
             CalcCPForAllUnits(getModFiles("XML\\Heroes", "*.xml", entities), false);
             Thread.CurrentThread.CurrentCulture = globals.UIculture;
-            MessageBox.Show("Checked all unit combat power");
+            if (globals.autopen) this.BeginInvoke(new Action(() => this.Close()));
+            else MessageBox.Show("Checked all unit combat power");
         }
 
         private void CalcCPForAllButton_Click(object sender, EventArgs e)
