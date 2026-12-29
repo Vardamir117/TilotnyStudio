@@ -7310,7 +7310,7 @@ public static class SharedFunctions
     public static int CalculateBounty(double cost, int length)
     {
         double corenne = cost * 0.04;
-        if (length >= 7200) corenne = Math.Pow(cost / 275, 1.5);
+        if (length < 7200) corenne = Math.Pow(cost / 275, 1.5) + 2.5;
 
         int roundto = 5;
         if (corenne > 1000) roundto = 50;
